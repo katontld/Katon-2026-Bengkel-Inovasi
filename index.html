@@ -6,56 +6,97 @@
 <title>Katon 2026 · Bengkel Inovasi</title>
 <meta name="description" content="Laporan project Katon di Bengkel Inovasi, tahun 2026.">
 <style>
-:root{--bg:#f5f7fb;--card:#fff;--ink:#14213d;--soft:#5b6578;--line:#e1e6ef;--accent:#1f4fd8}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1424;--card:#171f35;--ink:#eef1f8;--soft:#9aa5bd;--line:#26314d;--accent:#7aa2ff}}
+:root{--bg:#f5f7fb;--card:#fff;--ink:#14213d;--soft:#5b6578;--line:#e1e6ef;--accent:#1f4fd8;--code:#eef2fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1424;--card:#171f35;--ink:#eef1f8;--soft:#9aa5bd;--line:#26314d;--accent:#7aa2ff;--code:#0e1424}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:640px;margin:0 auto;padding:48px 16px 64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 16px 64px}
 h1{font-size:1.7rem;margin:0 0 6px}
 .lead{color:var(--soft);margin:0 0 28px}
-.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
 .card h2{font-size:1.1rem;margin:0 0 4px}
-.card p{margin:0 0 12px;color:var(--soft);font-size:.95rem}
+.card p{margin:0 0 14px;color:var(--soft);font-size:.95rem}
 .tag{display:inline-block;font-size:.75rem;font-weight:600;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:8px}
-.links a{display:inline-block;margin-right:14px;color:var(--accent);font-weight:600;text-decoration:none}
-.links a:hover{text-decoration:underline}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:8px 16px;border-radius:10px;border:1px solid var(--line);color:var(--accent);font:600 .92rem/1.2 inherit;text-decoration:none;background:transparent;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.fill{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 footer{margin-top:28px;color:var(--soft);font-size:.85rem}
+.top{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+#report{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 24px 24px;overflow-wrap:anywhere}
+#report h1{font-size:1.5rem;margin:20px 0 10px}
+#report h2{font-size:1.15rem;margin:26px 0 8px;padding-top:6px;border-top:1px solid var(--line)}
+#report p,#report li{color:var(--ink)}
+#report a{color:var(--accent)}
+#report code{background:var(--code);border-radius:6px;padding:1px 6px;font-size:.88em}
+#report table{display:block;overflow-x:auto;border-collapse:collapse;margin:12px 0}
+#report th,#report td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+#report th{background:var(--code)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-  <h1>Katon 2026 &middot; Bengkel Inovasi</h1>
-  <p class="lead">Kumpulan laporan project. Pilih project untuk membaca laporannya.</p>
-
-  <section class="card">
-    <span class="tag">Situs web + CMS</span>
-    <h2>Website PMNA Sleman</h2>
-    <p>Situs profil PCPM dan PCNA Sleman dalam dua bahasa, dengan CMS untuk memperbarui program dan foto.</p>
-    <div class="links"><a href="https://github.com/katontld/Katon-2026-Bengkel-Inovasi/blob/main/PMNA-Sleman/LAPORAN.md">Laporan</a><a href="https://github.com/katontld/Katon-2026-Bengkel-Inovasi/tree/main/PMNA-Sleman/kode">Kode</a></div>
+  <section id="home">
+    <h1>Katon 2026 &middot; Bengkel Inovasi</h1>
+    <p class="lead">Kumpulan laporan project. Tekan <b>Laporan</b> untuk membacanya di halaman ini.</p>
+    <div id="list"></div>
   </section>
 
-  <section class="card">
-    <span class="tag">IoT + dashboard</span>
-    <h2>NutriSense Mango</h2>
-    <p>Deteksi vitamin C mangga tanpa merusak buah, memakai sensor near-infrared dan ESP32.</p>
-    <div class="links"><a href="https://github.com/katontld/Katon-2026-Bengkel-Inovasi/blob/main/NutriSense/LAPORAN.md">Laporan</a><a href="https://github.com/katontld/Katon-2026-Bengkel-Inovasi/tree/main/NutriSense/kode">Kode</a></div>
+  <section id="view" hidden>
+    <div class="top">
+      <a class="btn" href="#/">&larr; Semua project</a>
+      <a class="btn fill" id="code" target="_blank" rel="noopener" hidden>Lihat kode di GitHub</a>
+    </div>
+    <article id="report">Memuat laporan…</article>
   </section>
-
-  <section class="card">
-    <span class="tag">Dashboard</span>
-    <h2>SOLVERE</h2>
-    <p>Pemantauan kualitas air limbah laundry secara real-time.</p>
-    <div class="links"><a href="https://github.com/katontld/Katon-2026-Bengkel-Inovasi/blob/main/SOLVERE/LAPORAN.md">Laporan</a><a href="https://github.com/katontld/Katon-2026-Bengkel-Inovasi/tree/main/SOLVERE/kode">Kode</a></div>
-  </section>
-
-  <section class="card">
-    <span class="tag">Hardware</span>
-    <h2>Maintenance Anthroziyo</h2>
-    <p>Perbaikan kabel putus, wiring, dan pin yang disolder.</p>
-    <div class="links"><a href="https://github.com/katontld/Katon-2026-Bengkel-Inovasi/blob/main/Maintenance-Anthroziyo/LAPORAN.md">Laporan</a></div>
-  </section>
-
   <footer>Katon DC &middot; 2026</footer>
 </main>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script>
+const REPO = 'https://github.com/katontld/Katon-2026-Bengkel-Inovasi/tree/main/';
+const PROJECTS = [
+  { id: 'pmna',      dir: 'PMNA-Sleman',            tag: 'Situs web + CMS', name: 'Website PMNA Sleman', desc: 'Situs profil PCPM dan PCNA Sleman dalam dua bahasa, dengan CMS untuk memperbarui program dan foto.', code: true },
+  { id: 'nutrisense', dir: 'NutriSense',            tag: 'IoT + dashboard', name: 'NutriSense Mango',    desc: 'Deteksi vitamin C mangga tanpa merusak buah, memakai sensor near-infrared dan ESP32.', code: true },
+  { id: 'solvere',   dir: 'SOLVERE',                tag: 'Dashboard',       name: 'SOLVERE',             desc: 'Pemantauan kualitas air limbah laundry secara real-time.', code: true },
+  { id: 'anthroziyo', dir: 'Maintenance-Anthroziyo', tag: 'Hardware',       name: 'Maintenance Anthroziyo', desc: 'Perbaikan kabel putus, wiring, dan pin yang disolder.', code: false },
+];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+$('#list').innerHTML = PROJECTS.map((p) => `
+  <div class="card">
+    <span class="tag">${esc(p.tag)}</span>
+    <h2>${esc(p.name)}</h2>
+    <p>${esc(p.desc)}</p>
+    <div class="btns">
+      <a class="btn fill" href="#/${p.id}">Laporan</a>
+      ${p.code ? `<a class="btn" href="${REPO}${p.dir}/kode" target="_blank" rel="noopener">Kode</a>` : ''}
+    </div>
+  </div>`).join('');
+
+async function route() {
+  const id = location.hash.replace(/^#\/?/, '');
+  const p = PROJECTS.find((x) => x.id === id);
+  $('#home').hidden = !!p; $('#view').hidden = !p;
+  if (!p) { document.title = 'Katon 2026 · Bengkel Inovasi'; return; }
+  window.scrollTo(0, 0);
+  document.title = p.name + ' · Laporan';
+  const code = $('#code'); code.hidden = !p.code; if (p.code) code.href = REPO + p.dir + '/kode';
+  const box = $('#report'); box.textContent = 'Memuat laporan…';
+  try {
+    const r = await fetch(p.dir + '/LAPORAN.md', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    let md = await r.text();
+    // tautan relatif ke kode/ diarahkan ke folder project itu di GitHub
+    md = md.replace(/\]\(`?kode\/`?\)/g, `](${REPO}${p.dir}/kode)`);
+    box.innerHTML = DOMPurify.sanitize(marked.parse(md), { ADD_ATTR: ['target'] });
+    box.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
+  } catch (e) { box.textContent = 'Laporan gagal dimuat. Coba muat ulang halaman.'; }
+}
+addEventListener('hashchange', route); route();
+</script>
 </body>
 </html>
