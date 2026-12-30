@@ -1,0 +1,38 @@
+# Python & Virtual Environments
+.venv*/
+venv*/
+__pycache__/
+*.pyc
+
+# IDE & AI Tools
+.insforge
+.agent
+.agents
+.augment
+.claude
+.cline
+.github/copilot*
+.kilocode
+.qoder
+.qwen
+.roo
+.trae
+.windsurf
+.commandcode
+
+# Environment & Secrets
+.env
+.env.local
+.env.production
+*.env
+
+# Dependencies & Build Artifacts
+node_modules/
+dist/
+dist-ssr/
+build/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

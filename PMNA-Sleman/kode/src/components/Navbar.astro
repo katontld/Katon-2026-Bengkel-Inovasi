@@ -1,0 +1,265 @@
+---
+import Logo from './Logo.astro';
+import LangSwitch from './LangSwitch.astro';
+import { langOf, useT } from '../i18n/ui';
+import { withLang } from '../i18n/paths';
+import { SAYAP, type Sayap } from '../data/program';
+
+// Satu menu yang sama di beranda dan di semua halaman dalam.
+interface Props { current?: 'home' | 'about' | 'programs' | 'gallery' | 'contact' }
+const { current } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const t = useT(lang).nav;
+
+const at = (path: string) => withLang(lang, path);
+// Dropdown hanya muncul pada menu halaman yang sedang dibuka; menu lain tampil tanpa dropdown.
+// Beranda: bagian landing yang tidak punya menu sendiri.
+const childrenByPage: Record<string, { href: string; label: string }[]> = {
+  home: [
+    { href: at('/') + '#tentang', label: t.glance },
+    { href: at('/') + '#unggulan', label: t.featuredNav },
+    { href: at('/') + '#jejak', label: t.trail },
+  ],
+  about: [
+    { href: at('/tentang') + '#who', label: t.subWho },
+    { href: at('/tentang') + '#wings', label: t.subWings },
+    { href: at('/tentang') + '#paths', label: t.pathsNav },
+  ],
+  programs: [
+    { href: at('/program') + '#sayap-all', label: t.subAll },
+    ...(Object.keys(SAYAP) as Sayap[]).map((w) => ({ href: at('/program') + `#sayap-${w}`, label: SAYAP[w].label[lang] })),
+  ],
+  gallery: [], // satu bagian saja: tanpa dropdown
+  contact: [
+    { href: at('/kontak') + '#channels', label: t.subChannels },
+    { href: at('/kontak') + '#instagram', label: t.subInstagram },
+    { href: at('/kontak') + '#peta', label: t.subMap },
+    { href: at('/kontak') + '#gabung', label: t.subJoin },
+  ],
+};
+const base = [
+  { key: 'home', href: at('/'), label: t.homeLabel },
+  { key: 'about', href: at('/tentang'), label: t.aboutPage },
+  { key: 'programs', href: at('/program'), label: t.programs },
+  { key: 'gallery', href: at('/galeri'), label: t.gallery },
+  { key: 'contact', href: at('/kontak'), label: t.contact },
+];
+const menu = base.map((m) => ({ ...m, children: m.key === current && childrenByPage[m.key].length ? childrenByPage[m.key] : undefined }));
+const brandHref = withLang(lang, '/');
+const joinHref = withLang(lang, '/kontak');
+---
+<header class="nav" data-nav data-label-open={t.menuOpen} data-label-close={t.menuClose}>
+  <div class="nav-blur" aria-hidden="true"></div>
+  <div class="container nav-row">
+    <a href={brandHref} class="brand" aria-label={t.homePage}>
+      <span class="on-dark"><Logo light /></span>
+      <span class="on-light"><Logo /></span>
+    </a>
+
+    <nav class="menu glass-pill" aria-label={t.primary}>
+      {menu.map((m) =>
+        m.children ? (
+          <div class:list={['has-sub', { 'is-current': m.key === current }]} data-sub>
+            <a href={m.href} aria-current={m.key === current ? 'page' : undefined}>{m.label}</a>
+            <button type="button" class="sub-toggle" aria-label={`${m.label}: ${t.more}`} aria-expanded="false" aria-haspopup="true" data-sub-toggle><span class="icon">expand_more</span></button>
+            <div class="sub" role="menu">
+              {m.children.map((c) => <a href={c.href} role="menuitem">{c.label}</a>)}
+            </div>
+          </div>
+        ) : (
+          <a href={m.href} aria-current={m.key === current ? 'page' : undefined}>{m.label}</a>
+        )
+      )}
+    </nav>
+
+    <div class="actions">
+      <LangSwitch />
+      <a href={joinHref} class="btn btn-primary join">
+        {t.join}
+        <span class="btn-dot"><span class="icon">arrow_outward</span></span>
+      </a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label={t.menuOpen} data-burger>
+        <span class="icon">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawer" data-drawer>
+   <div class="dwrap">
+    <nav class="container" aria-label={t.mobile}>
+      {menu.map((m) => (
+        <>
+          <a href={m.href} aria-current={m.key === current ? 'page' : undefined}>{m.label}</a>
+          {m.children?.map((c) => <a href={c.href} class="sub-item">{c.label}</a>)}
+        </>
+      ))}
+      <a href={joinHref} class="btn btn-primary">{t.joinLong} <span class="btn-dot"><span class="icon">arrow_outward</span></span></a>
+    </nav>
+   </div>
+  </div>
+</header>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]')!;
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]')!;
+  const drawer = document.querySelector<HTMLElement>('[data-drawer]')!;
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+
+  // Sama di semua halaman: transparan di atas hero/pita judul, putih setelah digulir melewatinya
+  const onScroll = () => {
+    const limit = hero ? hero.offsetHeight - 120 : 40;
+    nav.classList.toggle('is-solid', window.scrollY > limit);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Dropdown Beranda: hover/fokus di desktop, tombol panah untuk sentuh & keyboard
+  document.querySelectorAll<HTMLElement>('[data-sub]').forEach((sub) => {
+    const btn = sub.querySelector<HTMLButtonElement>('[data-sub-toggle]')!;
+    const set = (open: boolean) => { sub.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); set(!sub.classList.contains('open')); });
+    document.addEventListener('click', (e) => { if (!sub.contains(e.target as Node)) set(false); });
+    sub.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Escape') { set(false); btn.focus(); } });
+    sub.querySelectorAll('.sub a').forEach((a) => a.addEventListener('click', () => set(false)));
+  });
+
+  const setOpen = (open: boolean) => {
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', (open ? nav.dataset.labelClose : nav.dataset.labelOpen) ?? '');
+    burger.querySelector('.icon')!.textContent = open ? 'close' : 'menu';
+    nav.classList.toggle('is-open', open);
+  };
+  drawer.querySelectorAll<HTMLElement>('nav > *').forEach((el, i) => el.style.setProperty('--i', String(i)));
+  burger.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+  drawer.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+</script>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    padding-top: env(safe-area-inset-top, 0px);
+    transition: background-color 0.35s, box-shadow 0.35s;
+  }
+  /* blur bertahap di tepi atas, seperti kmteti.org */
+  .nav-blur {
+    position: absolute; inset: 0 0 -40px;
+    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
+    mask-image: linear-gradient(to bottom, #000 30%, transparent);
+    pointer-events: none;
+    transition: opacity 0.35s;
+  }
+  .nav-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 76px; }
+  .brand { text-decoration: none; display: grid; }
+  .brand > span { grid-area: 1 / 1; transition: opacity 0.3s; }
+  .on-light { opacity: 0; }
+
+  .glass-pill {
+    display: flex; align-items: center; gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .menu a {
+    padding: 8px 16px; border-radius: 999px;
+    color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .menu a:hover { background: rgba(255, 255, 255, 0.2); }
+  /* link + panah = satu pil yang sama (hover / halaman aktif menyala di seluruh pil) */
+  .has-sub { position: relative; display: flex; align-items: center; border-radius: 999px; transition: background-color 0.2s; }
+  .has-sub:hover, .has-sub:focus-within { background: rgba(255, 255, 255, 0.2); }
+  .has-sub.is-current { background: rgba(255, 255, 255, 0.24); }
+  .menu .has-sub > a, .menu .has-sub > a:hover, .menu .has-sub > a[aria-current='page'] { background: transparent; padding-right: 2px; }
+  .sub-toggle { display: grid; place-items: center; width: 24px; height: 32px; margin: 0 8px 0 0; padding: 0; border: 0; background: transparent; color: #fff; cursor: pointer; border-radius: 999px; }
+  .sub-toggle .icon { font-size: 18px; transition: transform 0.25s var(--ease); }
+  .has-sub.open .sub-toggle .icon, .has-sub:hover .sub-toggle .icon { transform: rotate(180deg); }
+  .sub {
+    position: absolute; left: 0; top: calc(100% + 10px); min-width: 236px; padding: 8px; display: grid; gap: 2px;
+    border-radius: 18px; background: rgba(255, 255, 255, 0.96); border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: var(--shadow-3);
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity 0.2s, transform 0.25s var(--ease), visibility 0s 0.25s;
+  }
+  /* jembatan agar kursor tidak "putus" saat turun ke dropdown */
+  .sub::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+  .has-sub:hover .sub, .has-sub:focus-within .sub, .has-sub.open .sub { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .menu .sub a { display: block; padding: 10px 14px; border-radius: 12px; color: var(--navy-ink); white-space: nowrap; }
+  .menu .sub a:hover { background: rgba(27, 58, 124, 0.08); color: var(--navy); }
+  .menu a[aria-current='page'] { background: rgba(255, 255, 255, 0.24); }
+
+  .actions { display: flex; align-items: center; gap: 8px; }
+  .burger {
+    display: none; width: 44px; height: 44px; border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.14);
+    color: #fff; cursor: pointer;
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .burger .icon { font-size: 24px; }
+
+  /* setelah melewati hero: kaca putih */
+  .nav.is-solid, .nav.is-open {
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%);
+    box-shadow: 0 1px 0 var(--line), 0 8px 24px -16px rgba(27, 58, 124, 0.35);
+  }
+  .nav.is-solid .nav-blur, .nav.is-open .nav-blur { opacity: 0; }
+  .nav.is-solid .on-dark, .nav.is-open .on-dark { opacity: 0; }
+  .nav.is-solid .on-light, .nav.is-open .on-light { opacity: 1; }
+  .nav.is-solid .glass-pill { background: rgba(27, 58, 124, 0.06); border-color: var(--line); }
+  .nav.is-solid .menu a { color: var(--navy-ink); }
+  .nav.is-solid .sub-toggle { color: var(--navy-ink); }
+  .nav.is-solid .has-sub:hover, .nav.is-solid .has-sub:focus-within { background: rgba(27, 58, 124, 0.08); }
+  .nav.is-solid .has-sub.is-current { background: var(--navy); }
+  .nav.is-solid .has-sub.is-current > a, .nav.is-solid .has-sub.is-current .sub-toggle { color: #fff; }
+  .nav.is-solid .menu a:hover { background: rgba(27, 58, 124, 0.08); }
+  .nav.is-solid .menu a[aria-current='page'] { background: var(--navy); color: #fff; }
+  .drawer a[aria-current='page']:not(.btn) { color: var(--green-deep); }
+  .nav.is-solid .burger, .nav.is-open .burger { color: var(--navy); border-color: var(--line); background: rgba(27, 58, 124, 0.05); }
+
+  /* Menu HP: panel selebar layar, terbuka sebagai lingkaran yang melebar dari tombol hamburger */
+  .drawer {
+    --bx: calc(100% - 38px); --by: -38px; /* titik pusat tombol hamburger relatif ke panel */
+    position: absolute; left: 0; right: 0; top: 100%;
+    max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain;
+    background: #fff; border-top: 1px solid var(--line);
+    box-shadow: 0 30px 50px -26px rgba(11, 31, 77, 0.4);
+    visibility: hidden; clip-path: circle(0px at var(--bx) var(--by));
+    transition: clip-path 0.6s cubic-bezier(0.6, 0, 0.3, 1), visibility 0s 0.6s;
+  }
+  .nav.is-open .drawer { visibility: visible; clip-path: circle(160% at var(--bx) var(--by)); transition: clip-path 0.95s cubic-bezier(0.5, 0, 0.15, 1), visibility 0s; }
+  .dwrap { min-height: 0; }
+  .drawer nav > :global(*) { opacity: 0; transform: translateY(-14px) scale(0.96); transition: opacity 0.2s, transform 0.2s; }
+  .nav.is-open .drawer nav > :global(*) { opacity: 1; transform: none; transition: opacity 0.4s var(--ease), transform 0.5s var(--ease); transition-delay: calc(var(--i, 0) * 55ms + 320ms); }
+  .burger .icon { transition: transform 0.45s var(--ease); }
+  .nav.is-open .burger .icon { transform: rotate(180deg); }
+  @media (prefers-reduced-motion: reduce) { .drawer, .nav.is-open .drawer, .drawer nav > :global(*), .nav.is-open .drawer nav > :global(*), .burger .icon { transition: none; } }
+  .drawer nav { display: flex; flex-direction: column; gap: 4px; padding-block: 12px 20px; }
+  .drawer a:not(.btn) { padding: 12px 4px; font-weight: 600; text-decoration: none; color: var(--navy-ink); border-bottom: 1px solid var(--line); }
+  .drawer .btn { margin-top: 12px; justify-content: space-between; }
+  .drawer a.sub-item:not(.btn) { padding: 10px 4px 10px 22px; font-weight: 500; font-size: 14.5px; color: var(--ink-soft); }
+
+  @media (max-width: 1080px) {
+    .menu a { padding: 8px 11px; font-size: 13px; }
+  }
+  @media (max-width: 960px) {
+    .menu { display: none; }
+    .burger { display: grid; place-items: center; }
+  }
+  @media (max-width: 480px) {
+    .join { display: none; }
+  }
+  /* HP sempit: cukup kapsul logo di header, agar tulisan tidak terpotong tombol bahasa */
+  @media (max-width: 420px) {
+    .brand :global(.word) { display: none; }
+  }
+  @media (min-width: 961px) {
+    .drawer { display: none; }
+  }
+</style>

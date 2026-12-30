@@ -1,0 +1,10 @@
+---
+import ProgramDetail from '../../components/pages/ProgramDetail.astro';
+import { PROGRAM } from '../../data/program';
+
+export function getStaticPaths() {
+  return PROGRAM.map((p) => ({ params: { id: p.id }, props: { id: p.id } }));
+}
+const { id } = Astro.props;
+---
+<ProgramDetail id={id} />

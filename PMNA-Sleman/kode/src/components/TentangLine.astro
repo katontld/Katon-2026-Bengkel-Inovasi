@@ -1,0 +1,100 @@
+---
+// Opsi 2 — Foto Menggantung: empat polaroid dijepit di seutas tali, masing-masing membawa satu angka.
+import { Image } from 'astro:assets';
+import programFoto from '../assets/foto/upgrading-grup.webp';
+import sayapFoto from '../assets/foto/olahraga-tim.webp';
+import kajianFoto from '../assets/foto/kaidah.webp';
+import festivalFoto from '../assets/foto/takbir-panggung.webp';
+
+interface Props { stats: { n: string; label: string; note: string }[] }
+const { stats } = Astro.props;
+
+// foto yang relevan dengan tiap angka, kemiringan dan lengkung tali
+const fotos = [programFoto, sayapFoto, kajianFoto, festivalFoto];
+const sway = [
+  { r1: -3.2, r2: -1.4, dur: 5.2, delay: 0 },
+  { r1: 2.2, r2: 0.6, dur: 6.1, delay: -1.6 },
+  { r1: -2.0, r2: -0.2, dur: 5.7, delay: -3.1 },
+  { r1: 3.0, r2: 1.2, dur: 6.4, delay: -0.8 },
+];
+const droop = [22, 47, 47, 22]; // px: sesuai lengkung tali di desktop
+---
+<div class="line">
+  <svg class="string" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 0 Q500 100 1000 0" fill="none" stroke="#8a6a3b" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+  </svg>
+
+  <ul class="pols">
+    {stats.map((s, i) => (
+      <li class="slot" style={`--drop:${droop[i]}px`}>
+        <div class="pol" style={`--r1:${sway[i].r1}deg;--r2:${sway[i].r2}deg;--dur:${sway[i].dur}s;--delay:${sway[i].delay}s`}>
+          <span class:list={['pin', { navy: i % 2 === 1 }]} aria-hidden="true"></span>
+          <div class="pic"><Image format="webp" src={fotos[i]} alt="" widths={[360, 640]} sizes="(max-width: 900px) 44vw, 260px" /></div>
+          <dl>
+            <dt>{s.label}</dt>
+            <dd>
+              <span class="num">{s.n}</span>
+              <span class="note">{s.note}</span>
+            </dd>
+          </dl>
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .line { position: relative; max-width: 100%; margin-inline: auto; padding-top: 8px; }
+  .string { position: absolute; left: 0; top: 14px; width: 100%; height: 100px; overflow: visible; }
+
+  .pols {
+    list-style: none; margin: 0; padding: 0; position: relative;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;
+  }
+  .slot { padding-top: calc(var(--drop) + 4px); min-width: 0; display: flex; justify-content: center; }
+
+  .pol {
+    position: relative; width: 100%; max-width: 262px;
+    background: #fff; padding: 12px 12px 16px; border-radius: 6px;
+    box-shadow: 0 16px 30px -14px rgba(11, 31, 77, 0.45), 0 2px 0 rgba(255, 255, 255, 0.8) inset;
+    transform-origin: 50% -6px;
+    transform: rotate(var(--r1));
+    animation: sway var(--dur) ease-in-out var(--delay) infinite alternate;
+    transition: box-shadow 0.3s;
+  }
+  .pol:hover { animation-duration: 2.2s; box-shadow: 0 22px 38px -14px rgba(11, 31, 77, 0.55); }
+  @keyframes sway { from { transform: rotate(var(--r1)); } to { transform: rotate(var(--r2)); } }
+
+  /* jepitan kayu */
+  .pin {
+    position: absolute; left: 50%; top: -12px; width: 18px; height: 34px; transform: translateX(-50%);
+    border-radius: 5px; background: linear-gradient(90deg, #ff8a3d, var(--orange)); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.28);
+  }
+  .pin.navy { background: linear-gradient(90deg, #2c58b8, var(--navy)); }
+  .pin::after { content: ''; position: absolute; left: 50%; top: 11px; width: 2px; height: 12px; transform: translateX(-50%); background: rgba(0, 0, 0, 0.22); border-radius: 2px; }
+
+  .pic { aspect-ratio: 1; border-radius: 3px; overflow: hidden; background: #d9e3f6; }
+  .pic img { width: 100%; height: 100%; object-fit: cover; }
+
+  dl { margin: 12px 4px 0; display: grid; gap: 2px; text-align: left; }
+  dt { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-deep); }
+  dd { margin: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .num { font-family: var(--f-display); font-weight: 700; line-height: 1; font-size: clamp(40px, 4.4vw, 54px); color: var(--navy); }
+  .note { font-size: 12.5px; line-height: 1.35; color: var(--ink-soft); flex: 1 1 90px; min-width: 0; }
+
+  /* HP / tablet: dua kolom, tali lurus per baris */
+  @media (max-width: 900px) {
+    .string { display: none; }
+    .pols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; }
+    .slot { padding-top: 14px; position: relative; }
+    .slot::before { content: ''; position: absolute; top: 14px; left: -7px; right: -7px; height: 3px; border-radius: 3px; background: #8a6a3b; }
+    .slot:nth-child(odd)::before { left: 0; }
+    .slot:nth-child(even)::before { right: 0; }
+    .pol { margin-top: 0; }
+    .num { font-size: 40px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pol { animation: none; }
+  }
+</style>

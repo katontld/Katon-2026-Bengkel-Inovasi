@@ -1,0 +1,94 @@
+---
+import Logo from './Logo.astro';
+import { PROGRAM, SAYAP, type Sayap } from '../data/program';
+import { langOf, useT } from '../i18n/ui';
+import { withLang } from '../i18n/paths';
+import { usePages } from '../i18n/pages';
+
+const lang = langOf(Astro.currentLocale);
+const t = useT(lang).footer;
+const nav = useT(lang).nav;
+const pagesLabel = usePages(lang).footer.pages;
+const pageLinks = [
+  { href: withLang(lang, '/tentang'), label: nav.aboutPage },
+  { href: withLang(lang, '/program'), label: nav.programs },
+  { href: withLang(lang, '/galeri'), label: nav.gallery },
+  { href: withLang(lang, '/kontak'), label: nav.contact },
+];
+const cols = (Object.keys(SAYAP) as Sayap[]).map((k) => ({
+  title: SAYAP[k].label[lang],
+  items: PROGRAM.filter((p) => p.sayap === k).slice(0, 6).map((p) => ({ nama: p.nama[lang], href: withLang(lang, `/program/${p.id}`) })),
+}));
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container">
+    <div class="top">
+      <div class="brand">
+        <Logo light lazy />
+      </div>
+      {cols.map((c) => (
+        <div class="col">
+          <h4>{c.title}</h4>
+          <ul>{c.items.map((n) => <li><a href={n.href}>{n.nama}</a></li>)}</ul>
+        </div>
+      ))}
+      <div class="col">
+        <h4>{pagesLabel}</h4>
+        <ul>{pageLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>{t.copy(year)}</span>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="totop" data-totop aria-label={t.top} title={t.top}>
+  <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="trk" cx="24" cy="24" r="21" /><circle class="prg" cx="24" cy="24" r="21" /></svg>
+  <span class="icon">arrow_upward</span>
+</button>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-totop]')!;
+  const prg = btn.querySelector<SVGCircleElement>('.prg')!;
+  const C = 2 * Math.PI * 21;
+  prg.style.strokeDasharray = String(C);
+  let tick = false;
+  const update = () => {
+    tick = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const y = scrollY;
+    btn.classList.toggle('show', y > 480);
+    prg.style.strokeDashoffset = String(C * (1 - (max > 0 ? Math.min(1, y / max) : 0)));
+  };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+  btn.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+</script>
+
+<style>
+  /* Tombol kembali ke atas: melayang, muncul setelah menggulir, cincin menunjukkan kemajuan halaman */
+  .totop { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(18px, calc(env(safe-area-inset-bottom) + 10px)); z-index: 40; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center; color: var(--navy); background: rgba(255, 255, 255, 0.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 12px 28px -10px rgba(11, 31, 77, 0.5), 0 0 0 1px rgba(27, 58, 124, 0.08); opacity: 0; visibility: hidden; transform: translateY(20px) scale(0.6); transition: opacity 0.3s, transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3), visibility 0s 0.45s, background-color 0.2s; }
+  .totop.show { opacity: 1; visibility: visible; transform: none; transition: opacity 0.3s, transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3), visibility 0s, background-color 0.2s; }
+  .totop:hover { background: #fff; }
+  .totop:hover .icon { transform: translateY(-3px); }
+  .totop:active { transform: scale(0.92); }
+  .totop svg { position: absolute; inset: 2px; width: 48px; height: 48px; transform: rotate(-90deg); }
+  .totop circle { fill: none; stroke-width: 3; }
+  .totop .trk { stroke: rgba(27, 58, 124, 0.1); }
+  .totop .prg { stroke: var(--green); stroke-linecap: round; transition: stroke-dashoffset 0.15s linear; }
+  .totop .icon { font-size: 24px; transition: transform 0.25s var(--ease); }
+  .footer { background: linear-gradient(180deg, #0b1f4d, #0a2a52 60%, #073b33); color: rgba(255, 255, 255, 0.78); padding-top: 64px; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .top { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+  .brand { display: grid; gap: 16px; align-content: start; max-width: 380px; }
+  .brand p { font-size: 14px; line-height: 1.65; }
+  .todo { font-style: italic; color: rgba(255, 255, 255, 0.55); }
+  h4 { font-family: var(--f-body); color: #9df0c2; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .col a { text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .col a:hover { color: #fff; }
+  .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 24px; font-size: 13px; }
+  @media (max-width: 900px) { .top { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .top { grid-template-columns: 1fr; } }
+</style>

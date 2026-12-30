@@ -1,0 +1,244 @@
+---
+// Halaman Tentang Kami
+import { Image } from 'astro:assets';
+import PageShell from '../../layouts/PageShell.astro';
+import PageHero from '../PageHero.astro';
+import foto from '../../assets/galeri/pelantikan/utama-na.webp';
+import foto2 from '../../assets/galeri/pelantikan/utama-pm.webp';
+import pmFull from '../../assets/logo/pm.svg';
+import pmEmblem from '../../assets/logo/pm-emblem.svg';
+import naLogo from '../../assets/logo/na.svg';
+import { PROGRAM, SAYAP, JALUR, type Sayap, type Jalur } from '../../data/program';
+import OrgShowcase from '../OrgShowcase.astro';
+import { PELANTIKAN } from '../../data/pelantikan';
+import { SITE, pickBi } from '../../data/site';
+import LbThumb from '../LbThumb.astro';
+import Lightbox from '../Lightbox.astro';
+import settings from '../../data/cms/settings.json';
+import type { ImageMetadata } from 'astro';
+import { langOf, useT } from '../../i18n/ui';
+import { usePages } from '../../i18n/pages';
+import { withLang } from '../../i18n/paths';
+
+const lang = langOf(Astro.currentLocale);
+const t = usePages(lang).about;
+const wings = Object.keys(SAYAP) as Sayap[];
+const paths = Object.keys(JALUR) as Jalur[];
+const numbers = ['2', String(paths.length), String(PROGRAM.length)];
+// Mitra & Kolaborator: tampil/sembunyi dan isinya diatur lewat CMS (Pengaturan > Mitra).
+const SHOW_PARTNERS = SITE.mitra.tampil && SITE.mitra.items.length > 0;
+// gambar struktur kepengurusan (diganti lewat CMS: Pengaturan)
+const strukturFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/galeri/struktur/*.{jpg,webp}', { eager: true });
+const pickStruktur = (name: string) => strukturFiles[`../../assets/galeri/struktur/${name}`]?.default;
+// bagan per organisasi (diganti lewat CMS: Pengaturan > Struktur Kepengurusan)
+const struktur = { pm: pickStruktur(settings.strukturPm), na: pickStruktur(settings.strukturNa) };
+const wingLogos: Record<Sayap, string[]> = { pm: [pmFull.src], na: [naLogo.src], bersama: [pmEmblem.src, naLogo.src] };
+---
+<PageShell title={t.metaTitle} description={t.metaDesc} current="about">
+  <PageHero eyebrow={t.eyebrow} title={t.title} lead={t.lead} crumbs={[{ label: t.eyebrow }]} />
+
+  <section class="who" id="who">
+    <div class="container grid">
+      <div class="text reveal">
+        <span class="eyebrow">{t.whoTitle}</span>
+        <h2 class="h">{t.whoTitle}</h2>
+        {t.who.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="pics reveal" aria-hidden="true">
+        <div class="a"><Image format="webp" src={foto} alt="" widths={[640, 1000]} sizes="(max-width: 900px) 90vw, 520px" /></div>
+        <div class="b"><Image format="webp" src={foto2} alt="" widths={[400, 700]} sizes="(max-width: 900px) 50vw, 300px" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="numbers" aria-label={t.numbersTitle}>
+    <div class="container">
+      <dl class="nums">
+        {numbers.map((n, i) => (
+          <div class="n">
+            <dd>{n}</dd>
+            <dt>{t.numbers[i]}</dt>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="wings" id="wings">
+    <div class="container">
+      <h2 class="h center">{t.wingsTitle}</h2>
+      <OrgShowcase
+        lang={lang}
+        logos={{ pm: pmFull.src, na: naLogo.src }}
+        orgs={t.orgs}
+        struktur={struktur}
+        pelantikan={PELANTIKAN}
+        labels={{ sk: t.skLabel, photoSoon: t.photoSoon, jointCaption: t.jointCaption, photoOpen: t.photoOpen, tapHint: t.tapHint, orgClose: t.orgClose, visionLabel: t.visionLabel, missionLabel: t.missionLabel, tabs: t.orgTabs, structureAlt: t.structureAlt, structureOpen: t.structureOpen }}
+      />
+    </div>
+  </section>
+
+  <section class="paths" id="paths">
+    <div class="container">
+      <h2 class="h center">{t.pathsTitle}</h2>
+      <div class="jvars">
+        <div class="jv-card">
+          <ul class="pgrid">
+            {paths.map((j, i) => (
+              <li class:list={['path', `j-${j}`]}>
+                <span class="no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span class="ic"><span class="icon">{JALUR[j].ikon}</span></span>
+                <h3>{JALUR[j].label[lang]}</h3>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="jv-bento">
+          <ul class="bento">
+            {paths.map((j, i) => (
+              <li class:list={['bt', `b${i + 1}`, `j-${j}`]}>
+                <span class="bn" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span class="bic" aria-hidden="true"><span class="icon">{JALUR[j].ikon}</span></span>
+                <b>{JALUR[j].label[lang]}</b>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {SHOW_PARTNERS && (
+  <section class="partners" id="partners">
+    <div class="container">
+      <h2 class="h center">{t.partnersTitle}</h2>
+      <ul class="pgrid4">
+        {SITE.mitra.items.map((p) => (
+          <li class="reveal">
+            <span class="ic"><span class="icon">{p.ikon}</span></span>
+            <b>{pickBi(p.nama, lang)}</b>
+            <span class="pn">{pickBi(p.catatan, lang)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  )}
+
+  <section class="cta">
+    <div class="container box">
+      <div>
+        <h2>{t.ctaTitle}</h2>
+        <p>{t.ctaText}</p>
+      </div>
+      <a href={withLang(lang, '/kontak')} class="btn btn-primary">{t.ctaBtn} <span class="btn-dot"><span class="icon">arrow_outward</span></span></a>
+    </div>
+  </section>
+  <Lightbox />
+</PageShell>
+
+<style>
+  .h { font-size: clamp(26px, 3.2vw, 36px); font-weight: 700; }
+  .center { text-align: center; }
+  .sub { color: var(--ink-soft); max-width: 60ch; margin: 10px auto 0; }
+
+  .who { padding-block: clamp(44px, 6vw, 80px) clamp(32px, 4vw, 48px); }
+  .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .text { display: grid; gap: 14px; }
+  .text p { font-size: 17px; line-height: 1.8; color: var(--ink-soft); max-width: 60ch; }
+  .text .eyebrow { display: none; }
+  .pics { position: relative; padding-bottom: 28px; }
+  .pics .a { width: 92%; aspect-ratio: 4 / 3.1; border-radius: 42% 42% var(--r-lg) var(--r-lg) / 30% 30% var(--r-lg) var(--r-lg); overflow: hidden; box-shadow: var(--shadow-3); margin-left: auto; }
+  .pics .b { position: absolute; left: 0; bottom: 0; width: 56%; aspect-ratio: 16 / 10; border-radius: var(--r-lg); overflow: hidden; border: 6px solid #fff; box-shadow: var(--shadow-3); }
+  .pics :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+
+  .numbers { padding-block: 16px clamp(32px, 4vw, 48px); }
+  .nums { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: var(--r-lg); overflow: hidden; background: linear-gradient(110deg, var(--navy-deep), #1b3a7c 55%, #0b6b44); color: #fff; box-shadow: var(--shadow-3); }
+  .n { padding: clamp(20px, 3vw, 34px) 16px; text-align: center; display: flex; flex-direction: column-reverse; gap: 4px; }
+  .n + .n { border-left: 1px solid rgba(255, 255, 255, 0.16); }
+  .n dd { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(38px, 5vw, 58px); line-height: 1; }
+  .n dt { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.82); }
+
+  .wings { padding-block: clamp(32px, 4vw, 56px); }
+
+  .paths { padding-block: clamp(32px, 4vw, 56px); background: linear-gradient(180deg, transparent, rgba(27, 58, 124, 0.05)); }
+  .jvars { margin-top: 8px; }
+  /* Laptop: kartu. Mobile: bento. */
+  .jv-bento { display: none; }
+  @media (max-width: 720px) { .jv-card { display: none; } .jv-bento { display: block; } }
+  /* Alternatif Bento: mosaik 4 kolom, satu kotak besar + kotak kecil, semuanya pas tanpa celah */
+  .bento { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(140px, 13vw, 170px); gap: 16px; }
+  .bt { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--r-xl); padding: 20px 22px; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(150deg, var(--j-body), var(--j-tab)); border: 1px solid color-mix(in srgb, var(--j-tab) 80%, white); transition: transform 0.35s var(--ease), box-shadow 0.35s; }
+  .bt:hover { transform: translateY(-5px); box-shadow: var(--shadow-3); }
+  .b1 { grid-area: 1 / 1 / 3 / 3; padding: 28px; }
+  .b6, .b7 { grid-column: span 2; }
+  .bn { position: absolute; left: 22px; top: 18px; font: 700 14px/1 var(--f-body); letter-spacing: 0.08em; color: var(--j-ink); opacity: 0.55; }
+  .bic { position: absolute; right: 12px; top: 8px; z-index: -1; color: var(--j-ink); opacity: 0.13; transition: transform 0.5s var(--ease), opacity 0.35s; }
+  .bic .icon { font-size: 96px; }
+  .b1 .bic .icon { font-size: 220px; }
+  .bt:hover .bic { transform: rotate(-8deg) scale(1.1); opacity: 0.2; }
+  .bt b { font-family: var(--f-display); font-size: clamp(18px, 1.9vw, 22px); line-height: 1.25; color: var(--j-ink); max-width: 14ch; }
+  .b6 b, .b7 b { max-width: none; }
+  .b1 b { font-size: clamp(28px, 3.4vw, 40px); }
+  /* 7 jalur: baris 4 + 3, kartu sama lebar, baris terakhir di tengah */
+  .pgrid { --gap: 18px; list-style: none; margin: 36px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+  .path {
+    position: relative; overflow: hidden; isolation: isolate;
+    flex: 0 0 calc((100% - 3 * var(--gap)) / 4);
+    min-height: 200px; padding: 38px 22px 24px; border-radius: var(--r-xl);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 16px; text-align: center;
+    background: linear-gradient(160deg, #fff 0%, var(--j-body) 100%); border: 1px solid var(--j-tab); box-shadow: var(--shadow-1);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s;
+  }
+  .path::after { content: ''; position: absolute; z-index: -1; width: 150px; height: 150px; right: -50px; top: -50px; border-radius: 50%; background: var(--j-tab); opacity: 0.55; transition: transform 0.5s var(--ease); }
+  .path:hover { transform: translateY(-6px); box-shadow: var(--shadow-3); }
+  .path:hover::after { transform: scale(1.25); }
+  .path .no { position: absolute; left: 16px; top: 12px; font-family: var(--f-display); font-weight: 700; font-size: 15px; letter-spacing: 0.04em; color: var(--j-ink); opacity: 0.45; }
+  .path .ic { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; background: var(--j-tab); color: var(--j-ink); box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--j-ink) 45%, transparent); transition: transform 0.35s var(--ease); }
+  .path:hover .ic { transform: rotate(-6deg) scale(1.06); }
+  .path .ic .icon { font-size: 32px; }
+  .path h3 { font-size: 19px; line-height: 1.3; color: var(--j-ink); max-width: 16ch; }
+  .j-komunitas { --j-tab: var(--j-komunitas-tab); --j-body: var(--j-komunitas-body); --j-ink: var(--j-komunitas-ink); }
+  .j-edukasi { --j-tab: var(--j-edukasi-tab); --j-body: var(--j-edukasi-body); --j-ink: var(--j-edukasi-ink); }
+  .j-kreatif { --j-tab: var(--j-kreatif-tab); --j-body: var(--j-kreatif-body); --j-ink: var(--j-kreatif-ink); }
+  .j-kajian { --j-tab: var(--j-kajian-tab); --j-body: var(--j-kajian-body); --j-ink: var(--j-kajian-ink); }
+  .j-youthpreneur { --j-tab: var(--j-youthpreneur-tab); --j-body: var(--j-youthpreneur-body); --j-ink: var(--j-youthpreneur-ink); }
+  .j-masjid { --j-tab: var(--j-masjid-tab); --j-body: var(--j-masjid-body); --j-ink: var(--j-masjid-ink); }
+  .j-sosial { --j-tab: var(--j-sosial-tab); --j-body: var(--j-sosial-body); --j-ink: var(--j-sosial-ink); }
+
+
+  /* Mitra: deret terbuka dengan ikon bulat, tanpa kartu */
+  .partners { padding-block: clamp(40px, 5vw, 72px); background: linear-gradient(180deg, transparent, rgba(27, 58, 124, 0.045) 50%, transparent); }
+  .pgrid4 { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 28px; }
+  .pgrid4 li { display: grid; gap: 6px; justify-items: center; text-align: center; padding-inline: 8px; }
+  .pgrid4 .ic { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 10px; color: var(--navy); background: radial-gradient(circle at 30% 25%, #fff, #e3ebfa); box-shadow: 0 0 0 1px var(--line), 0 14px 28px -14px rgba(27, 58, 124, 0.45); }
+  .pgrid4 .ic .icon { font-size: 38px; }
+  .pgrid4 b { font-family: var(--f-display); font-size: 21px; color: var(--navy-ink); }
+  .pgrid4 .pn { font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); max-width: 26ch; }
+
+
+  .cta { padding-block: clamp(32px, 4vw, 56px) var(--section-y); background: rgba(27, 58, 124, 0.05); }
+  .box { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 48px); border-radius: var(--r-xl); color: #fff; background: radial-gradient(90% 140% at 100% 0%, rgba(0, 156, 72, 0.6), transparent 60%), linear-gradient(120deg, var(--navy-deep), #123a8a); box-shadow: var(--shadow-3); }
+  .box h2 { color: #fff; font-size: clamp(26px, 3.2vw, 36px); }
+  .box p { color: rgba(255, 255, 255, 0.85); margin-top: 6px; }
+
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: 1fr; }
+    .pgrid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .path { flex-basis: calc((100% - 2 * var(--gap)) / 3); }
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; gap: 12px; }
+    .b1 { grid-area: auto; grid-column: span 2; }
+    .b6, .b7 { grid-column: auto; }
+    .b1 .bic .icon { font-size: 150px; }
+    .pics { max-width: 440px; width: 100%; margin-inline: auto; }
+  }
+  @media (max-width: 620px) {
+    .n { padding-inline: 8px; }
+    .n dt { font-size: 12px; }
+    .pgrid { --gap: 12px; }
+    .path { flex-basis: calc((100% - var(--gap)) / 2); min-height: 160px; padding: 20px 14px; }
+    .path h3 { font-size: 16px; }
+    .pgrid4 { grid-template-columns: 1fr; }
+  }
+</style>

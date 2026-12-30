@@ -1,0 +1,365 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import { readData } from '../../../cms/storage';
+import { SAYAP_OPTIONS, JALUR_OPTIONS } from '../../../cms/schema';
+
+export const prerender = false;
+const id = Astro.params.id!;
+const isNew = id === 'new';
+const data = await readData();
+const program = isNew ? null : data.programs.find((p) => p.id === id);
+if (!isNew && !program) return Astro.redirect('/admin');
+
+const empty = { id: '', sayap: '', jalur: '', published: true, judul: { id: '', en: '' }, subjudul: { id: '', en: '' }, deskripsi: { id: '', en: '' }, ringkas: { id: '', en: '' }, waktu: { id: '', en: '' }, makna: { id: '', en: '' }, tujuan: { id: [], en: [] }, tempat: { id: '', en: '' }, mitra: { id: '', en: '' }, fotos: [] as string[] };
+const p = program ?? empty;
+const hasEn = !!(p?.judul?.en || p?.deskripsi?.en || p?.subjudul?.en || p?.ringkas?.en);
+const langs = [{ k: 'id', label: 'Bahasa Indonesia' }, { k: 'en', label: 'English' }] as const;
+---
+<AdminLayout title={isNew ? 'Program baru' : p.judul.id}>
+  <div class="wrap">
+    <a class="back" href="/admin"><span class="icon">arrow_back</span>Semua program</a>
+    <div class="head">
+      <div>
+        <h1>{isNew ? 'Program baru' : p.judul.id}</h1>
+        {!isNew && <p class="sub">Alamat: <code>/program/{p.id}</code> · <a href={`/program/${p.id}`} target="_blank" rel="noopener">lihat di situs ↗</a></p>}
+      </div>
+    </div>
+
+    <form id="form" class="grid" novalidate>
+      <section class="card box">
+        <h2>Kategori</h2>
+        <div class="two">
+          <div class="fld" data-field="sayap">
+            <label for="sayap">Sayap</label>
+            <select id="sayap" required>
+              <option value="" disabled selected={!p.sayap}>Pilih sayap…</option>
+              {SAYAP_OPTIONS.map((o) => <option value={o.value} selected={p.sayap === o.value}>{o.label}</option>)}
+            </select>
+          </div>
+          <div class="fld" data-field="jalur">
+            <label for="jalur">Kategori</label>
+            <select id="jalur" required>
+              <option value="" disabled selected={!p.jalur}>Pilih kategori…</option>
+              {JALUR_OPTIONS.map((o) => <option value={o.value} selected={p.jalur === o.value}>{o.label}</option>)}
+            </select>
+          </div>
+        </div>
+        {isNew && (
+          <div class="fld" data-field="id">
+            <label for="slug">Alamat halaman (slug)</label>
+            <input id="slug" placeholder="otomatis dari judul" autocomplete="off" />
+            <small>Dipakai di alamat situs: /program/<b id="slug-preview">…</b>. Tidak bisa diubah setelah disimpan.</small>
+          </div>
+        )}
+      </section>
+
+      <section class="card box">
+        <label class="enopt"><input type="checkbox" id="en-on" checked={hasEn} /> <span>Isi versi English juga</span><small>Kalau tidak dicentang, situs English menampilkan teks Indonesia.</small></label>
+        <div class="tabs" role="tablist" aria-label="Bahasa">
+          {langs.map((l, i) => <button type="button" role="tab" class:list={['tab', { on: i === 0 }]} data-tab={l.k} aria-selected={i === 0 ? 'true' : 'false'}>{l.label}</button>)}
+        </div>
+
+        {langs.map((l, i) => (
+          <div class="pane" data-pane={l.k} hidden={i !== 0}>
+            <div class="fld" data-field="judul">
+              <label for={`judul-${l.k}`}>Judul {l.k === 'id' && <em>wajib</em>}</label>
+              <input id={`judul-${l.k}`} data-f="judul" data-l={l.k} value={p.judul[l.k]} maxlength="120" placeholder={l.k === 'id' ? 'Contoh: KAIDAH' : 'Example: KAIDAH'} />
+            </div>
+            <div class="fld">
+              <label for={`sub-${l.k}`}>Subjudul</label>
+              <input id={`sub-${l.k}`} data-f="subjudul" data-l={l.k} value={p.subjudul[l.k]} maxlength="200" placeholder={l.k === 'id' ? 'Contoh: Kelas Da’i Muda Berdakwah' : "Example: Young Preachers' Class"} />
+            </div>
+            <div class="fld">
+              <label for={`desk-${l.k}`}>Deskripsi</label>
+              <textarea id={`desk-${l.k}`} data-f="deskripsi" data-l={l.k} rows="7" maxlength="6000">{p.deskripsi[l.k]}</textarea>
+            </div>
+
+            <details class="more">
+              <summary>Detail lanjutan (opsional)</summary>
+              <div class="fld"><label for={`ring-${l.k}`}>Ringkasan satu kalimat (untuk kartu)</label><input id={`ring-${l.k}`} data-f="ringkas" data-l={l.k} value={p.ringkas[l.k]} maxlength="300" /></div>
+              <div class="two">
+                <div class="fld"><label for={`wak-${l.k}`}>Waktu / frekuensi</label><input id={`wak-${l.k}`} data-f="waktu" data-l={l.k} value={p.waktu[l.k]} maxlength="120" placeholder={l.k === 'id' ? 'Sebulan sekali' : 'Once a month'} /></div>
+                <div class="fld"><label for={`tem-${l.k}`}>Tempat</label><input id={`tem-${l.k}`} data-f="tempat" data-l={l.k} value={p.tempat[l.k]} maxlength="200" /></div>
+              </div>
+              <div class="fld"><label for={`mit-${l.k}`}>Mitra</label><input id={`mit-${l.k}`} data-f="mitra" data-l={l.k} value={p.mitra[l.k]} maxlength="200" /></div>
+              <div class="fld"><label for={`mak-${l.k}`}>Makna dakwah</label><textarea id={`mak-${l.k}`} data-f="makna" data-l={l.k} rows="5" maxlength="4000">{p.makna[l.k]}</textarea></div>
+              <div class="fld"><label for={`tuj-${l.k}`}>Tujuan kegiatan</label><textarea id={`tuj-${l.k}`} data-f="tujuan" data-l={l.k} data-list="1" rows="6">{p.tujuan[l.k].join('\n')}</textarea><small>Satu tujuan per baris.</small></div>
+            </details>
+          </div>
+        ))}
+      </section>
+
+      <section class="card box">
+        <h2>Dokumentasi</h2>
+        <p class="hint">Foto kegiatan (JPG/PNG/WebP). Foto pertama jadi sampul. Ukuran otomatis dikecilkan di browser sebelum diunggah.</p>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="image/*" multiple hidden />
+          <span class="icon">cloud_upload</span>
+          <b>Tarik foto ke sini atau klik untuk memilih</b>
+          <small>Maksimal 40 foto per program</small>
+        </label>
+        <ul class="photos" id="photos"></ul>
+      </section>
+    </form>
+    <div class="savebar" role="region" aria-label="Simpan">
+      <label class="switch"><input type="checkbox" id="published" checked={p.published} /><span>Tayang</span></label>
+      <span class="autostat" id="autostat" aria-live="polite">Perubahan tersimpan otomatis.</span>
+      <button type="button" id="save" class="btn-adm primary"><span class="icon">save</span>Simpan</button>
+    </div>
+    <script type="application/json" id="boot" set:html={JSON.stringify({ isNew, id: p.id, fotos: p.fotos })}></script>
+  </div>
+</AdminLayout>
+
+<script>
+  const boot = JSON.parse(document.getElementById('boot')!.textContent!);
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const toast = $('#toast');
+  const say = (m: string, err = false) => { toast.textContent = m; toast.className = 'toast' + (err ? ' err' : ''); toast.hidden = false; setTimeout(() => (toast.hidden = true), 3600); };
+
+  // ---- tab bahasa
+  // opsi: Indonesia saja atau isi English juga
+  const enOn = document.querySelector<HTMLInputElement>('#en-on')!;
+  const syncEn = () => {
+    const enTab = document.querySelector<HTMLButtonElement>('.tab[data-tab="en"]')!;
+    enTab.hidden = !enOn.checked;
+    if (!enOn.checked && enTab.classList.contains('on')) document.querySelector<HTMLButtonElement>('.tab[data-tab="id"]')!.click();
+  };
+  enOn.addEventListener('change', syncEn);
+  syncEn();
+  document.querySelectorAll<HTMLButtonElement>('.tab').forEach((t) =>
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach((x) => { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', String(x === t)); });
+      document.querySelectorAll<HTMLElement>('.pane').forEach((p) => (p.hidden = p.dataset.pane !== t.dataset.tab));
+    })
+  );
+
+  // ---- slug otomatis (program baru)
+  const slug = document.getElementById('slug') as HTMLInputElement | null;
+  const slugPrev = document.getElementById('slug-preview');
+  const slugify = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+  let slugTouched = false;
+  const judulId = $('#judul-id') as HTMLInputElement;
+  const syncSlug = () => { if (slug && !slugTouched) slug.value = slugify(judulId.value); if (slug && slugPrev) slugPrev.textContent = slug.value || '…'; };
+  slug?.addEventListener('input', () => { slugTouched = true; slug.value = slugify(slug.value); syncSlug(); });
+  judulId.addEventListener('input', syncSlug);
+  syncSlug();
+
+  // ---- foto
+  type Photo = { name?: string; file?: File; url: string; busy?: boolean };
+  let photos: Photo[] = (boot.fotos as string[]).map((n) => ({ name: n, url: `/admin/media/${boot.id}/${n}` }));
+  const list = $('#photos');
+  const render = () => {
+    list.innerHTML = '';
+    photos.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.classList.toggle('busy', !!p.busy);
+      li.innerHTML = `<img alt="" src="${p.url}"><span class="num">${i + 1}</span>${p.busy ? '<div class="spin" role="status" aria-label="Mengunggah foto"><span></span><small>Mengunggah…</small></div>' : ''}<div class="ctl">
+        <button type="button" data-a="l" ${i === 0 ? 'disabled' : ''} aria-label="Geser ke kiri"><span class="icon">arrow_back</span></button>
+        <button type="button" data-a="r" ${i === photos.length - 1 ? 'disabled' : ''} aria-label="Geser ke kanan"><span class="icon">arrow_forward</span></button>
+        <button type="button" data-a="x" class="del" aria-label="Hapus foto"><span class="icon">close</span></button></div>${p.file && !p.busy ? '<em class="q">menunggu simpan</em>' : ''}`;
+      li.querySelectorAll('button').forEach((b) => { if (p.busy) (b as HTMLButtonElement).disabled = true; else b.addEventListener('click', () => act(i, (b as HTMLElement).dataset.a!)); });
+      list.appendChild(li);
+    });
+  };
+  const act = async (i: number, a: string) => {
+    if (a === 'l' || a === 'r') { const j = a === 'l' ? i - 1 : i + 1; [photos[i], photos[j]] = [photos[j], photos[i]]; render(); touched(); return; }
+    const p = photos[i];
+    if (p.name) {
+      const r = await fetch(`/api/cms/programs/${boot.id}/photos/${p.name}`, { method: 'DELETE' });
+      if (!r.ok) { say('Gagal menghapus foto.', true); return; }
+    }
+    photos.splice(i, 1); render();
+  };
+
+  // kecilkan foto di browser → JPEG maks 1800 px
+  async function shrink(file: File): Promise<Blob> {
+    const bmp = await createImageBitmap(file);
+    const s = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+    c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('gagal'))), 'image/jpeg', 0.82));
+  }
+  async function upload(file: File): Promise<string> {
+    const blob = await shrink(file);
+    const fd = new FormData(); fd.append('file', blob, 'foto.jpg');
+    const r = await fetch(`/api/cms/programs/${boot.id}/photos`, { method: 'POST', body: fd });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error ?? 'Gagal mengunggah');
+    return d.name;
+  }
+  const addFiles = async (files: FileList | File[]) => {
+    const imgs = [...files].filter((f) => f.type.startsWith('image/'));
+    if (!imgs.length) { say('Pilih berkas gambar.', true); return; }
+    // semua foto langsung tampil dengan animasi memuat, lalu diunggah satu per satu
+    const tiles: Photo[] = imgs.map((f) => ({ file: f, url: URL.createObjectURL(f), busy: true }));
+    photos.push(...tiles); render();
+    for (const tmp of tiles) {
+      if (boot.isNew && !(await createDraft())) { tmp.busy = false; render(); continue; } // belum bisa dibuat: antre sampai Simpan
+      try { const name = await upload(tmp.file!); tmp.name = name; delete tmp.file; tmp.url = `/admin/media/${boot.id}/${name}`; tmp.busy = false; }
+      catch (e: any) { photos = photos.filter((x) => x !== tmp); say(e.message ?? 'Gagal mengunggah', true); }
+      render();
+    }
+  };
+  const drop = $('#drop'); const fileInput = $<HTMLInputElement>('#file');
+  fileInput.addEventListener('change', () => { if (fileInput.files) addFiles(fileInput.files); fileInput.value = ''; });
+  ['dragover', 'dragenter'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove('over')));
+  drop.addEventListener('drop', (e) => { e.preventDefault(); const f = (e as DragEvent).dataTransfer?.files; if (f) addFiles(f); });
+  render();
+
+  // ---- simpan
+  const val = (f: string, l: string) => (document.querySelector<HTMLInputElement>(`[data-f="${f}"][data-l="${l}"]`)!).value;
+  const bi = (f: string) => ({ id: val(f, 'id'), en: enOn.checked ? val(f, 'en') : '' });
+  const payload = () => ({
+    id: slug?.value || undefined,
+    sayap: $<HTMLSelectElement>('#sayap').value,
+    jalur: $<HTMLSelectElement>('#jalur').value,
+    published: $<HTMLInputElement>('#published').checked,
+    judul: bi('judul'), subjudul: bi('subjudul'), deskripsi: bi('deskripsi'), ringkas: bi('ringkas'),
+    waktu: bi('waktu'), makna: bi('makna'), tempat: bi('tempat'), mitra: bi('mitra'),
+    tujuan: { id: val('tujuan', 'id').split('\n'), en: enOn.checked ? val('tujuan', 'en').split('\n') : [] },
+    fotos: photos.some((p) => p.busy) ? undefined : photos.filter((p) => p.name).map((p) => p.name),
+  });
+  const mark = (field?: string) => {
+    document.querySelectorAll('.fld.bad').forEach((x) => x.classList.remove('bad'));
+    if (field) document.querySelector(`[data-field="${field}"]`)?.classList.add('bad');
+  };
+  const stat = $('#autostat');
+  const setStat = (m: string, err = false) => { stat.textContent = m; stat.classList.toggle('err', err); };
+  // Program baru: begitu Judul, Sayap & Kategori terisi, program langsung dibuat di database (draf) supaya foto & teks tidak hilang saat refresh.
+  let creating: Promise<boolean> | null = null;
+  const createDraft = (): Promise<boolean> => {
+    if (!boot.isNew) return Promise.resolve(true);
+    if (creating) return creating;
+    const pl = payload();
+    if (!pl.judul.id.trim() || !pl.sayap || !pl.jalur) { setStat('Isi Judul, Sayap & Kategori agar langsung tersimpan.'); return Promise.resolve(false); }
+    creating = (async () => {
+      try {
+        const r = await fetch('/api/cms/programs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(pl) });
+        const d = await r.json();
+        if (!r.ok) { mark(d.field); say(d.error ?? 'Gagal menyimpan.', true); return false; }
+        boot.isNew = false; boot.id = d.program.id;
+        history.replaceState(null, '', `/admin/program/${boot.id}`);
+        document.querySelector('h1')!.textContent = d.program.judul.id;
+        if (slug) slug.readOnly = true;
+        setStat('Program dibuat. Perubahan tersimpan otomatis.');
+        return true;
+      } catch { say('Tidak bisa menghubungi server.', true); return false; }
+      finally { creating = null; }
+    })();
+    return creating;
+  };
+  // Simpan otomatis (program yang sudah ada): tertunda 1,2 detik setelah berhenti mengetik.
+  let timer: ReturnType<typeof setTimeout> | undefined; let busy = false; let again = false;
+  const autosave = async () => {
+    if (boot.isNew) return;
+    if (busy) { again = true; return; }
+    busy = true; setStat('Menyimpan…');
+    try {
+      const r = await fetch(`/api/cms/programs/${boot.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload()) });
+      const d = await r.json();
+      if (!r.ok) { mark(d.field); setStat(d.error ?? 'Gagal menyimpan.', true); }
+      else { mark(); setStat('Tersimpan otomatis ✓'); }
+    } catch { setStat('Tidak bisa menghubungi server.', true); }
+    busy = false;
+    if (again) { again = false; autosave(); }
+  };
+  const touched = () => { if (boot.isNew) { setStat('Belum tersimpan. Isi Judul, Sayap & Kategori, lalu Simpan.'); return; } setStat('Menunggu disimpan…'); clearTimeout(timer); timer = setTimeout(autosave, 1200); };
+  document.querySelector('form')!.addEventListener('input', touched);
+  document.querySelector('form')!.addEventListener('change', touched);
+  $('#published').addEventListener('change', touched);
+
+  const save = $<HTMLButtonElement>('#save');
+  save.addEventListener('click', async () => {
+    clearTimeout(timer);
+    mark(); save.disabled = true;
+    try {
+      let id = boot.id;
+      const r = await fetch(boot.isNew ? '/api/cms/programs' : `/api/cms/programs/${boot.id}`, {
+        method: boot.isNew ? 'POST' : 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload()),
+      });
+      const d = await r.json();
+      if (!r.ok) { mark(d.field); say(d.error ?? 'Gagal menyimpan.', true); if (d.field === 'judul') document.querySelector<HTMLElement>('[data-tab="id"]')!.click(); save.disabled = false; return; }
+      id = d.program.id;
+      if (boot.isNew) {
+        // foto yang menunggu: unggah setelah program tersimpan
+        boot.id = id;
+        const queued = photos.filter((p) => p.file);
+        for (let i = 0; i < queued.length; i++) { say(`Mengunggah foto ${i + 1} dari ${queued.length}…`); try { await upload(queued[i].file!); } catch (e: any) { say(e.message, true); } }
+        location.href = '/admin?saved=1'; return;
+      }
+      say('Tersimpan. Kembali ke daftar program…');
+      location.href = '/admin?saved=1'; return;
+    } catch { say('Tidak bisa menghubungi server.', true); }
+    save.disabled = false;
+  });
+  if (new URLSearchParams(location.search).get('saved')) say('Program baru tersimpan.');
+</script>
+
+<style is:global>
+  .back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px; font-weight: 700; font-size: 14px; color: var(--navy); text-decoration: none; }
+  .back:hover { text-decoration: underline; }
+  .back .icon { font-size: 18px; }
+  .savebar { position: sticky; bottom: 14px; z-index: 15; display: flex; align-items: center; gap: 14px; margin: 18px 0 8px; padding: 12px 16px; background: rgba(255, 255, 255, 0.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 30px rgba(14, 46, 117, 0.16); }
+  .savebar .autostat { flex: 1; min-width: 0; font-size: 13px; color: var(--ink-soft); }
+  .savebar .autostat.err { color: #b3261e; font-weight: 700; }
+  @media (max-width: 560px) { .savebar .autostat { display: none; } .savebar .btn-adm { margin-left: auto; } }
+  .switch { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .switch input { width: 40px; height: 22px; appearance: none; border-radius: 999px; background: #c9d3e6; position: relative; cursor: pointer; transition: background-color 0.2s; }
+  .switch input::after { content: ''; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+  .switch input:checked { background: var(--green); }
+  .switch input:checked::after { transform: translateX(18px); }
+  code { background: rgba(0, 0, 0, 0.06); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+  .sub a { color: var(--green-deep); font-weight: 600; }
+
+  .grid { display: grid; gap: 18px; }
+  .box { padding: 24px; display: grid; gap: 16px; }
+  .box h2 { font-size: 22px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .fld { display: grid; gap: 6px; min-width: 0; }
+  .fld label { font-size: 13px; font-weight: 700; color: var(--navy-ink); }
+  .fld label em { font-style: normal; font-weight: 600; color: #b54b00; font-size: 12px; margin-left: 4px; }
+  .fld small { color: var(--ink-soft); font-size: 12.5px; }
+  input:not([type='checkbox']), select, textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: inherit; color: var(--ink); }
+  textarea { resize: vertical; line-height: 1.6; }
+  input:focus, select:focus, textarea:focus { outline: 3px solid rgba(27, 58, 124, 0.18); border-color: var(--navy); }
+  .fld.bad input, .fld.bad select, .fld.bad textarea { border-color: #d33; outline: 3px solid rgba(211, 51, 51, 0.15); }
+  .hint { margin: 0; color: var(--ink-soft); font-size: 13.5px; }
+
+  .enopt { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 12px; font-weight: 600; }
+  .enopt input { width: 18px; height: 18px; accent-color: var(--navy); }
+  .enopt small { flex-basis: 100%; margin-left: 28px; font-weight: 400; color: var(--ink-soft); }
+  .tabs { display: inline-flex; padding: 4px; gap: 2px; background: #eef2f9; border-radius: 12px; width: fit-content; }
+  .tab { padding: 8px 16px; border-radius: 9px; border: 0; background: transparent; font: 700 14px/1.2 var(--f-body); color: var(--ink-soft); cursor: pointer; }
+  .tab.on { background: var(--navy); color: #fff; }
+  .pane { display: grid; gap: 16px; }
+  .pane[hidden] { display: none; }
+  .more { border: 1px dashed var(--line); border-radius: 12px; padding: 4px 16px 16px; display: grid; gap: 14px; }
+  .more summary { cursor: pointer; font-weight: 700; color: var(--navy); padding: 12px 0 2px; }
+
+  .drop { display: grid; justify-items: center; gap: 4px; padding: 30px 16px; border: 2px dashed #b9c6de; border-radius: 16px; background: #f8fafe; text-align: center; cursor: pointer; transition: background-color 0.2s, border-color 0.2s; }
+  .drop.over, .drop:hover { background: #eaf1fd; border-color: var(--navy); }
+  .drop .icon { font-size: 38px; color: var(--navy); }
+  .drop small { color: var(--ink-soft); }
+  .photos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .photos:empty { display: none; }
+  .photos li { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #e8effc; border: 1px solid var(--line); }
+  .photos img { width: 100%; height: 100%; object-fit: cover; }
+  .photos .num { position: absolute; left: 8px; top: 8px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; background: rgba(11, 31, 77, 0.75); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+  .photos .ctl { position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between; gap: 4px; padding: 6px; background: linear-gradient(0deg, rgba(11, 31, 77, 0.7), transparent); opacity: 0; transition: opacity 0.2s; }
+  .photos li:hover .ctl, .photos li:focus-within .ctl { opacity: 1; }
+  @media (hover: none) { .photos .ctl { opacity: 1; } }
+  .photos .ctl button { width: 30px; height: 30px; border-radius: 8px; border: 0; background: rgba(255, 255, 255, 0.92); color: var(--navy); cursor: pointer; display: grid; place-items: center; }
+  .photos .ctl button:disabled { opacity: 0.4; cursor: default; }
+  .photos .ctl .del { background: #fff; color: #b42323; }
+  .photos .ctl .icon { font-size: 18px; }
+  .photos li.busy img { filter: grayscale(0.4) brightness(0.8); }
+  .photos .spin { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; background: rgba(11, 31, 77, 0.35); color: #fff; }
+  .photos .spin span { width: 34px; height: 34px; border-radius: 50%; border: 3.5px solid rgba(255, 255, 255, 0.35); border-top-color: #fff; animation: phspin 0.8s linear infinite; }
+  .photos .spin small { font-size: 12px; font-weight: 700; }
+  @keyframes phspin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .photos .spin span { animation-duration: 2.4s; } }
+  .photos .q { position: absolute; right: 8px; top: 8px; font-style: normal; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #fff4d6; color: #7a5200; }
+  @media (max-width: 640px) { .two { grid-template-columns: 1fr; } .box { padding: 18px; } }
+</style>

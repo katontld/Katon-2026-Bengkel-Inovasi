@@ -1,0 +1,193 @@
+---
+// Halaman Kontak. Data kontak ada di src/data/kontak.ts; kosong = tampil teks lorem ipsum (tanpa tautan).
+import PageShell from '../../layouts/PageShell.astro';
+import PageHero from '../PageHero.astro';
+import { langOf } from '../../i18n/ui';
+import { usePages } from '../../i18n/pages';
+import { kontakHref, kontakTeks, KONTAK, IG_AKUN, igHref, type Kanal } from '../../data/kontak';
+
+const lang = langOf(Astro.currentLocale);
+const t = usePages(lang).contact;
+
+const channels = t.channels.filter((c) => c.key !== 'instagram').map((c) => ({
+  ...c,
+  text: kontakTeks(c.key as Kanal),
+  href: kontakHref(c.key as Kanal),
+}));
+
+// pesan awal WhatsApp untuk dua tombol ajakan
+const wa = kontakHref('whatsapp');
+const msgJoin = lang === 'en' ? 'Hello PMNA Sleman, I would like to ask about joining as a cadre.' : 'Halo PMNA Sleman, saya ingin bertanya soal pendaftaran kader.';
+const msgPartner = lang === 'en' ? 'Hello PMNA Sleman, I would like to discuss a collaboration.' : 'Halo PMNA Sleman, saya ingin mendiskusikan kolaborasi.';
+const waLink = (m: string) => (wa ? `${wa}?text=${encodeURIComponent(m)}` : null);
+const map = kontakHref('alamat');
+const mapQuery = KONTAK.petaKoordinat || KONTAK.alamat;
+const embed = mapQuery ? `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=16&output=embed&hl=${lang}` : null;
+---
+<PageShell title={t.metaTitle} description={t.metaDesc} current="contact">
+  <PageHero eyebrow={t.eyebrow} title={t.title} lead={t.lead} crumbs={[{ label: t.eyebrow }]} />
+
+  <section class="channels" id="channels">
+    <div class="container layout">
+      <ul class="cgrid">
+        {channels.map((c) => (
+          <li class:list={['ch', { ready: !!c.href }]}>
+            <span class="ic"><span class="icon">{c.icon}</span></span>
+            <div class="txt">
+              <b>{c.name}</b>
+              {c.text ? <span class="val">{c.text}</span> : <span class="soon">{c.placeholder}</span>}
+            </div>
+            {c.href ? (
+              <a href={c.href} class="go" target={c.key === 'email' ? undefined : '_blank'} rel="noopener" aria-label={`${c.name}: ${c.action}`}><span class="icon">arrow_outward</span></a>
+            ) : (
+              <span class="go off" aria-hidden="true"><span class="icon">schedule</span></span>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      <div id="peta" class:list={['map', { live: !!embed }]} role={embed ? undefined : 'img'} aria-label={embed ? undefined : t.mapTitle}>
+        {embed ? (
+          <>
+            <iframe src={embed} title={t.mapTitle} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            {(KONTAK.petaUrl || map) && <a class="open" href={KONTAK.petaUrl || map!} target="_blank" rel="noopener">{t.mapTitle} <span class="icon">arrow_outward</span></a>}
+          </>
+        ) : KONTAK.alamat && map ? (
+          <a href={map} target="_blank" rel="noopener" class="maplink">
+            <span class="icon">map</span><b>{t.mapTitle}</b><span>{KONTAK.alamat}</span>
+          </a>
+        ) : (
+          <div class="mapsoon">
+            <span class="icon">map</span>
+            <b>{t.mapTitle}</b>
+            <span>{t.mapSoon}</span>
+          </div>
+        )}
+      </div>
+    </div>
+
+    <div class="container ig" id="instagram">
+      <div class="ig-head">
+        <span class="ig-badge"><span class="icon">photo_camera</span></span>
+        <div>
+          <h2>{t.igTitle}</h2>
+          <p>{t.igLead}</p>
+        </div>
+      </div>
+      <p class="ig-sub">{t.igMain}</p>
+      <ul class="ig-main">
+        {IG_AKUN.slice(0, 2).map((h) => (
+          <li><a href={igHref(h)} target="_blank" rel="noopener" class="igb">
+            <span class="ring"><span class="in"><span class="icon">photo_camera</span></span></span>
+            <span class="who"><b>@{h}</b><span>{t.igOpen}</span></span>
+            <span class="arr"><span class="icon">arrow_outward</span></span>
+          </a></li>
+        ))}
+      </ul>
+      <p class="ig-sub">{t.igOther}</p>
+      <ul class="ig-grid">
+        {IG_AKUN.slice(2).map((h) => (
+          <li><a href={igHref(h)} target="_blank" rel="noopener" class="sm">
+            <span class="ring"><span class="in"><span class="icon">photo_camera</span></span></span>
+            <b>@{h}</b>
+            <span class="icon sm-arr">arrow_outward</span>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="ctas" id="gabung">
+    <div class="container two">
+      <article class="cta join">
+        <span class="cta-ic"><span class="icon">how_to_reg</span></span>
+        <h2>{t.joinTitle}</h2>
+        <p>{t.joinText}</p>
+        {waLink(msgJoin)
+          ? <a class="btn btn-primary" href={waLink(msgJoin)!} target="_blank" rel="noopener">{t.joinBtn} <span class="btn-dot"><span class="icon">arrow_outward</span></span></a>
+          : <span class="btn btn-off" aria-disabled="true">{t.unavailable} <span class="btn-dot"><span class="icon">schedule</span></span></span>}
+      </article>
+      <article class="cta partner">
+        <span class="cta-ic"><span class="icon">handshake</span></span>
+        <h2>{t.partnerTitle}</h2>
+        <p>{t.partnerText}</p>
+        {waLink(msgPartner)
+          ? <a class="btn btn-navy" href={waLink(msgPartner)!} target="_blank" rel="noopener">{t.partnerBtn} <span class="btn-dot"><span class="icon">arrow_outward</span></span></a>
+          : <span class="btn btn-off" aria-disabled="true">{t.unavailable} <span class="btn-dot"><span class="icon">schedule</span></span></span>}
+      </article>
+    </div>
+  </section>
+</PageShell>
+
+<style>
+  .channels { padding-block: clamp(40px, 5vw, 64px) clamp(24px, 3vw, 36px); }
+  .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+  .cgrid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; align-content: start; }
+  .ch { display: grid; grid-template-columns: 52px 1fr auto; gap: 16px; align-items: center; padding: 16px 18px; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-1); }
+  .ch.ready { border-color: rgba(0, 156, 72, 0.4); }
+  .ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: #e8effc; color: var(--navy); }
+  .ic .icon { font-size: 26px; }
+  .txt { display: grid; gap: 2px; min-width: 0; }
+  .txt b { font-size: 17px; color: var(--navy-ink); }
+  .val { font-size: 15px; font-weight: 600; color: var(--green-deep); overflow-wrap: anywhere; }
+  .soon { font-size: 14px; font-style: italic; color: var(--ink-soft); }
+  .go { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--orange); color: #fff; text-decoration: none; transition: transform 0.3s var(--ease); }
+  a.go:hover { transform: rotate(45deg); }
+  .go.off { background: #eef2f9; color: var(--ink-soft); }
+
+  .map { min-height: 300px; border-radius: var(--r-lg); overflow: hidden; border: 1px dashed rgba(27, 58, 124, 0.35); background: repeating-linear-gradient(45deg, #eef3fb 0 14px, #f6f9fe 14px 28px); display: grid; }
+  .map.live { position: relative; border-style: solid; background: #eef3fb; }
+  .map iframe { width: 100%; height: 100%; min-height: 300px; border: 0; display: block; }
+  .map .open { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--navy); font-size: 13px; font-weight: 700; text-decoration: none; box-shadow: var(--shadow-1); }
+  .map .open .icon { font-size: 16px; }
+  .mapsoon, .maplink { display: grid; place-content: center; justify-items: center; gap: 6px; padding: 28px; text-align: center; color: var(--ink-soft); text-decoration: none; }
+  .mapsoon .icon, .maplink .icon { font-size: 44px; color: var(--navy); opacity: 0.6; }
+  .mapsoon b, .maplink b { color: var(--navy-ink); font-size: 18px; }
+  .mapsoon span:last-child, .maplink span:last-child { font-size: 14px; max-width: 34ch; }
+
+  .ig { margin-top: clamp(28px, 4vw, 44px); padding-top: clamp(24px, 3vw, 36px); border-top: 1px dashed var(--line); display: grid; gap: 14px; }
+  .ig-head { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+  .ig-badge { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--orange), #e0357a 60%, #7c3aed); box-shadow: 0 10px 24px -10px rgba(224, 53, 122, 0.6); }
+  .ig-badge .icon { font-size: 26px; }
+  .ig-head h2 { font-size: clamp(24px, 3vw, 32px); }
+  .ig-head p { color: var(--ink-soft); font-size: 15px; }
+  .ig-sub { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-top: 6px; }
+  .ig-main, .ig-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .ig-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ig-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .ring { flex: none; display: grid; place-items: center; border-radius: 50%; padding: 3px; background: conic-gradient(from 200deg, var(--orange), #e0357a, #7c3aed, var(--orange)); }
+  .ring .in { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #fff; color: #c02a69; border: 2px solid #fff; }
+  .igb { display: flex; align-items: center; gap: 18px; padding: 22px; border-radius: var(--r-xl); color: #fff; text-decoration: none; position: relative; overflow: hidden; isolation: isolate;
+    background: radial-gradient(90% 140% at 100% 0%, rgba(0, 156, 72, 0.55), transparent 60%), linear-gradient(120deg, var(--navy-deep), #123a8a); box-shadow: var(--shadow-3); transition: transform 0.3s var(--ease); }
+  .igb:hover { transform: translateY(-4px); }
+  .igb .ring { width: 68px; height: 68px; }
+  .igb .ring .icon { font-size: 30px; }
+  .igb .who { display: grid; gap: 2px; min-width: 0; flex: 1; }
+  .igb .who b { font-size: clamp(17px, 2vw, 21px); overflow-wrap: anywhere; }
+  .igb .who span { font-size: 13px; color: rgba(255, 255, 255, 0.78); }
+  .igb .arr { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--orange); transition: transform 0.3s var(--ease); }
+  .igb:hover .arr { transform: rotate(45deg); }
+  .sm { display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-1); color: var(--navy-ink); text-decoration: none; transition: transform 0.25s var(--ease), border-color 0.2s; }
+  .sm:hover { transform: translateY(-3px); border-color: rgba(224, 53, 122, 0.45); }
+  .sm .ring { width: 40px; height: 40px; }
+  .sm .ring .icon { font-size: 19px; }
+  .sm b { flex: 1; min-width: 0; font-size: 14.5px; overflow-wrap: anywhere; }
+  .sm .sm-arr { font-size: 18px; color: var(--ink-soft); transition: transform 0.25s var(--ease), color 0.2s; }
+  .sm:hover .sm-arr { transform: rotate(45deg); color: #c02a69; }
+  .ctas { padding-block: clamp(16px, 2vw, 24px) var(--section-y); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .cta { position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 12px; align-content: start; justify-items: start; padding: clamp(26px, 3.4vw, 40px); border-radius: var(--r-xl); border: 1px solid var(--cta-line); background: linear-gradient(155deg, #fff 0%, var(--cta-bg) 100%); box-shadow: var(--shadow-1); }
+  .cta::after { content: ''; position: absolute; z-index: -1; width: 240px; height: 240px; right: -70px; top: -90px; border-radius: 50%; background: var(--cta-chip); opacity: 0.55; }
+  .cta-ic { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; background: var(--cta-chip); color: var(--cta-ink); box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--cta-ink) 50%, transparent); }
+  .cta-ic .icon { font-size: 32px; }
+  .cta h2 { font-size: clamp(24px, 2.8vw, 32px); color: var(--cta-ink); }
+  .cta p { font-size: 15.5px; line-height: 1.7; max-width: 46ch; color: var(--ink-soft); }
+  .join { --cta-bg: #e2f5ea; --cta-line: #bfe8d0; --cta-chip: #b9ebcf; --cta-ink: #0b5d33; }
+  .partner { --cta-bg: #e4ecfb; --cta-line: #c5d5f4; --cta-chip: #bfd3f5; --cta-ink: #18336e; }
+  .btn-navy { background: var(--navy); color: #fff; box-shadow: 0 8px 20px -8px rgba(27, 58, 124, 0.6); }
+  .btn-navy:hover { background: var(--navy-deep); }
+  .btn-off { background: #eef2f9; color: var(--ink-soft); cursor: not-allowed; }
+  .btn-off:hover { transform: none; }
+
+  @media (max-width: 900px) { .ig-main { grid-template-columns: 1fr; } .layout, .two { grid-template-columns: 1fr; } .map { min-height: 240px; } }
+</style>

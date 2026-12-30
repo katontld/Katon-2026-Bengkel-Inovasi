@@ -1,0 +1,127 @@
+---
+// Dinding Foto: foto menempel mengelilingi kartu tengah. Masuk bertahap satu kali saat terlihat (bukan terikat scroll).
+import { Image } from 'astro:assets';
+import { galeri, namaProgram } from '../data/galeri';
+import { langOf, useT } from '../i18n/ui';
+
+import tim from '../assets/foto/olahraga-tim.webp';
+import journaling from '../assets/foto/journaling.webp';
+import kaidah from '../assets/foto/kaidah.webp';
+import pashmina from '../assets/foto/pashmina.webp';
+import bakti from '../assets/foto/bakti-sosial.webp';
+import ternak from '../assets/foto/peternakan.webp';
+import milad from '../assets/foto/mewarnai-milad.webp';
+import amm from '../assets/foto/amm-mengajar-grup.webp';
+
+const lang = langOf(Astro.currentLocale);
+const t = useT(lang).trail;
+
+// tiap kotak terbang dari arah (fx, fy), berputar (fr), lalu menempel
+const tiles = [
+  { img: tim, prog: 'olahraga', cls: 't1', fx: -220, fy: -120, fr: -14 },
+  { img: journaling, prog: 'journaling', cls: 't2', fx: 0, fy: -200, fr: 9 },
+  { img: kaidah, prog: 'kaidah', cls: 't3', fx: 220, fy: -130, fr: 13 },
+  { img: pashmina, prog: 'pashmina', cls: 't4', fx: -240, fy: 30, fr: -9 },
+  { img: bakti, prog: 'bakti-sosial', cls: 't5', fx: 240, fy: 40, fr: 10 },
+  { img: ternak, prog: 'peternakan', cls: 't6', fx: -220, fy: 150, fr: -12 },
+  { img: milad, prog: 'mewarnai', cls: 't7', fx: 0, fy: 210, fr: 7 },
+  { img: amm, prog: 'amm-mengajar', cls: 't8', fx: 230, fy: 150, fr: -11 },
+];
+const fotos = galeri(lang);
+const programCount = new Set(fotos.map((g) => g.prog)).size;
+---
+<div class="wall" data-wall>
+  <div class="card" data-tile style="--i:4">
+    <span class="spark" aria-hidden="true"><span class="icon">photo_library</span></span>
+    <h3>{t.cardTitle}</h3>
+    <p>{t.cardText(fotos.length, programCount)}</p>
+    <button type="button" class="btn btn-primary" data-open-gallery>
+      {t.open} <span class="btn-dot"><span class="icon">arrow_outward</span></span>
+    </button>
+  </div>
+
+  {tiles.map((tl, n) => (
+    <figure class:list={['tile', tl.cls]} data-tile style={`--i:${n < 4 ? n : n + 1}`}>
+      <Image format="webp" src={tl.img} alt={t.tileAlt(namaProgram(tl.prog, lang))} widths={[360, 640, 900]} sizes="(max-width: 760px) 50vw, 340px" />
+      <figcaption>{namaProgram(tl.prog, lang)}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<script>
+  // Masuk bertahap sekali saat dinding terlihat (transform/opacity saja, tanpa hitung ulang saat scroll)
+  const wall = document.querySelector<HTMLElement>('[data-wall]')!;
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          wall.classList.add('is-in');
+          io.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    io.observe(wall);
+  } else {
+    wall.classList.add('is-in');
+  }
+</script>
+
+<style>
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: clamp(190px, 19vw, 250px);
+    gap: 14px;
+  }
+  .t1 { grid-area: 1 / 1 / 2 / 3; }
+  .t2 { grid-area: 1 / 3; }
+  .t3 { grid-area: 1 / 4; }
+  .t4 { grid-area: 2 / 1; }
+  .card { grid-area: 2 / 2 / 3 / 4; }
+  .t5 { grid-area: 2 / 4; }
+  .t6 { grid-area: 3 / 1; }
+  .t7 { grid-area: 3 / 2 / 4 / 4; }
+  .t8 { grid-area: 3 / 4; }
+
+  .tile, .card { margin: 0; min-width: 0; border-radius: var(--r-lg); overflow: hidden; will-change: transform, opacity; }
+  .tile { position: relative; box-shadow: var(--shadow-1); background: #dfe7f5; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
+  .tile:hover img { transform: scale(1.05); }
+  .tile figcaption {
+    position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px);
+    padding: 5px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; color: var(--navy-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(255, 255, 255, 0.8);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+
+  .card {
+    display: grid; align-content: center; justify-items: start; gap: 10px;
+    padding: clamp(20px, 3vw, 36px);
+    color: #fff;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(0, 156, 72, 0.55), transparent 60%),
+      linear-gradient(135deg, var(--navy-deep), #123a8a);
+    box-shadow: var(--shadow-3);
+  }
+  .spark { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28); }
+  .spark .icon { font-size: 24px; }
+  .card h3 { color: #fff; font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; max-width: 20ch; }
+  .card p { color: rgba(255, 255, 255, 0.85); font-size: 15px; max-width: 44ch; }
+  .card .btn { margin-top: 6px; }
+
+  /* masuk bertahap: naik + membesar halus, selisih 70ms per kotak */
+  [data-tile] { transition: opacity 0.9s var(--ease) calc(var(--i, 0) * 70ms), transform 1s var(--ease) calc(var(--i, 0) * 70ms); }
+  :global(.js) .wall:not(.is-in) [data-tile] { opacity: 0; transform: translateY(36px) scale(0.96); }
+  /* foto di dalam kotak: tanpa animasi lazy sendiri supaya tidak dobel */
+  .tile img { animation: none !important; transition: transform 0.7s var(--ease), opacity 0.6s var(--ease); }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .wall:not(.is-in) [data-tile] { opacity: 1; transform: none; } }
+
+  @media (max-width: 760px) {
+    .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; grid-auto-flow: row dense; gap: 10px; }
+    .card { grid-area: auto; grid-column: 1 / -1; padding: 24px; }
+    .t1, .t2, .t3, .t4, .t5, .t6, .t7, .t8 { grid-area: auto; height: 150px; }
+    .t1, .t7 { grid-column: span 2; }
+  }
+</style>

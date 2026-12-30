@@ -1,0 +1,1035 @@
+{
+  "version": 1,
+  "programs": [
+    {
+      "id": "kokam",
+      "order": 1,
+      "published": true,
+      "sayap": "pm",
+      "jalur": "komunitas",
+      "icon": "shield",
+      "judul": {
+        "id": "KOKAM",
+        "en": "KOKAM"
+      },
+      "subjudul": {
+        "id": "Komando Kesiapsiagaan Angkatan Muda Muhammadiyah",
+        "en": "Muhammadiyah Youth Readiness Command"
+      },
+      "ringkas": {
+        "id": "",
+        "en": ""
+      },
+      "waktu": {
+        "id": "Sebulan sekali",
+        "en": "Once a month"
+      },
+      "deskripsi": {
+        "id": "KOKAM (Komando Kesiapsiagaan Angkatan Muda Muhammadiyah) merupakan kegiatan penguatan kaderisasi dan dakwah yang diselenggarakan oleh Pimpinan Cabang Pemuda Muhammadiyah (PCPM) Sleman melalui pengajian rutin yang dilaksanakan setiap satu bulan sekali. Kegiatan ini menjadi wadah bagi para pemuda Muhammadiyah untuk memperdalam pemahaman keislaman sekaligus membahas berbagai aspek kaderisasi dalam membangun dan memperkuat peran individu maupun komunitas dalam gerakan dakwah.",
+        "en": "KOKAM (Komando Kesiapsiagaan Angkatan Muda Muhammadiyah, the Muhammadiyah Youth Readiness Command) is a cadre-strengthening and da’wah activity run by the Sleman Branch Leadership of Pemuda Muhammadiyah (PCPM) through a regular study circle held once a month. It is a space for young Muhammadiyah members to deepen their understanding of Islam while discussing the many aspects of cadre formation that strengthen individuals and communities in the da’wah movement."
+      },
+      "makna": {
+        "id": "Melalui KOKAM, dakwah tidak hanya dipahami sebagai aktivitas menyampaikan ajaran Islam, tetapi juga sebagai upaya membentuk, membina, dan mempersiapkan kader yang memiliki keimanan kuat, kepribadian islami, serta komitmen dalam menjalankan amanah organisasi. Kegiatan ini diharapkan mampu melahirkan kader-kader yang tangguh, berintegritas, dan siap mengambil peran dalam menghidupkan dakwah Islam berkemajuan di tengah masyarakat.",
+        "en": "Through KOKAM, da’wah is understood not only as conveying Islamic teachings, but also as shaping, nurturing, and preparing cadres with strong faith, Islamic character, and a commitment to carrying out the organization’s trust. The activity aims to produce resilient, principled cadres who are ready to bring progressive Islamic da’wah to life in society."
+      },
+      "tujuan": {
+        "id": [
+          "Memperkuat pemahaman keislaman sebagai landasan dalam menjalankan aktivitas dakwah.",
+          "Meningkatkan kesadaran dan pemahaman pemuda mengenai pentingnya kaderisasi dalam keberlanjutan gerakan dakwah.",
+          "Membentuk kader yang memiliki komitmen, tanggung jawab, dan jiwa kepemimpinan.",
+          "Memperkuat solidaritas, loyalitas, dan semangat kebersamaan dalam komunitas Pemuda Muhammadiyah.",
+          "Mendorong lahirnya kader dakwah yang aktif, tangguh, dan mampu memberikan kontribusi nyata bagi masyarakat.",
+          "Menjaga keberlangsungan dakwah Islam melalui proses pembinaan dan regenerasi kader yang berkelanjutan."
+        ],
+        "en": [
+          "Strengthen Islamic understanding as the foundation of da’wah work.",
+          "Raise young people’s awareness of why cadre formation matters for the continuity of the da’wah movement.",
+          "Shape cadres with commitment, responsibility, and a leadership spirit.",
+          "Strengthen solidarity, loyalty, and togetherness within the Pemuda Muhammadiyah community.",
+          "Encourage active, resilient da’wah cadres who make real contributions to society.",
+          "Sustain Islamic da’wah through continuous cadre development and regeneration."
+        ]
+      },
+      "tempat": {
+        "id": "Masjid Wilayah Sleman",
+        "en": "Sleman Area Mosque"
+      },
+      "mitra": {
+        "id": "",
+        "en": ""
+      },
+      "fotos": [
+        "01.webp",
+        "02.webp"
+      ]
+    },
+    {
+      "id": "kaidah",
+      "order": 1,
+      "published": true,
+      "sayap": "pm",
+      "jalur": "masjid",
+      "icon": "record_voice_over",
+      "judul": {
+        "id": "KAIDAH",
+        "en": "KAIDAH"
+      },
+      "subjudul": {
+        "id": "Kelas Da’i Muda Berdakwah",
+        "en": "Young Preachers’ Class"
+      },
+      "deskripsi": {
+        "id": "KAIDAH (Kelas Da’i Muda Berdakwah) merupakan kegiatan pengembangan keislaman dan kaderisasi dakwah yang diselenggarakan oleh PCPM Sleman melalui pengajian rutin yang dilaksanakan setiap satu bulan sekali. Kegiatan ini menjadi wadah bagi para pemuda Muhammadiyah untuk memperdalam pemahaman agama Islam, memperkuat keimanan, serta meningkatkan wawasan dan kemampuan dalam menyampaikan dakwah.",
+        "en": "KAIDAH (Kelas Da’i Muda Berdakwah, the Young Preachers’ Class) is an Islamic development and da’wah cadre activity run by PCPM Sleman through a regular study circle held once a month. It gives young Muhammadiyah members a place to deepen their understanding of Islam, strengthen their faith, and grow their knowledge and skills in delivering da’wah."
+      },
+      "ringkas": {
+        "id": "",
+        "en": ""
+      },
+      "waktu": {
+        "id": "Sebulan sekali",
+        "en": "Once a month"
+      },
+      "makna": {
+        "id": "Melalui KAIDAH, para pemuda didorong untuk tidak hanya memahami dan mengamalkan nilai-nilai Islam dalam kehidupan sehari-hari, tetapi juga menumbuhkan kesadaran dan semangat untuk menjadi generasi da’i muda yang aktif menyebarkan ajaran Islam berdasarkan Al-Qur’an dan As-Sunnah. Kegiatan ini diharapkan dapat membentuk kader dakwah yang berilmu, berakhlak, dan mampu mengambil peran dalam menghidupkan dakwah Islam di tengah masyarakat.",
+        "en": "Through KAIDAH, young people are encouraged not only to understand and practice Islamic values in daily life, but also to grow the awareness and drive to become a generation of young preachers who actively spread Islam based on the Qur’an and the Sunnah. The activity aims to shape knowledgeable, well-mannered da’wah cadres who can take a role in bringing da’wah to life in society."
+      },
+      "tujuan": {
+        "id": [
+          "Meningkatkan pemahaman dan wawasan keislaman para pemuda Muhammadiyah.",
+          "Memperkuat keimanan, ketakwaan, dan pengamalan nilai-nilai Islam.",
+          "Menumbuhkan jiwa dan semangat dakwah di kalangan generasi muda.",
+          "Mempersiapkan kader da’i muda yang mampu menyampaikan ajaran Islam secara bijak dan berkemajuan.",
+          "Mempererat ukhuwah Islamiyah dan solidaritas antarkader Pemuda Muhammadiyah."
+        ],
+        "en": [
+          "Increase the Islamic knowledge and understanding of young Muhammadiyah members.",
+          "Strengthen faith, devotion, and the practice of Islamic values.",
+          "Nurture a spirit of da’wah among the younger generation.",
+          "Prepare young preachers who can convey Islam wisely and progressively.",
+          "Strengthen Islamic brotherhood and solidarity among Pemuda Muhammadiyah cadres."
+        ]
+      },
+      "tempat": {
+        "id": "Masjid Wilayah Sleman",
+        "en": "Sleman Area Mosque"
+      },
+      "mitra": {
+        "id": "",
+        "en": ""
+      },
+      "fotos": [
+        "01.webp",
+        "02.webp",
+        "03.webp"
+      ]
+    },
+    {
+      "id": "olahraga",
+      "order": 3,
+      "published": true,
+      "sayap": "pm",
+      "jalur": "komunitas",
+      "icon": "sports_soccer",
+      "judul": {
+        "id": "Dakwah Olahraga",
+        "en": "Sports Da’wah"
+      },
+      "subjudul": {
+        "id": "",
+        "en": ""
+      },
+      "ringkas": {
+        "id": "",
+        "en": ""
+      },
+      "waktu": {
+        "id": "Sebulan dua kali",
+        "en": "Twice a month"
+      },
+      "deskripsi": {
+        "id": "Dakwah Olahraga merupakan kegiatan dakwah kreatif yang diinisiasi oleh PCPM Sleman dengan memadukan aktivitas olahraga dan penguatan nilai-nilai keislaman. Kegiatan ini dilaksanakan secara rutin melalui berbagai aktivitas olahraga bersama, seperti futsal, sepak bola, dan lari, yang diselingi dengan sharing session keislaman bagi para pemuda Muhammadiyah.",
+        "en": "Sports Da’wah is a creative da’wah activity initiated by PCPM Sleman that blends sports with the strengthening of Islamic values. It runs regularly through shared sports such as futsal, football, and running, interspersed with Islamic sharing sessions for young Muhammadiyah members."
+      },
+      "makna": {
+        "id": "Melalui Dakwah Olahraga, kegiatan olahraga tidak hanya menjadi sarana menjaga kebugaran dan kesehatan jasmani, tetapi juga menjadi media untuk mendekatkan pemuda dengan nilai-nilai agama. Kegiatan ini diharapkan mampu menghadirkan suasana dakwah yang lebih santai, inklusif, dan menyenangkan, sekaligus mempererat ukhuwah Islamiyah serta menumbuhkan semangat pemuda untuk aktif dalam gerakan dakwah Islam berkemajuan.",
+        "en": "Through Sports Da’wah, sports are not only a way to stay fit and healthy, but also a medium that brings young people closer to religious values. The activity creates a more relaxed, inclusive, and enjoyable da’wah atmosphere, while strengthening Islamic brotherhood and encouraging young people to take part in the progressive Islamic da’wah movement."
+      },
+      "tujuan": {
+        "id": [
+          "Menjadikan olahraga sebagai salah satu media pendekatan dakwah yang menarik dan relevan bagi generasi muda.",
+          "Meningkatkan pemahaman keislaman serta kesadaran beragama di kalangan pemuda Muhammadiyah.",
+          "Membiasakan pola hidup sehat dengan menyeimbangkan kesehatan jasmani dan rohani.",
+          "Mempererat ukhuwah Islamiyah, kebersamaan, dan solidaritas antarpemuda.",
+          "Menumbuhkan semangat dakwah yang aktif, kreatif, dan membumi melalui aktivitas positif sehari-hari."
+        ],
+        "en": [
+          "Make sports an appealing and relevant da’wah approach for the younger generation.",
+          "Raise Islamic understanding and religious awareness among Pemuda Muhammadiyah members.",
+          "Build healthy habits by balancing physical and spiritual well-being.",
+          "Strengthen Islamic brotherhood, togetherness, and solidarity among young people.",
+          "Nurture an active, creative, down-to-earth da’wah spirit through positive everyday activities."
+        ]
+      },
+      "tempat": {
+        "id": "GOR, lapangan, dan tempat olahraga",
+        "en": "Sports halls, fields, and sports venues"
+      },
+      "mitra": {
+        "id": "",
+        "en": ""
+      },
+      "fotos": [
+        "01.webp",
+        "02.webp"
+      ]
+    },
+    {
+      "id": "kamana",
+      "order": 4,
+      "published": true,
+      "sayap": "na",
+      "jalur": "kreatif",
+      "icon": "local_library",
+      "judul": {
+        "id": "KAMANA",
+        "en": "KAMANA"
+      },
+      "subjudul": {
+        "id": "Kajian Tematik Nasyiatul Aisyiyah",
+        "en": "Nasyiatul Aisyiyah Thematic Study"
+      },
+      "ringkas": {
+        "id": "",
+        "en": ""
+      },
+      "waktu": {
+        "id": "Dua bulan sekali",
+        "en": "Every two months"
+      },
+      "deskripsi": {
+        "id": "KAMANA (Kajian Tematik Nasyiatul Aisyiyah) merupakan kegiatan dakwah dan pengembangan diri yang diselenggarakan oleh Pimpinan Cabang Nasyiatul Aisyiyah (PCNA) Sleman melalui kajian rutin yang dilaksanakan setiap satu bulan sekali. Kegiatan ini menjadi wadah untuk memperdalam pemahaman keislaman sekaligus membahas berbagai tema yang relevan dengan kehidupan generasi muda masa kini, khususnya yang berkaitan dengan pengembangan diri (self-improvement), pembentukan karakter, dan tantangan perempuan di era modern.",
+        "en": "KAMANA (Kajian Tematik Nasyiatul Aisyiyah, Nasyiatul Aisyiyah Thematic Study) is a da’wah and self-development activity run by the Sleman Branch Leadership of Nasyiatul Aisyiyah (PCNA) through a regular study held once a month. It is a place to deepen Islamic understanding while discussing themes relevant to young people today, especially self-improvement, character building, and the challenges women face in the modern era."
+      },
+      "makna": {
+        "id": "Melalui KAMANA, dakwah Islam dihadirkan dengan pendekatan yang dekat dengan realitas kehidupan perempuan, sehingga nilai-nilai Al-Qur’an dan As-Sunnah dapat menjadi landasan dalam menghadapi berbagai persoalan, mengambil keputusan, serta mengembangkan potensi diri. Kajian ini mendorong para perempuan agar senantiasa bertumbuh menjadi pribadi muslimah yang berilmu, berakhlak mulia, mandiri, dan berdaya.",
+        "en": "Through KAMANA, da’wah is delivered in a way that is close to women’s real lives, so the values of the Qur’an and the Sunnah can guide how they face problems, make decisions, and develop their potential. The study encourages women to keep growing into knowledgeable, well-mannered, independent, and empowered Muslim women."
+      },
+      "tujuan": {
+        "id": [
+          "Meningkatkan pemahaman dan wawasan keislaman para perempuan Muhammadiyah.",
+          "Menghadirkan dakwah Islam yang relevan dengan kebutuhan dan tantangan kehidupan generasi muda masa kini.",
+          "Mendorong pengembangan potensi diri (self-improvement) yang berlandaskan nilai-nilai Islam.",
+          "Membentuk karakter muslimah yang berakhlak mulia, percaya diri, mandiri, dan berkemajuan.",
+          "Mempererat ukhuwah Islamiyah serta membangun ruang diskusi dan pembelajaran antarperempuan.",
+          "Menumbuhkan kesadaran para perempuan untuk menjadi bagian dari gerakan dakwah Islam di lingkungan keluarga dan masyarakat."
+        ],
+        "en": [
+          "Increase the Islamic knowledge and understanding of Muhammadiyah women.",
+          "Offer da’wah that is relevant to the needs and challenges of young people today.",
+          "Encourage self-improvement grounded in Islamic values.",
+          "Shape Muslim women of good character who are confident, independent, and progressive.",
+          "Strengthen Islamic sisterhood and build spaces for discussion and learning among women.",
+          "Raise women’s awareness to take part in the da’wah movement in their families and communities."
+        ]
+      },
+      "tempat": {
+        "id": "Fleksibel",
+        "en": "Flexible"
+      },
+      "mitra": {
+        "id": "",
+        "en": ""
+      },
+      "fotos": [
+        "02.webp",
+        "01.webp"
+      ]
+    },
+    {
+      "id": "journaling",
+      "order": 5,
+      "published": true,
+      "sayap": "na",
+      "jalur": "kreatif",
+      "icon": "edit_note",
+      "judul": {
+        "id": "Reflective Journaling",
+        "en": "Reflective Journaling"
+      },
+      "subjudul": {
+        "id": "“Perjuangan”",
+        "en": "“Perjuangan” (Struggle)"
+      },
+      "ringkas": {
+        "id": "",
+        "en": ""
+      },
+      "waktu": {
+        "id": "Setidaknya sebulan dua kali",
+        "en": "At least twice a month"
+      },
+      "deskripsi": {
+        "id": "Reflective Journaling “Perjuangan” merupakan kegiatan dakwah kreatif yang diinisiasi oleh PCNA Sleman sebagai ruang refleksi, ekspresi, dan pengembangan diri melalui media tulisan serta karya kreatif. Kegiatan ini mengajak peserta dari berbagai kalangan usia untuk menuangkan pengalaman, perasaan, harapan, dan perjalanan perjuangan hidup ke dalam sebuah jurnal reflektif. Kegiatan ini sudah dilakukan beberapa kali, salah satunya di Sleman City Hall pada bulan Agustus.",
+        "en": "Reflective Journaling “Perjuangan” (Struggle) is a creative da’wah activity initiated by PCNA Sleman as a space for reflection, expression, and self-development through writing and creative work. Participants of all ages are invited to pour their experiences, feelings, hopes, and life struggles into a reflective journal. It has been held several times, once at Sleman City Hall in August."
+      },
+      "makna": {
+        "id": "Lebih dari sekadar aktivitas menulis, Reflective Journaling menjadi media dakwah yang mengajak setiap individu untuk bertumbuh dengan berlandaskan nilai-nilai Islam. Peserta diajak menumbuhkan kesabaran, keikhlasan, rasa syukur, serta keteguhan iman dalam menghadapi berbagai dinamika kehidupan, sehingga pesan-pesan kebaikan tersampaikan lewat proses mengenali diri dan memperbaiki hubungan dengan Allah SWT.",
+        "en": "More than a writing exercise, Reflective Journaling is a da’wah medium that invites everyone to grow on the basis of Islamic values. Participants cultivate patience, sincerity, gratitude, and steadfast faith in facing life’s ups and downs, so the message of goodness is carried through getting to know oneself and improving one’s relationship with Allah."
+      },
+      "tujuan": {
+        "id": [
+          "Menghadirkan media dakwah kreatif melalui aktivitas menulis dan refleksi diri yang dekat dengan kehidupan sehari-hari.",
+          "Mengajak peserta mengenali potensi diri, memahami perjalanan hidup, serta mengambil hikmah dari setiap pengalaman.",
+          "Menanamkan nilai-nilai Islam, khususnya kesabaran, keikhlasan, rasa syukur, tawakal, dan keteguhan iman dalam menghadapi ujian kehidupan.",
+          "Mendorong kebiasaan refleksi diri (muhasabah) sebagai bagian dari upaya memperbaiki kualitas diri dan meningkatkan kedekatan kepada Allah SWT.",
+          "Mengembangkan kreativitas, kemampuan berekspresi, dan keterampilan menulis melalui media jurnal.",
+          "Membangun kesadaran bahwa setiap proses dan perjuangan hidup dapat menjadi sarana pembelajaran untuk bertumbuh menjadi pribadi yang lebih baik.",
+          "Menumbuhkan semangat saling menguatkan, berbagi pengalaman, dan menyebarkan nilai-nilai kebaikan melalui pendekatan dakwah yang humanis dan inspiratif."
+        ],
+        "en": [
+          "Offer a creative da’wah medium through writing and self-reflection that is close to everyday life.",
+          "Invite participants to recognize their potential, understand their life journey, and draw wisdom from every experience.",
+          "Instill Islamic values, especially patience, sincerity, gratitude, trust in Allah, and steadfast faith in facing life’s trials.",
+          "Encourage the habit of self-reflection (muhasabah) to improve oneself and draw closer to Allah.",
+          "Develop creativity, self-expression, and writing skills through journaling.",
+          "Build awareness that every process and struggle in life can be a lesson for growing into a better person.",
+          "Foster mutual encouragement, shared experiences, and the spread of goodness through a humane and inspiring da’wah approach."
+        ]
+      },
+      "tempat": {
+        "id": "Fleksibel",
+        "en": "Flexible"
+      },
+      "mitra": {
+        "id": "",
+        "en": ""
+      },
+      "fotos": [
+        "01.webp",
+        "02.webp",
+        "03.webp"
+      ]
+    },
+    {
+      "id": "pashmina",
+      "order": 6,
+      "published": true,
+      "sayap": "na",
+      "jalur": "sosial",
+      "icon": "favorite",
+      "judul": {
+        "id": "PASHMINA",
+        "en": "PASHMINA"
+      },
+      "subjudul": {
+        "id": "Pelayanan Kesehatan Nasyiatul Aisyiyah",
+        "en": "Nasyiatul Aisyiyah Health Service"
+      },
+      "ringkas": {
+        "id": "",
+        "en": ""
+      },
+      "waktu": {
+        "id": "By moment",
+        "en": "By moment"
+      },
+      "deskripsi": {
+        "id": "PASHMINA (Pelayanan Kesehatan Nasyiatul Aisyiyah) merupakan kegiatan sosial dan kemanusiaan yang diinisiasi oleh PCNA Sleman sebagai wujud gerakan dakwah yang berorientasi pada kepedulian, pelayanan, dan pemberdayaan masyarakat. Kegiatan ini diwujudkan melalui kajian sosial, santunan, kegiatan peduli lingkungan, donor darah, serta penyaluran bantuan kemanusiaan. Salah satu kegiatan yang sudah berjalan adalah donor darah dan cek kesehatan.",
+        "en": "PASHMINA (Pelayanan Kesehatan Nasyiatul Aisyiyah, Nasyiatul Aisyiyah Health Service) is a social and humanitarian activity initiated by PCNA Sleman as a da’wah movement oriented toward care, service, and community empowerment. It takes the form of social studies, charity, environmental care, blood donation, and humanitarian aid. One program already running is blood donation and health checks."
+      },
+      "makna": {
+        "id": "PASHMINA adalah bentuk dakwah bil hal, yaitu menyampaikan ajaran Islam melalui tindakan nyata yang mencerminkan nilai kasih sayang, kepedulian, tolong-menolong, dan kebermanfaatan bagi sesama. Dakwah tidak hanya dilakukan melalui ceramah dan pengajian, tetapi juga melalui pelayanan kemanusiaan dan perhatian kepada kelompok masyarakat yang membutuhkan.",
+        "en": "PASHMINA is da’wah bil hal, conveying Islam through real actions that reflect compassion, care, mutual help, and usefulness to others. Da’wah is carried out not only through lectures and study circles, but also through humanitarian service and attention to the people who need it."
+      },
+      "tujuan": {
+        "id": [
+          "Mengembangkan gerakan dakwah Islam melalui aksi sosial, pelayanan kemanusiaan, dan pengabdian kepada masyarakat.",
+          "Menumbuhkan kepedulian sosial serta semangat berbagi dan tolong-menolong berdasarkan nilai-nilai Islam.",
+          "Meningkatkan kesadaran masyarakat mengenai pentingnya kesehatan, kebersihan, dan kelestarian lingkungan.",
+          "Memberikan perhatian dan bantuan kepada masyarakat yang membutuhkan melalui santunan dan aksi kemanusiaan.",
+          "Mendorong partisipasi kader dalam kegiatan donor darah sebagai bentuk kepedulian terhadap keselamatan dan kesehatan sesama.",
+          "Membentuk kader Nasyiatul Aisyiyah yang peka terhadap persoalan sosial, responsif, dan memiliki jiwa pengabdian.",
+          "Memperkuat peran perempuan muda Muhammadiyah dalam menghadirkan dakwah yang inklusif, humanis, dan bermanfaat bagi masyarakat."
+        ],
+        "en": [
+          "Develop the Islamic da’wah movement through social action, humanitarian service, and community devotion.",
+          "Nurture social concern and the spirit of sharing and mutual help based on Islamic values.",
+          "Raise public awareness of health, cleanliness, and environmental sustainability.",
+          "Give attention and help to people in need through charity and humanitarian action.",
+          "Encourage cadres to take part in blood donation as a form of care for others’ safety and health.",
+          "Shape Nasyiatul Aisyiyah cadres who are sensitive to social issues, responsive, and dedicated to service.",
+          "Strengthen the role of young Muhammadiyah women in delivering inclusive, humane, and useful da’wah."
+        ]
+      },
+      "tempat": {
+        "id": "Fleksibel",
+        "en": "Flexible"
+      },
+      "mitra": {
+        "id": "",
+        "en": ""
+      },
+      "fotos": [
+        "01.webp",
+        "02.webp"
+      ]
+    },
+    {
+      "id": "takbir",
+      "order": 7,
+      "published": true,
+      "sayap": "bersama",
+      "jalur": "kreatif",
+      "icon": "celebration",
+      "judul": {
+        "id": "Takbir Fest",
+        "en": "Takbir Fest"
+      },
+      "subjudul": {
+        "id": "",
+        "en": ""
+      },
+      "ringkas": {
+        "id": "",
+        "en": ""
+      },
+      "waktu": {
+        "id": "Setahun sekali, pada malam takbir Idul Fitri",
+        "en": "Once a year, on the Eid al-Fitr takbir night"
+      },
+      "deskripsi": {
+        "id": "TAKBIRFEST merupakan festival tahunan yang diselenggarakan sebagai wadah syiar Islam dan kreativitas generasi muda dalam menyambut serta menyemarakkan Hari Raya Idulfitri. Kegiatan ini menggabungkan berbagai elemen dakwah, musik, seni, UMKM, dan kreativitas anak muda dengan menjadikan gema takbir sebagai inti utama perayaan. Festival ini dilaksanakan setiap tahun saat malam takbiran di Lapangan Pemda Sleman.",
+        "en": "TAKBIRFEST is an annual festival that serves as a place for Islamic outreach and young people’s creativity in welcoming and celebrating Eid al-Fitr. It combines da’wah, music, arts, local MSMEs, and youth creativity, with the sound of takbir at the heart of the celebration. It is held every year on takbir night at the Sleman Regional Government Field."
+      },
+      "makna": {
+        "id": "Lebih dari sekadar festival hiburan, TAKBIRFEST merupakan wujud dakwah kultural yang mengemas syiar Islam melalui pendekatan yang dekat dengan kehidupan generasi muda. Perpaduan seni, musik, dan aktivitas ekonomi masyarakat menjadi media untuk menghadirkan suasana dakwah yang inklusif, kreatif, dan menyenangkan tanpa meninggalkan nilai-nilai keislaman.",
+        "en": "More than an entertainment festival, TAKBIRFEST is cultural da’wah that packages Islamic outreach in a way close to young people’s lives. The mix of arts, music, and local economic activity creates an inclusive, creative, and enjoyable da’wah atmosphere without leaving Islamic values behind."
+      },
+      "tujuan": {
+        "id": [
+          "Menghidupkan dan menyemarakkan syiar Islam melalui gema takbir sebagai bentuk pengagungan terhadap kebesaran Allah SWT.",
+          "Menumbuhkan kecintaan generasi muda terhadap tradisi dan nilai-nilai keislaman, khususnya dalam menyambut Hari Raya Idulfitri.",
+          "Menghadirkan dakwah Islam melalui pendekatan seni, budaya, musik, dan kreativitas yang dekat dengan kehidupan generasi muda.",
+          "Menjadikan momentum Idulfitri sebagai sarana memperkuat keimanan, ketakwaan, dan ukhuwah Islamiyah.",
+          "Mendorong partisipasi aktif generasi muda dalam kegiatan dakwah yang kreatif, positif, dan berkemajuan.",
+          "Memberikan ruang bagi pelaku UMKM dan masyarakat untuk berpartisipasi serta mengembangkan potensi ekonomi lokal.",
+          "Mempererat kebersamaan dan kolaborasi antara pemuda, masyarakat, serta berbagai elemen organisasi dalam menyebarkan nilai-nilai dakwah Islam."
+        ],
+        "en": [
+          "Bring Islamic outreach to life through the sound of takbir as an expression of glorifying Allah.",
+          "Nurture young people’s love for Islamic traditions and values, especially when welcoming Eid al-Fitr.",
+          "Deliver da’wah through arts, culture, music, and creativity close to young people’s lives.",
+          "Make the Eid moment a way to strengthen faith, devotion, and Islamic brotherhood.",
+          "Encourage young people’s active participation in creative, positive, and progressive da’wah.",
+          "Give MSME players and the community room to take part and develop the local economy.",
+          "Strengthen togetherness and collaboration among youth, the community, and various organizations in spreading da’wah values."
+        ]
+      },
+      "tempat": {
+        "id": "Lapangan Pemda",
+        "en": "Regional Government Field"
+      },
+      "mitra": {
+        "id": "",
+        "en": ""
+      },
+      "fotos": [
+        "01.webp",
+        "02.webp",
+        "03.webp",
+        "04.webp",
+        "05.webp",
+        "06.webp"
+      ]
+    },
+    {
+      "id": "upgrading",
+      "order": 8,
+      "published": true,
+      "sayap": "bersama",
+      "jalur": "kajian",
+      "icon": "diversity_3",
+      "judul": {
+        "id": "Upgrading × IRM Jambidan",
+        "en": "Upgrading × IRM Jambidan"
+      },
+      "subjudul": {
+        "id": "",
+        "en": ""
+      },
+      "ringkas": {
+        "id": "",
+        "en": ""
+      },
+      "waktu": {
+        "id": "19–20 Juli 2025",
+        "en": "July 19–20, 2025"
+      },
+      "deskripsi": {
+        "id": "UPGRADING PCPM/PCNA Sleman × IRM Jambidan merupakan kegiatan penguatan kaderisasi dan pengembangan gerakan dakwah yang diselenggarakan melalui kolaborasi antara PCPM Sleman, PCNA Sleman, dan Ikatan Remaja Muhammadiyah (IRM) Jambidan. Kegiatan ini dilaksanakan pada 19–20 Juli 2025 di Wisma Erlangga, Kaliurang, dengan mengangkat pembahasan mengenai kaderisasi sebagai salah satu fondasi penting dalam menjaga keberlangsungan gerakan dakwah Muhammadiyah.",
+        "en": "The PCPM/PCNA Sleman × IRM Jambidan Upgrading is a cadre-strengthening and da’wah development activity run in collaboration between PCPM Sleman, PCNA Sleman, and Ikatan Remaja Muhammadiyah (IRM) Jambidan. It took place on July 19–20, 2025 at Wisma Erlangga, Kaliurang, with cadre formation as its theme, one of the key foundations for sustaining the Muhammadiyah da’wah movement."
+      },
+      "makna": {
+        "id": "Kaderisasi tidak hanya dipandang sebagai proses regenerasi kepemimpinan, tetapi juga sebagai bagian dari dakwah dalam membina, mendidik, dan mempersiapkan generasi muda agar memiliki keimanan, akhlak, serta komitmen dalam menyebarkan nilai-nilai Islam. Kolaborasi lintas organisasi ini menjadi ruang untuk mempererat ukhuwah, bertukar pengalaman, dan menyatukan semangat dalam membangun gerakan dakwah yang berkelanjutan.",
+        "en": "Cadre formation is seen not only as leadership succession, but as part of da’wah itself: guiding, educating, and preparing young people with faith, character, and commitment to spreading Islamic values. This cross-organization collaboration is a space to strengthen brotherhood, exchange experiences, and unite the spirit of building a sustainable da’wah movement."
+      },
+      "tujuan": {
+        "id": [
+          "Memperkuat pemahaman keislaman dan nilai-nilai dakwah Muhammadiyah di kalangan kader muda.",
+          "Meningkatkan kapasitas dan kualitas kader melalui pembinaan serta penguatan wawasan organisasi.",
+          "Menumbuhkan kesadaran bahwa kaderisasi merupakan bagian penting dari proses pembinaan dan keberlanjutan dakwah.",
+          "Membangun jiwa kepemimpinan, tanggung jawab, dan komitmen kader dalam menjalankan amanah organisasi.",
+          "Mempererat ukhuwah Islamiyah dan memperkuat kolaborasi antarkader PCPM, PCNA, dan IRM.",
+          "Mempersiapkan generasi muda yang mampu menjadi pelopor, pelangsung, dan penyempurna gerakan dakwah Islam berkemajuan."
+        ],
+        "en": [
+          "Strengthen Islamic understanding and Muhammadiyah da’wah values among young cadres.",
+          "Improve cadres’ capacity and quality through coaching and stronger organizational insight.",
+          "Build awareness that cadre formation is an important part of nurturing and sustaining da’wah.",
+          "Build leadership, responsibility, and commitment in carrying out the organization’s trust.",
+          "Strengthen Islamic brotherhood and collaboration among PCPM, PCNA, and IRM cadres.",
+          "Prepare young people to be pioneers, sustainers, and perfecters of the progressive Islamic da’wah movement."
+        ]
+      },
+      "tempat": {
+        "id": "Wisma Erlangga, Kaliurang",
+        "en": "Wisma Erlangga, Kaliurang"
+      },
+      "mitra": {
+        "id": "IRM Jambidan",
+        "en": "IRM Jambidan"
+      },
+      "fotos": [
+        "01.webp",
+        "02.webp",
+        "03.webp",
+        "04.webp"
+      ]
+    },
+    {
+      "id": "bahasa-arab",
+      "order": 9,
+      "published": true,
+      "sayap": "bersama",
+      "jalur": "masjid",
+      "icon": "translate",
+      "judul": {
+        "id": "Belajar Bahasa Arab",
+        "en": "Learning Arabic"
+      },
+      "subjudul": {
+        "id": "",
+        "en": ""
+      },
+      "ringkas": {
+        "id": "",
+        "en": ""
+      },
+      "waktu": {
+        "id": "Sebulan sekali",
+        "en": "Once a month"
+      },
+      "deskripsi": {
+        "id": "Kegiatan Belajar Bahasa Arab yang diselenggarakan oleh PCPM/PCNA Sleman merupakan salah satu upaya penguatan dakwah dan kaderisasi generasi muda melalui pembelajaran bahasa Arab. Kegiatan ini bertujuan untuk mengenalkan dan meningkatkan kemampuan generasi muda dalam memahami bahasa Arab sebagai bahasa Al-Qur’an dan sumber ajaran Islam.",
+        "en": "The Learning Arabic activity run by PCPM/PCNA Sleman is one way of strengthening da’wah and young cadres through Arabic lessons. It aims to introduce and improve young people’s ability to understand Arabic as the language of the Qur’an and the source of Islamic teachings."
+      },
+      "makna": {
+        "id": "Lebih dari sekadar mempelajari bahasa, kegiatan ini menjadi bagian dari ikhtiar menyiapkan generasi muda yang memiliki bekal keilmuan dan kemampuan untuk menyampaikan nilai-nilai Islam di tengah masyarakat. Dengan kemampuan bahasa Arab yang terus diasah, generasi muda diharapkan semakin percaya diri dalam mendukung aktivitas dakwah.",
+        "en": "More than learning a language, this activity is part of the effort to prepare young people with the knowledge and ability to convey Islamic values in society. As their Arabic keeps getting sharper, young people are expected to grow more confident in supporting da’wah activities."
+      },
+      "tujuan": {
+        "id": [
+          "Meningkatkan kemampuan dasar bahasa Arab di kalangan generasi muda wilayah Cabang Sleman.",
+          "Menumbuhkan kecintaan terhadap bahasa Arab sebagai bahasa Al-Qur’an dan khazanah keilmuan Islam.",
+          "Membantu generasi muda memahami sumber-sumber ajaran Islam secara lebih mendalam.",
+          "Membekali kader dengan kemampuan bahasa yang mendukung aktivitas dakwah dan komunikasi keislaman.",
+          "Mendorong lahirnya generasi muda yang berilmu, berkarakter Islami, dan siap berkontribusi dalam dakwah di masyarakat."
+        ],
+        "en": [
+          "Improve basic Arabic skills among young people in Sleman Branch.",
+          "Nurture love for Arabic as the language of the Qur’an and Islamic scholarship.",
+          "Help young people understand the sources of Islamic teaching more deeply.",
+          "Equip cadres with language skills that support da’wah and Islamic communication.",
+          "Encourage a knowledgeable generation of Islamic character, ready to contribute to da’wah in society."
+        ]
+      },
+      "tempat": {
+        "id": "Masjid Al Istiqomah",
+        "en": "Al Istiqomah Mosque"
+      },
+      "mitra": {
+        "id": "",
+        "en": ""
+      },
+      "fotos": [
+        "01.webp"
+      ]
+    },
+    {
+      "id": "bakti-sosial",
+      "order": 10,
+      "published": true,
+      "sayap": "bersama",
+      "jalur": "sosial",
+      "icon": "water_drop",
+      "judul": {
+        "id": "Bakti Sosial",
+        "en": "Social Service"
+      },
+      "subjudul": {
+        "id": "",
+        "en": ""
+      },
+      "ringkas": {
+        "id": "",
+        "en": ""
+      },
+      "waktu": {
+        "id": "Sebulan sekali",
+        "en": "Once a month"
+      },
+      "deskripsi": {
+        "id": "Bakti Sosial merupakan kegiatan sosial dan kemanusiaan yang diinisiasi oleh PCPM dan PCNA Sleman sebagai wujud kepedulian dan pengabdian kepada masyarakat. Kegiatan ini diwujudkan melalui berbagai aksi nyata, seperti pemberian santunan, kepedulian terhadap lingkungan, donor darah, penyaluran bantuan kemanusiaan, serta pendampingan masyarakat yang membutuhkan. Salah satu kontribusi yang pernah dilaksanakan adalah pendistribusian air bersih bagi masyarakat di wilayah Gunungkidul.",
+        "en": "Social Service is a social and humanitarian activity initiated by PCPM and PCNA Sleman as an expression of care and devotion to the community. It takes the form of real actions such as giving charity, caring for the environment, blood donation, distributing humanitarian aid, and accompanying people in need. One contribution so far was distributing clean water to communities in Gunungkidul."
+      },
+      "makna": {
+        "id": "Bakti Sosial adalah manifestasi dakwah bil hal, yaitu menyampaikan nilai-nilai Islam melalui tindakan nyata yang menghadirkan manfaat dan menjawab kebutuhan masyarakat. Dakwah tidak hanya disampaikan melalui lisan, tetapi juga dirasakan manfaatnya secara langsung oleh masyarakat, serta menumbuhkan generasi muda yang peka terhadap persoalan sosial dan siap menjadi bagian dari solusi.",
+        "en": "Social Service is a manifestation of da’wah bil hal, conveying Islamic values through real action that brings benefit and answers community needs. Da’wah is not only spoken but felt directly by the community, nurturing young people who are sensitive to social issues and ready to be part of the solution."
+      },
+      "tujuan": {
+        "id": [
+          "Mengembangkan gerakan dakwah Islam melalui aksi sosial dan pelayanan kemanusiaan sebagai bentuk implementasi dakwah bil hal.",
+          "Menumbuhkan kepedulian sosial, empati, dan semangat tolong-menolong di kalangan kader Muhammadiyah.",
+          "Membantu meringankan beban masyarakat yang membutuhkan melalui santunan dan penyaluran bantuan kemanusiaan.",
+          "Memberikan kontribusi nyata dalam memenuhi kebutuhan dasar masyarakat, seperti akses air bersih dan bantuan sosial lainnya.",
+          "Meningkatkan kesadaran akan pentingnya menjaga kebersihan, kesehatan, dan kelestarian lingkungan.",
+          "Mendorong partisipasi kader dalam kegiatan donor darah dan aksi kemanusiaan sebagai bentuk kepedulian terhadap sesama.",
+          "Mempererat ukhuwah Islamiyah dan hubungan sosial antara kader Muhammadiyah dengan masyarakat.",
+          "Membentuk generasi muda yang religius, responsif, dan berjiwa sosial serta mampu menghadirkan nilai-nilai Islam dalam kehidupan bermasyarakat."
+        ],
+        "en": [
+          "Develop the Islamic da’wah movement through social action and humanitarian service as da’wah bil hal.",
+          "Nurture social concern, empathy, and a spirit of mutual help among Muhammadiyah cadres.",
+          "Ease the burden of people in need through charity and humanitarian aid.",
+          "Make real contributions to meeting basic needs, such as access to clean water and other social assistance.",
+          "Raise awareness of cleanliness, health, and environmental sustainability.",
+          "Encourage cadres to take part in blood donation and humanitarian action as care for others.",
+          "Strengthen Islamic brotherhood and social ties between Muhammadiyah cadres and the community.",
+          "Shape a religious, responsive, socially minded generation who bring Islamic values into community life."
+        ]
+      },
+      "tempat": {
+        "id": "",
+        "en": ""
+      },
+      "mitra": {
+        "id": "",
+        "en": ""
+      },
+      "fotos": [
+        "01.webp",
+        "02.webp"
+      ]
+    },
+    {
+      "id": "jatam",
+      "order": 11,
+      "published": true,
+      "sayap": "bersama",
+      "jalur": "youthpreneur",
+      "icon": "agriculture",
+      "judul": {
+        "id": "JATAM",
+        "en": "JATAM"
+      },
+      "subjudul": {
+        "id": "Jamaah Tani Muhammadiyah",
+        "en": "Muhammadiyah Farmers Community"
+      },
+      "ringkas": {
+        "id": "",
+        "en": ""
+      },
+      "waktu": {
+        "id": "Masa panen",
+        "en": "Harvest season"
+      },
+      "deskripsi": {
+        "id": "JATAM (Jamaah Tani Muhammadiyah) merupakan gerakan pemberdayaan ekonomi umat dan pengembangan dakwah melalui sektor pertanian yang diinisiasi oleh PCPM dan PCNA Sleman. Kegiatan ini menjadi wadah bagi para kader untuk mengembangkan potensi pertanian melalui kajian kewirausahaan, pelatihan bisnis, pengembangan UMKM, pemasaran digital, serta pendampingan usaha berbasis pertanian. Salah satu bentuk implementasinya adalah budidaya dan panen talas di lingkungan Cabang Sleman.",
+        "en": "JATAM (Jamaah Tani Muhammadiyah, the Muhammadiyah Farmers Community) is a community economic empowerment and da’wah movement through agriculture, initiated by PCPM and PCNA Sleman. It is a place for cadres to develop agricultural potential through entrepreneurship studies, business training, MSME development, digital marketing, and farm-based business mentoring. One implementation is taro cultivation and harvest within Sleman Branch."
+      },
+      "makna": {
+        "id": "Lebih dari sekadar kegiatan pertanian, JATAM merupakan wujud dakwah bil hal. Melalui sektor pertanian, dakwah diwujudkan dalam bentuk pemberdayaan ekonomi, pemanfaatan sumber daya alam, penguatan ketahanan pangan, serta penanaman nilai-nilai Islam seperti kerja keras, amanah, gotong royong, dan kepedulian terhadap lingkungan.",
+        "en": "More than farming, JATAM is da’wah bil hal. Through agriculture, da’wah takes the form of economic empowerment, use of natural resources, stronger food security, and instilling Islamic values such as hard work, trustworthiness, mutual cooperation, and care for the environment."
+      },
+      "tujuan": {
+        "id": [
+          "Mengembangkan dakwah Islam melalui pemberdayaan ekonomi dan sektor pertanian sebagai bentuk nyata dakwah bil hal.",
+          "Mengoptimalkan pemanfaatan lahan dan sumber daya lokal menjadi kegiatan pertanian yang produktif dan bernilai ekonomi.",
+          "Meningkatkan pengetahuan dan keterampilan kader dalam bidang pertanian, kewirausahaan, serta pengelolaan usaha.",
+          "Memberikan pembekalan mengenai pengembangan UMKM, strategi bisnis, pemasaran digital, dan pendampingan usaha berbasis pertanian.",
+          "Menumbuhkan jiwa kemandirian, kerja keras, gotong royong, dan tanggung jawab yang berlandaskan nilai-nilai Islam.",
+          "Mendorong keterlibatan aktif kader dalam kegiatan pertanian sebagai sarana pengabdian dan pemberdayaan masyarakat.",
+          "Membangun kemandirian ekonomi umat serta berkontribusi terhadap ketahanan pangan dan kesejahteraan masyarakat."
+        ],
+        "en": [
+          "Develop Islamic da’wah through economic empowerment and agriculture as da’wah bil hal.",
+          "Make better use of land and local resources for productive, economically valuable farming.",
+          "Improve cadres’ knowledge and skills in agriculture, entrepreneurship, and business management.",
+          "Provide training in MSME development, business strategy, digital marketing, and farm-based business mentoring.",
+          "Nurture independence, hard work, mutual cooperation, and responsibility grounded in Islamic values.",
+          "Encourage cadres’ active involvement in farming as service and community empowerment.",
+          "Build the community’s economic self-reliance and contribute to food security and welfare."
+        ]
+      },
+      "tempat": {
+        "id": "Lahan Wilayah Sleman",
+        "en": "Sleman Area farmland"
+      },
+      "mitra": {
+        "id": "",
+        "en": ""
+      },
+      "fotos": [
+        "01.webp",
+        "02.webp"
+      ]
+    },
+    {
+      "id": "dakwah-produktif",
+      "order": 12,
+      "published": true,
+      "sayap": "bersama",
+      "jalur": "youthpreneur",
+      "icon": "storefront",
+      "judul": {
+        "id": "Dakwah Produktif",
+        "en": "Productive Da’wah"
+      },
+      "subjudul": {
+        "id": "",
+        "en": ""
+      },
+      "ringkas": {
+        "id": "",
+        "en": ""
+      },
+      "waktu": {
+        "id": "By moment",
+        "en": "By moment"
+      },
+      "deskripsi": {
+        "id": "Dakwah Produktif merupakan program pemberdayaan dan pengembangan kemandirian ekonomi umat yang diinisiasi oleh PCPM dan PCNA Sleman. Kegiatan ini menjadi wadah bagi para pemuda untuk memperluas wawasan dan keterampilan dalam bidang kewirausahaan melalui kajian bisnis, pelatihan usaha, pengembangan UMKM, pemasaran digital (digital marketing), serta pendampingan usaha pemuda. Program ini membuka ruang kolaborasi dengan berbagai mitra, seperti T2Net, MnCO, dan pihak lainnya.",
+        "en": "Productive Da’wah is a program for empowerment and building the community’s economic self-reliance, initiated by PCPM and PCNA Sleman. It gives young people a place to broaden their knowledge and skills in entrepreneurship through business studies, business training, MSME development, digital marketing, and business mentoring. The program opens collaboration with partners such as T2Net, MnCO, and others."
+      },
+      "makna": {
+        "id": "Lebih dari sekadar program pengembangan bisnis, Dakwah Produktif merupakan wujud dakwah bil hal. Kegiatan ini berupaya menanamkan pemahaman bahwa kemandirian ekonomi, semangat berwirausaha, dan aktivitas bisnis yang berlandaskan prinsip syariah juga merupakan bagian dari pengamalan nilai-nilai Islam.",
+        "en": "More than a business development program, Productive Da’wah is da’wah bil hal. It seeks to instill the understanding that economic independence, entrepreneurial spirit, and business built on sharia principles are also part of practicing Islamic values."
+      },
+      "tujuan": {
+        "id": [
+          "Mengembangkan dakwah Islam melalui pemberdayaan ekonomi dan kewirausahaan sebagai bentuk implementasi dakwah bil hal.",
+          "Meningkatkan wawasan dan keterampilan pemuda dalam membangun serta mengelola usaha secara mandiri dan berkelanjutan.",
+          "Memberikan pembekalan praktis mengenai kewirausahaan, pengembangan UMKM, dan strategi pemasaran digital.",
+          "Mendorong tumbuhnya jiwa wirausaha yang berlandaskan nilai-nilai Islam, seperti kejujuran, amanah, tanggung jawab, dan kebermanfaatan.",
+          "Memfasilitasi pendampingan dan pengembangan usaha pemuda agar mampu berkembang serta memiliki daya saing.",
+          "Memperluas jejaring dan kolaborasi dengan berbagai mitra dalam mendukung pemberdayaan ekonomi kader dan masyarakat.",
+          "Mencetak generasi muda yang mandiri, produktif, dan mampu menjadikan aktivitas ekonomi sebagai sarana pengabdian serta dakwah di tengah masyarakat."
+        ],
+        "en": [
+          "Develop Islamic da’wah through economic empowerment and entrepreneurship as da’wah bil hal.",
+          "Improve young people’s knowledge and skills in building and running independent, sustainable businesses.",
+          "Provide practical training in entrepreneurship, MSME development, and digital marketing strategy.",
+          "Encourage an entrepreneurial spirit based on Islamic values such as honesty, trustworthiness, responsibility, and usefulness.",
+          "Facilitate mentoring and growth of young people’s businesses so they can develop and compete.",
+          "Expand networks and collaboration with partners to support the economic empowerment of cadres and the community.",
+          "Raise an independent, productive generation that uses economic activity as service and da’wah in society."
+        ]
+      },
+      "tempat": {
+        "id": "Fleksibel",
+        "en": "Flexible"
+      },
+      "mitra": {
+        "id": "T2Net, MnCO, dan mitra lainnya",
+        "en": "T2Net, MnCO, and other partners"
+      },
+      "fotos": [
+        "01.webp",
+        "02.webp",
+        "03.webp",
+        "04.webp",
+        "05.webp"
+      ]
+    },
+    {
+      "id": "peternakan",
+      "order": 13,
+      "published": true,
+      "sayap": "bersama",
+      "jalur": "youthpreneur",
+      "icon": "pets",
+      "judul": {
+        "id": "Workshop Peternakan",
+        "en": "Livestock Workshop"
+      },
+      "subjudul": {
+        "id": "",
+        "en": ""
+      },
+      "ringkas": {
+        "id": "",
+        "en": ""
+      },
+      "waktu": {
+        "id": "23 November 2025",
+        "en": "November 23, 2025"
+      },
+      "deskripsi": {
+        "id": "Workshop Peternakan dan Pengelolaan Keuangan Usaha Berbasis Syariah merupakan kegiatan pemberdayaan dan penguatan dakwah ekonomi yang bertujuan meningkatkan pengetahuan, keterampilan, serta kemandirian ekonomi para pemuda Muslim. Kegiatan ini memberikan pembekalan praktis mengenai manajemen dan pemeliharaan ternak, pengelolaan keuangan usaha peternakan, serta alternatif pembiayaan berbasis syariah. Workshop ini pernah dilaksanakan dengan praktik langsung di peternakan kambing wilayah Cabang Sleman.",
+        "en": "The Livestock and Sharia-Based Business Finance Workshop is an empowerment and economic da’wah activity that aims to raise young Muslims’ knowledge, skills, and economic independence. It gives practical training on livestock management and care, finance for livestock businesses, and sharia-based financing alternatives. It has been held with hands-on practice at a goat farm in Sleman Branch."
+      },
+      "makna": {
+        "id": "Lebih dari sekadar peningkatan keterampilan ekonomi, workshop ini merupakan bagian dari ikhtiar dakwah bil hal. Dakwah diwujudkan tidak hanya melalui ceramah dan pengajian, tetapi juga melalui pemberdayaan, penguatan kemandirian ekonomi, serta penciptaan peluang usaha yang halal dan berkelanjutan, dengan prinsip kejujuran, amanah, tanggung jawab, dan keadilan.",
+        "en": "More than building economic skills, this workshop is part of the effort of da’wah bil hal. Da’wah takes form not only in lectures and study circles, but in empowerment, stronger economic independence, and creating lawful, sustainable business opportunities, guided by honesty, trustworthiness, responsibility, and justice."
+      },
+      "tujuan": {
+        "id": [
+          "Mengembangkan dakwah melalui pemberdayaan ekonomi umat sebagai bentuk implementasi dakwah bil hal.",
+          "Meningkatkan pengetahuan dan keterampilan pemuda dalam manajemen serta pengembangan usaha peternakan.",
+          "Memberikan pemahaman tentang pengelolaan keuangan dan pembiayaan usaha berdasarkan prinsip ekonomi syariah.",
+          "Menanamkan nilai-nilai Islam, seperti kejujuran, amanah, tanggung jawab, dan keadilan dalam aktivitas ekonomi.",
+          "Mendorong tumbuhnya jiwa kewirausahaan dan kemandirian ekonomi di kalangan kader Muhammadiyah.",
+          "Membentuk generasi muda yang mampu mengintegrasikan nilai-nilai keislaman dengan kegiatan ekonomi untuk memberikan manfaat bagi masyarakat."
+        ],
+        "en": [
+          "Develop da’wah through the community’s economic empowerment as da’wah bil hal.",
+          "Improve young people’s knowledge and skills in livestock business management and development.",
+          "Provide understanding of finance and business financing based on sharia economic principles.",
+          "Instill Islamic values such as honesty, trustworthiness, responsibility, and justice in economic activity.",
+          "Encourage entrepreneurship and economic independence among Muhammadiyah cadres.",
+          "Shape young people who integrate Islamic values with economic activity for the benefit of society."
+        ]
+      },
+      "tempat": {
+        "id": "Barokah Sejahtera Farm, Triharjo",
+        "en": "Barokah Sejahtera Farm, Triharjo"
+      },
+      "mitra": {
+        "id": "",
+        "en": ""
+      },
+      "fotos": [
+        "01.webp",
+        "02.webp",
+        "03.webp",
+        "04.webp"
+      ]
+    },
+    {
+      "id": "fasi",
+      "order": 14,
+      "published": true,
+      "sayap": "bersama",
+      "jalur": "kreatif",
+      "icon": "emoji_events",
+      "judul": {
+        "id": "Festival Anak Sholeh",
+        "en": "Festival Anak Sholeh"
+      },
+      "subjudul": {
+        "id": "FASI",
+        "en": "FASI · Pious Children’s Festival"
+      },
+      "ringkas": {
+        "id": "",
+        "en": ""
+      },
+      "waktu": {
+        "id": "Setahun sekali",
+        "en": "Once a year"
+      },
+      "deskripsi": {
+        "id": "Festival Anak Sholeh (FASI) merupakan kegiatan tahunan yang diinisiasi oleh PCPM dan PCNA Sleman sebagai wadah syiar Islam, pembinaan keagamaan, dan pengembangan potensi anak sejak usia dini. Kegiatan ini dikemas dalam bentuk festival edukatif dan kreatif yang menghadirkan berbagai perlombaan bernuansa Islami, seperti hafalan surat pendek, lomba adzan, mewarnai, tartil Al-Qur’an, serta berbagai aktivitas edukatif lainnya.",
+        "en": "Festival Anak Sholeh (FASI, the Pious Children’s Festival) is an annual activity initiated by PCPM and PCNA Sleman as a place for Islamic outreach, religious guidance, and developing children’s potential from an early age. It is packaged as an educational, creative festival with Islamic-themed contests such as memorizing short surahs, adhan, coloring, Qur’an tartil recitation, and other educational activities."
+      },
+      "makna": {
+        "id": "Lebih dari ajang perlombaan, Festival Anak Sholeh merupakan bentuk dakwah edukatif dan pembinaan generasi Qur’ani yang bertujuan menanamkan kecintaan terhadap Islam sejak dini. Melalui pendekatan yang kreatif dan kompetitif secara positif, dakwah dihadirkan dengan cara yang dekat dengan dunia anak-anak, sekaligus mendorong mereka membiasakan membaca dan menghafal Al-Qur’an, mengumandangkan adzan, serta mengamalkan nilai-nilai Islam dalam kehidupan sehari-hari.",
+        "en": "More than a competition, the Pious Children’s Festival is educational da’wah and the nurturing of a Qur’an-loving generation, aiming to instill love for Islam from an early age. Through a creative, positively competitive approach, da’wah is brought close to children’s world while encouraging them to get used to reciting and memorizing the Qur’an, calling the adhan, and practicing Islamic values daily."
+      },
+      "tujuan": {
+        "id": [
+          "Menyemarakkan syiar Islam melalui kegiatan edukatif dan perlombaan bernuansa Islami bagi anak-anak.",
+          "Menanamkan kecintaan terhadap Al-Qur’an dan ajaran Islam sejak usia dini.",
+          "Mendorong anak-anak untuk meningkatkan kemampuan membaca, menghafal, dan melantunkan ayat suci Al-Qur’an.",
+          "Mengembangkan potensi, bakat, dan kreativitas anak dalam bidang keagamaan, seni, dan keterampilan.",
+          "Membentuk karakter anak yang religius, percaya diri, disiplin, dan berakhlak mulia.",
+          "Menghadirkan metode dakwah yang menyenangkan dan sesuai dengan perkembangan serta dunia anak-anak.",
+          "Menumbuhkan semangat kompetisi yang sehat, sportivitas, dan ukhuwah Islamiyah sejak dini.",
+          "Mendorong kolaborasi antara organisasi kepemudaan, keluarga, masjid, dan masyarakat dalam membina generasi Islami yang berkelanjutan."
+        ],
+        "en": [
+          "Enliven Islamic outreach through educational activities and Islamic-themed contests for children.",
+          "Instill love for the Qur’an and Islamic teachings from an early age.",
+          "Encourage children to improve their reading, memorizing, and reciting of the Qur’an.",
+          "Develop children’s potential, talents, and creativity in religion, arts, and skills.",
+          "Shape children who are religious, confident, disciplined, and of good character.",
+          "Offer a da’wah method that is fun and suited to children’s development and world.",
+          "Foster healthy competitive spirit, sportsmanship, and Islamic brotherhood from an early age.",
+          "Encourage collaboration among youth organizations, families, mosques, and the community in nurturing a lasting Islamic generation."
+        ]
+      },
+      "tempat": {
+        "id": "Fleksibel",
+        "en": "Flexible"
+      },
+      "mitra": {
+        "id": "",
+        "en": ""
+      },
+      "fotos": [
+        "01.webp",
+        "02.webp",
+        "03.webp"
+      ]
+    },
+    {
+      "id": "mewarnai",
+      "order": 15,
+      "published": true,
+      "sayap": "bersama",
+      "jalur": "kreatif",
+      "icon": "palette",
+      "judul": {
+        "id": "Lomba Mewarnai",
+        "en": "Coloring Contest"
+      },
+      "subjudul": {
+        "id": "",
+        "en": ""
+      },
+      "ringkas": {
+        "id": "",
+        "en": ""
+      },
+      "waktu": {
+        "id": "By moment",
+        "en": "By moment"
+      },
+      "deskripsi": {
+        "id": "Lomba Mewarnai merupakan kegiatan edukatif dan kreatif yang diselenggarakan sebagai bagian dari gerakan dakwah melalui pendekatan seni dan pendidikan anak. Kegiatan ini ditujukan bagi anak-anak usia TK hingga SD kelas 2 dengan menghadirkan ruang berekspresi, berkreasi, dan belajar mengenal nilai-nilai keislaman melalui aktivitas mewarnai.",
+        "en": "The Coloring Contest is an educational, creative activity held as part of the da’wah movement through arts and children’s education. It is meant for children from kindergarten to grade 2, giving them space to express themselves, create, and learn about Islamic values through coloring."
+      },
+      "makna": {
+        "id": "Lebih dari sekadar perlombaan, Lomba Mewarnai menjadi salah satu bentuk dakwah edukatif dan kultural yang berupaya menanamkan nilai-nilai Islam melalui media seni yang dekat dengan dunia anak-anak. Anak-anak tidak hanya memperoleh pengalaman berkarya dan berkompetisi secara sehat, tetapi juga semakin mengenal nilai-nilai keislaman dan tumbuh menjadi generasi yang kreatif, berakhlak mulia, serta mencintai Islam.",
+        "en": "More than a contest, the Coloring Contest is a form of educational and cultural da’wah that instills Islamic values through an art medium close to children’s world. Children gain experience in creating and competing healthily, get to know Islamic values better, and grow into a creative, well-mannered generation who love Islam."
+      },
+      "tujuan": {
+        "id": [
+          "Menanamkan nilai-nilai keislaman dan kecintaan terhadap ajaran Islam sejak usia dini melalui media seni dan kreativitas.",
+          "Menghadirkan dakwah Islam dengan pendekatan edukatif, menyenangkan, dan sesuai dengan perkembangan dunia anak.",
+          "Memperkenalkan syiar Islam melalui tema dan karya visual yang mengandung pesan-pesan kebaikan.",
+          "Mengembangkan kreativitas, imajinasi, dan kemampuan berekspresi anak melalui kegiatan mewarnai.",
+          "Menumbuhkan karakter positif, seperti percaya diri, ketekunan, kedisiplinan, dan sportivitas.",
+          "Memberikan ruang bagi anak-anak untuk belajar, berinteraksi, dan membangun pengalaman positif dalam lingkungan yang Islami.",
+          "Mendorong keterlibatan keluarga dan masyarakat dalam mendukung pendidikan karakter serta pembinaan keislaman generasi penerus."
+        ],
+        "en": [
+          "Instill Islamic values and love for Islamic teachings from an early age through art and creativity.",
+          "Deliver da’wah with an educational, fun approach suited to children’s development.",
+          "Introduce Islamic outreach through themes and visual work that carry messages of goodness.",
+          "Develop children’s creativity, imagination, and self-expression through coloring.",
+          "Nurture positive character such as confidence, perseverance, discipline, and sportsmanship.",
+          "Give children space to learn, interact, and build positive experiences in an Islamic environment.",
+          "Encourage families and the community to support character education and Islamic guidance for the next generation."
+        ]
+      },
+      "tempat": {
+        "id": "Fleksibel",
+        "en": "Flexible"
+      },
+      "mitra": {
+        "id": "",
+        "en": ""
+      },
+      "fotos": [
+        "01.webp",
+        "02.webp",
+        "03.webp",
+        "04.webp",
+        "05.webp",
+        "06.webp",
+        "07.webp"
+      ]
+    },
+    {
+      "id": "amm-mengajar",
+      "order": 16,
+      "published": true,
+      "sayap": "bersama",
+      "jalur": "edukasi",
+      "icon": "school",
+      "judul": {
+        "id": "AMM Mengajar",
+        "en": "AMM Mengajar"
+      },
+      "subjudul": {
+        "id": "“Aksi Cahaya Ilmu”",
+        "en": "“Aksi Cahaya Ilmu” (Light of Knowledge Action)"
+      },
+      "ringkas": {
+        "id": "",
+        "en": ""
+      },
+      "waktu": {
+        "id": "Setahun dua kali (by moment)",
+        "en": "Twice a year (by moment)"
+      },
+      "deskripsi": {
+        "id": "Volunteer Mengajar “Aksi Cahaya Ilmu” merupakan kegiatan sosial-keagamaan non-profit yang diinisiasi oleh PCPM dan PCNA Sleman sebagai wujud nyata gerakan dakwah melalui pendidikan dan pengabdian kepada masyarakat. Kegiatan ini dilaksanakan secara berkala melalui kunjungan edukatif ke berbagai Taman Pendidikan Al-Qur’an (TPA) di lingkungan masjid wilayah Tridadi pada 12 September 2025–1 Maret 2026. Dengan pendekatan fun learning, para relawan menghadirkan pendampingan membaca Al-Qur’an dan Iqra’, kajian keislaman tematik, edukasi dan praktik ibadah, serta permainan edukatif bernuansa Islami secara gratis dan kolaboratif bersama pengajar TPA setempat.",
+        "en": "Volunteer Teaching “Aksi Cahaya Ilmu” (Light of Knowledge Action) is a non-profit social-religious activity initiated by PCPM and PCNA Sleman as a real expression of da’wah through education and community service. It runs periodically through educational visits to Qur’an kindergartens (TPA) at mosques in the Tridadi area from September 12, 2025 to March 1, 2026. With a fun-learning approach, volunteers offer help reading the Qur’an and Iqra’, themed Islamic studies, worship education and practice, and Islamic-themed educational games, free of charge and in collaboration with local TPA teachers."
+      },
+      "makna": {
+        "id": "Lebih dari sekadar kegiatan pendidikan, “Aksi Cahaya Ilmu” merupakan ikhtiar dakwah bil lisan dan bil hal dalam menanamkan nilai-nilai Islam sejak dini melalui pengajaran, keteladanan, dan pengabdian nyata. Kegiatan ini menjadi sarana untuk memperluas syiar Islam, membangun kedekatan generasi muda dengan Al-Qur’an, serta menumbuhkan kecintaan anak-anak terhadap ajaran Islam dalam kehidupan sehari-hari.",
+        "en": "More than an educational activity, “Aksi Cahaya Ilmu” is an effort of da’wah both in word and in deed, instilling Islamic values from an early age through teaching, example, and real service. It is a way to broaden Islamic outreach, bring young people closer to the Qur’an, and grow children’s love for Islamic teachings in daily life."
+      },
+      "tujuan": {
+        "id": [
+          "Menyebarluaskan dakwah Islam melalui pendidikan Al-Qur’an dan pembinaan keislaman sejak usia dini.",
+          "Meningkatkan kemampuan santri dalam membaca Al-Qur’an dan Iqra’ serta memahami dasar-dasar ajaran Islam.",
+          "Menanamkan nilai-nilai keislaman, akhlak mulia, dan kebiasaan beribadah dalam kehidupan sehari-hari.",
+          "Menghadirkan metode dakwah yang kreatif, interaktif, dan menyenangkan agar lebih dekat dengan dunia anak-anak.",
+          "Menghidupkan syiar Islam serta memperkuat peran masjid dan TPA sebagai pusat pendidikan dan pembinaan umat.",
+          "Menumbuhkan kepedulian sosial dan semangat pengabdian para kader Pemuda Muhammadiyah dan Nasyiatul Aisyiyah melalui kegiatan kerelawanan.",
+          "Memperkuat kolaborasi antara PCPM/PCNA Sleman, pengajar TPA, dan masyarakat dalam membangun generasi Islami yang berkelanjutan."
+        ],
+        "en": [
+          "Spread Islamic da’wah through Qur’an education and Islamic guidance from an early age.",
+          "Improve students’ ability to read the Qur’an and Iqra’ and understand the basics of Islamic teaching.",
+          "Instill Islamic values, good character, and worship habits in daily life.",
+          "Offer a creative, interactive, and fun da’wah method closer to children’s world.",
+          "Enliven Islamic outreach and strengthen the role of mosques and TPAs as centers of education and guidance.",
+          "Nurture social concern and the spirit of service of Pemuda Muhammadiyah and Nasyiatul Aisyiyah cadres through volunteering.",
+          "Strengthen collaboration among PCPM/PCNA Sleman, TPA teachers, and the community in building a lasting Islamic generation."
+        ]
+      },
+      "tempat": {
+        "id": "Masjid Wilayah Sleman",
+        "en": "Sleman Area Mosque"
+      },
+      "mitra": {
+        "id": "Pengajar TPA setempat",
+        "en": "Local TPA teachers"
+      },
+      "fotos": [
+        "01.webp",
+        "02.webp",
+        "03.webp",
+        "04.webp",
+        "05.webp",
+        "06.webp"
+      ]
+    }
+  ]
+}

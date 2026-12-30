@@ -1,0 +1,452 @@
+[
+  {
+    "id": 14,
+    "user_id": "df4678ac-422b-47b5-a3f1-02bde817eae0",
+    "name": "A",
+    "notes": null,
+    "created_at": "2026-08-13 04:10:40.861962+00",
+    "updated_at": "2026-08-13 04:10:40.861962+00",
+    "vitc_lab": null
+  },
+  {
+    "id": 15,
+    "user_id": "3d3a7229-f063-4d8f-82e1-7bce2e7f4e5c",
+    "name": "A",
+    "notes": null,
+    "created_at": "2026-08-13 04:24:11.896076+00",
+    "updated_at": "2026-08-13 04:24:11.896076+00",
+    "vitc_lab": null
+  },
+  {
+    "id": 23,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Tes",
+    "notes": null,
+    "created_at": "2026-08-13 05:26:12.05516+00",
+    "updated_at": "2026-08-13 05:26:12.05516+00",
+    "vitc_lab": null
+  },
+  {
+    "id": 24,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Tes dari Katon",
+    "notes": null,
+    "created_at": "2026-08-13 07:36:56.576473+00",
+    "updated_at": "2026-08-13 07:36:56.576473+00",
+    "vitc_lab": null
+  },
+  {
+    "id": 26,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Kalibrasi Final - Mangga A",
+    "notes": null,
+    "created_at": "2026-08-14 08:24:10.477564+00",
+    "updated_at": "2026-08-14 08:24:10.477564+00",
+    "vitc_lab": null
+  },
+  {
+    "id": 45,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Pengamatan 5 - Mangga C",
+    "notes": null,
+    "created_at": "2026-08-19 08:05:30.656249+00",
+    "updated_at": "2026-08-19 08:05:30.656249+00",
+    "vitc_lab": 5.28
+  },
+  {
+    "id": 44,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Pengamatan 5 - Mangga B",
+    "notes": null,
+    "created_at": "2026-08-19 08:05:26.355947+00",
+    "updated_at": "2026-08-19 08:05:26.355947+00",
+    "vitc_lab": 12.32
+  },
+  {
+    "id": 43,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Pengamatan 5 - Mangga A",
+    "notes": null,
+    "created_at": "2026-08-19 08:05:21.631907+00",
+    "updated_at": "2026-08-19 08:05:21.631907+00",
+    "vitc_lab": 5.28
+  },
+  {
+    "id": 42,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Pengamatan 4 - Mangga C",
+    "notes": null,
+    "created_at": "2026-08-18 08:10:24.157245+00",
+    "updated_at": "2026-08-18 08:10:24.157245+00",
+    "vitc_lab": 5.72
+  },
+  {
+    "id": 41,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Pengamatan 4 - Mangga B",
+    "notes": null,
+    "created_at": "2026-08-18 08:10:20.329839+00",
+    "updated_at": "2026-08-18 08:10:20.329839+00",
+    "vitc_lab": 5.72
+  },
+  {
+    "id": 40,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Pengamatan 4 - Mangga A",
+    "notes": null,
+    "created_at": "2026-08-18 08:10:16.034397+00",
+    "updated_at": "2026-08-18 08:10:16.034397+00",
+    "vitc_lab": 5.94
+  },
+  {
+    "id": 39,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Pengamatan 3 - Mangga C",
+    "notes": null,
+    "created_at": "2026-08-17 06:28:14.59662+00",
+    "updated_at": "2026-08-17 06:28:14.59662+00",
+    "vitc_lab": 7.04
+  },
+  {
+    "id": 38,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Pengamatan 3 - Mangga B",
+    "notes": null,
+    "created_at": "2026-08-17 06:28:10.731223+00",
+    "updated_at": "2026-08-17 06:28:10.731223+00",
+    "vitc_lab": 4.4
+  },
+  {
+    "id": 37,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Pengamatan 3 - Mangga A",
+    "notes": null,
+    "created_at": "2026-08-17 06:28:06.41115+00",
+    "updated_at": "2026-08-17 06:28:06.41115+00",
+    "vitc_lab": 6.6
+  },
+  {
+    "id": 36,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Pengamatan 2 - Mangga C",
+    "notes": null,
+    "created_at": "2026-08-16 06:23:15.284517+00",
+    "updated_at": "2026-08-16 06:23:15.284517+00",
+    "vitc_lab": 5.5
+  },
+  {
+    "id": 35,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Pengamatan 2 - Mangga B",
+    "notes": null,
+    "created_at": "2026-08-16 06:23:10.893672+00",
+    "updated_at": "2026-08-16 06:23:10.893672+00",
+    "vitc_lab": 4.84
+  },
+  {
+    "id": 34,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Pengamatan 2 - Mangga A",
+    "notes": null,
+    "created_at": "2026-08-16 06:23:06.762762+00",
+    "updated_at": "2026-08-16 06:23:06.762762+00",
+    "vitc_lab": 4.84
+  },
+  {
+    "id": 33,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Pengamatan 1 - Mangga C",
+    "notes": null,
+    "created_at": "2026-08-15 04:41:49.02404+00",
+    "updated_at": "2026-08-15 04:41:49.02404+00",
+    "vitc_lab": 13.42
+  },
+  {
+    "id": 32,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Pengamatan 1 - Mangga B",
+    "notes": null,
+    "created_at": "2026-08-15 04:38:07.253394+00",
+    "updated_at": "2026-08-15 04:38:07.253394+00",
+    "vitc_lab": 14.96
+  },
+  {
+    "id": 31,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Pengamatan 1 - Mangga A",
+    "notes": null,
+    "created_at": "2026-08-15 04:33:03.58353+00",
+    "updated_at": "2026-08-15 04:33:03.58353+00",
+    "vitc_lab": 20.24
+  },
+  {
+    "id": 30,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Kalibrasi Finall - Mangga C",
+    "notes": null,
+    "created_at": "2026-08-14 10:21:00.608568+00",
+    "updated_at": "2026-08-14 10:21:00.608568+00",
+    "vitc_lab": 9.24
+  },
+  {
+    "id": 29,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Kalibrasi Finall - Mangga B",
+    "notes": null,
+    "created_at": "2026-08-14 09:51:50.466868+00",
+    "updated_at": "2026-08-14 09:51:50.466868+00",
+    "vitc_lab": 11
+  },
+  {
+    "id": 27,
+    "user_id": "4ff27d23-4cfe-4481-a227-6d7a37ac8e26",
+    "name": "Kalibrasi Finall  - Mangga A",
+    "notes": null,
+    "created_at": "2026-08-14 09:05:48.383652+00",
+    "updated_at": "2026-08-14 09:05:48.383652+00",
+    "vitc_lab": 7.26
+  },
+  {
+    "id": 49,
+    "user_id": null,
+    "name": "1 - A",
+    "notes": null,
+    "created_at": "2026-08-29 23:47:33.180587+00",
+    "updated_at": "2026-08-29 23:47:33.180587+00",
+    "vitc_lab": 80.96
+  },
+  {
+    "id": 50,
+    "user_id": null,
+    "name": "1 - B",
+    "notes": null,
+    "created_at": "2026-08-29 23:47:33.180587+00",
+    "updated_at": "2026-08-29 23:47:33.180587+00",
+    "vitc_lab": 59.84
+  },
+  {
+    "id": 51,
+    "user_id": null,
+    "name": "1 - C",
+    "notes": null,
+    "created_at": "2026-08-29 23:47:33.180587+00",
+    "updated_at": "2026-08-29 23:47:33.180587+00",
+    "vitc_lab": 53.68
+  },
+  {
+    "id": 52,
+    "user_id": null,
+    "name": "2 - A",
+    "notes": null,
+    "created_at": "2026-08-29 23:47:33.180587+00",
+    "updated_at": "2026-08-29 23:47:33.180587+00",
+    "vitc_lab": 19.36
+  },
+  {
+    "id": 53,
+    "user_id": null,
+    "name": "2 - B",
+    "notes": null,
+    "created_at": "2026-08-29 23:47:33.180587+00",
+    "updated_at": "2026-08-29 23:47:33.180587+00",
+    "vitc_lab": 19.36
+  },
+  {
+    "id": 54,
+    "user_id": null,
+    "name": "2 - C",
+    "notes": null,
+    "created_at": "2026-08-29 23:47:33.180587+00",
+    "updated_at": "2026-08-29 23:47:33.180587+00",
+    "vitc_lab": 22
+  },
+  {
+    "id": 55,
+    "user_id": null,
+    "name": "3 - A",
+    "notes": null,
+    "created_at": "2026-08-29 23:47:33.180587+00",
+    "updated_at": "2026-08-29 23:47:33.180587+00",
+    "vitc_lab": 26.4
+  },
+  {
+    "id": 56,
+    "user_id": null,
+    "name": "3 - B",
+    "notes": null,
+    "created_at": "2026-08-29 23:47:33.180587+00",
+    "updated_at": "2026-08-29 23:47:33.180587+00",
+    "vitc_lab": 17.6
+  },
+  {
+    "id": 57,
+    "user_id": null,
+    "name": "3 - C",
+    "notes": null,
+    "created_at": "2026-08-29 23:47:33.180587+00",
+    "updated_at": "2026-08-29 23:47:33.180587+00",
+    "vitc_lab": 28.16
+  },
+  {
+    "id": 58,
+    "user_id": null,
+    "name": "4 - A",
+    "notes": null,
+    "created_at": "2026-08-29 23:47:33.180587+00",
+    "updated_at": "2026-08-29 23:47:33.180587+00",
+    "vitc_lab": 23.76
+  },
+  {
+    "id": 59,
+    "user_id": null,
+    "name": "4 - B",
+    "notes": null,
+    "created_at": "2026-08-29 23:47:33.180587+00",
+    "updated_at": "2026-08-29 23:47:33.180587+00",
+    "vitc_lab": 22.88
+  },
+  {
+    "id": 60,
+    "user_id": null,
+    "name": "4 - C",
+    "notes": null,
+    "created_at": "2026-08-29 23:47:33.180587+00",
+    "updated_at": "2026-08-29 23:47:33.180587+00",
+    "vitc_lab": 22.88
+  },
+  {
+    "id": 61,
+    "user_id": null,
+    "name": "5 - A",
+    "notes": null,
+    "created_at": "2026-08-29 23:47:33.180587+00",
+    "updated_at": "2026-08-29 23:47:33.180587+00",
+    "vitc_lab": 21.12
+  },
+  {
+    "id": 62,
+    "user_id": null,
+    "name": "5 - B",
+    "notes": null,
+    "created_at": "2026-08-29 23:47:33.180587+00",
+    "updated_at": "2026-08-29 23:47:33.180587+00",
+    "vitc_lab": 49.28
+  },
+  {
+    "id": 63,
+    "user_id": null,
+    "name": "5 - C",
+    "notes": null,
+    "created_at": "2026-08-29 23:47:33.180587+00",
+    "updated_at": "2026-08-29 23:47:33.180587+00",
+    "vitc_lab": 21.12
+  },
+  {
+    "id": 66,
+    "user_id": null,
+    "name": "t",
+    "notes": null,
+    "created_at": "2026-09-03 01:56:33.92179+00",
+    "updated_at": "2026-09-03 01:56:33.92179+00",
+    "vitc_lab": null
+  },
+  {
+    "id": 67,
+    "user_id": null,
+    "name": "te",
+    "notes": null,
+    "created_at": "2026-09-03 01:56:33.967249+00",
+    "updated_at": "2026-09-03 01:56:33.967249+00",
+    "vitc_lab": null
+  },
+  {
+    "id": 68,
+    "user_id": null,
+    "name": "tes",
+    "notes": null,
+    "created_at": "2026-09-03 01:56:34.145773+00",
+    "updated_at": "2026-09-03 01:56:34.145773+00",
+    "vitc_lab": null
+  },
+  {
+    "id": 69,
+    "user_id": null,
+    "name": "A",
+    "notes": null,
+    "created_at": "2026-09-03 02:06:10.47045+00",
+    "updated_at": "2026-09-03 02:06:10.47045+00",
+    "vitc_lab": null
+  },
+  {
+    "id": 70,
+    "user_id": null,
+    "name": "Baru",
+    "notes": null,
+    "created_at": "2026-09-03 02:42:10.135032+00",
+    "updated_at": "2026-09-03 02:42:10.135032+00",
+    "vitc_lab": null
+  },
+  {
+    "id": 71,
+    "user_id": null,
+    "name": "Baru",
+    "notes": null,
+    "created_at": "2026-09-03 02:42:46.93793+00",
+    "updated_at": "2026-09-03 02:42:46.93793+00",
+    "vitc_lab": null
+  },
+  {
+    "id": 72,
+    "user_id": null,
+    "name": "Baru",
+    "notes": null,
+    "created_at": "2026-09-03 02:43:08.28809+00",
+    "updated_at": "2026-09-03 02:43:08.28809+00",
+    "vitc_lab": null
+  },
+  {
+    "id": 73,
+    "user_id": null,
+    "name": "Baru",
+    "notes": null,
+    "created_at": "2026-09-03 02:46:56.958091+00",
+    "updated_at": "2026-09-03 02:46:56.958091+00",
+    "vitc_lab": null
+  },
+  {
+    "id": 74,
+    "user_id": null,
+    "name": "Baru",
+    "notes": null,
+    "created_at": "2026-09-03 02:53:06.472538+00",
+    "updated_at": "2026-09-03 02:53:06.472538+00",
+    "vitc_lab": null
+  },
+  {
+    "id": 75,
+    "user_id": null,
+    "name": "Baru",
+    "notes": null,
+    "created_at": "2026-09-03 02:53:22.203005+00",
+    "updated_at": "2026-09-03 02:53:22.203005+00",
+    "vitc_lab": null
+  },
+  {
+    "id": 76,
+    "user_id": null,
+    "name": "Baru",
+    "notes": null,
+    "created_at": "2026-09-03 02:54:16.51299+00",
+    "updated_at": "2026-09-03 02:54:16.51299+00",
+    "vitc_lab": null
+  },
+  {
+    "id": 77,
+    "user_id": null,
+    "name": "Baru",
+    "notes": null,
+    "created_at": "2026-09-03 06:26:14.63591+00",
+    "updated_at": "2026-09-03 06:26:14.63591+00",
+    "vitc_lab": null
+  }
+]

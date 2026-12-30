@@ -1,0 +1,82 @@
+---
+// Tirai transisi saat ganti bahasa: melebar dari tombol bendera, menutup layar,
+// lalu menyusut di halaman baru. Dimatikan jika perangkat meminta animasi dikurangi.
+import { langOf, LANG_NAME } from '../i18n/ui';
+const lang = langOf(Astro.currentLocale);
+---
+<div class="veil" data-veil aria-hidden="true">
+  <div class="card">
+    <span class="flag" data-veil-flag></span>
+    <span class="name" data-veil-name>{LANG_NAME[lang]}</span>
+    <span class="bar"><span class="fill"></span></span>
+  </div>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const veil = document.querySelector<HTMLElement>('[data-veil]')!;
+  const flag = veil.querySelector<HTMLElement>('[data-veil-flag]')!;
+  const name = veil.querySelector<HTMLElement>('[data-veil-name]')!;
+
+  // Tiba dari ganti bahasa: tirai masih menutup, isi dengan bahasa aktif lalu buka.
+  if (root.classList.contains('veil-in')) {
+    const active = document.querySelector('[data-lang-link][aria-current="true"]');
+    const svg = active?.querySelector('svg');
+    if (svg) flag.replaceChildren(svg.cloneNode(true));
+    if (active) name.textContent = active.getAttribute('aria-label');
+    window.setTimeout(() => {
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('veil-in')));
+    }, 90);
+  }
+
+  // Kembali lewat tombol "back" (halaman dari cache): pastikan tirai tidak menutup layar.
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      veil.classList.remove('is-cover');
+      root.classList.remove('veil-in');
+    }
+  });
+</script>
+
+<style>
+  .veil {
+    position: fixed; inset: 0; z-index: 200; pointer-events: none;
+    display: grid; place-items: center;
+    background:
+      radial-gradient(55% 55% at 50% 50%, rgba(255, 255, 255, 0.16), transparent 70%),
+      linear-gradient(120deg, #0b1f4d 0%, #1b3a7c 42%, #009c48 100%);
+    clip-path: circle(0px at var(--vx, 92%) var(--vy, 38px));
+    transition: clip-path 0.42s cubic-bezier(0.65, 0, 0.25, 1);
+  }
+  .veil.is-cover {
+    clip-path: circle(150vmax at var(--vx, 92%) var(--vy, 38px));
+    transition-duration: 0.36s;
+    pointer-events: all;
+  }
+  /* di halaman tujuan: langsung menutup (tanpa animasi), lalu dibuka oleh skrip */
+  :global(html.veil-in) .veil {
+    clip-path: circle(150vmax at var(--vx, 92%) var(--vy, 38px));
+    transition: none;
+    pointer-events: all;
+  }
+
+  .card {
+    display: grid; justify-items: center; gap: 14px; color: #fff;
+    opacity: 0; transform: translateY(10px) scale(0.96);
+    transition: opacity 0.15s, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .is-cover .card { opacity: 1; transform: none; transition: opacity 0.22s 0.1s, transform 0.3s 0.1s cubic-bezier(0.22, 1, 0.36, 1); }
+  :global(html.veil-in) .card { opacity: 1; transform: none; transition: none; }
+
+  .flag :global(svg) { width: 76px; height: 51px; border-radius: 6px; box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.3); }
+  .name { font-family: var(--f-display); font-size: clamp(28px, 5vw, 40px); font-weight: 700; letter-spacing: 0.01em; }
+  .bar { width: 120px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+  .fill { display: block; height: 100%; width: 100%; background: #fff; transform-origin: left; transform: scaleX(0); }
+  .is-cover .fill { animation: fill 0.3s 0.12s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  :global(html.veil-in) .fill { transform: scaleX(1); }
+  @keyframes fill { to { transform: scaleX(1); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .veil { display: none; }
+  }
+</style>

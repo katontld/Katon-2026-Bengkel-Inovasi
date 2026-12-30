@@ -1,0 +1,39 @@
+[
+  {
+    "id": 8,
+    "user_id": null,
+    "coefficients": "{0}",
+    "intercept": 0,
+    "mape": 14.72,
+    "calibrated_at": "2026-09-02 02:59:39.557808+00",
+    "mangga_id": null,
+    "model_type": "rf",
+    "model_data": {
+      "type": "random_forest",
+      "rfStd": [
+        210.9543014,
+        314.2489389,
+        207.025577,
+        121.8787345,
+        75.52942995,
+        3.958701971
+      ],
+      "rfMean": [
+        812.0324074,
+        1093.919444,
+        676.0916667,
+        470.1416667,
+        255.2064815,
+        24.28277778
+      ],
+      "features": [
+        "nir_s",
+        "nir_t",
+        "nir_u",
+        "nir_v",
+        "nir_w",
+        "temperature"
+      ]
+    }
+  }
+]

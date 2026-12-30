@@ -1,0 +1,62 @@
+---
+import { PROGRAM, JALUR, type Jalur } from '../data/program';
+import { langOf, useT } from '../i18n/ui';
+
+const lang = langOf(Astro.currentLocale);
+const t = useT(lang).paths;
+const list = (Object.keys(JALUR) as Jalur[]).filter((k) => PROGRAM.some((p) => p.jalur === k)).map((k) => ({
+  key: k,
+  label: JALUR[k].label[lang],
+  ikon: JALUR[k].ikon,
+  deskripsi: '',
+  items: PROGRAM.filter((p) => p.jalur === k).map((p) => p.nama[lang]),
+}));
+---
+<section class="jalur" id="jalur" aria-labelledby="jalur-title">
+  <div class="container">
+    <div class="head reveal">
+      <h2 class="h-section" id="jalur-title">{t.h2}</h2>
+      <p class="lead">{t.lead}</p>
+    </div>
+    <ul class="grid">
+      {list.map((j) => (
+        <li class:list={['tile', 'reveal', `j-${j.key}`]}>
+          <span class="ic"><span class="icon">{j.ikon}</span></span>
+          <h3>{j.label}</h3>
+          <p class="d">{j.deskripsi}</p>
+          <p class="names"><b>{t.count(j.items.length)}</b> &middot; {j.items.join(', ')}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .jalur { padding-block: var(--section-y); }
+  .head { display: grid; gap: 12px; justify-items: center; text-align: center; margin-bottom: 40px; }
+  /* kolom menyesuaikan jumlah jalur yang punya program */
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+  .tile {
+    min-width: 0;
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 20px; border-radius: var(--r-lg);
+    background: color-mix(in srgb, var(--body) 75%, white);
+    border: 1px solid color-mix(in srgb, var(--tab) 80%, transparent);
+    transition: transform 0.3s var(--ease), box-shadow 0.3s;
+  }
+  .tile:hover { transform: translateY(-4px); box-shadow: var(--shadow-1); }
+  .ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--tab); color: var(--ink2); }
+  .ic .icon { font-size: 24px; }
+  h3 { font-size: 19px; font-weight: 700; color: var(--ink2); }
+  .d { font-size: 14px; line-height: 1.55; color: var(--ink); }
+  .names { margin-top: auto; padding-top: 10px; border-top: 1px dashed color-mix(in srgb, var(--ink2) 25%, transparent); font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+  .names b { color: var(--ink2); }
+
+  .j-kajian { --tab: var(--j-kajian-tab); --body: var(--j-kajian-body); --ink2: var(--j-kajian-ink); }
+  .j-kreatif { --tab: var(--j-kreatif-tab); --body: var(--j-kreatif-body); --ink2: var(--j-kreatif-ink); }
+  .j-sosial { --tab: var(--j-sosial-tab); --body: var(--j-sosial-body); --ink2: var(--j-sosial-ink); }
+  .j-ekonomi { --tab: var(--j-ekonomi-tab); --body: var(--j-ekonomi-body); --ink2: var(--j-ekonomi-ink); }
+  .j-anak { --tab: var(--j-anak-tab); --body: var(--j-anak-body); --ink2: var(--j-anak-ink); }
+  .j-lainnya { --tab: var(--j-lainnya-tab); --body: var(--j-lainnya-body); --ink2: var(--j-lainnya-ink); }
+
+</style>

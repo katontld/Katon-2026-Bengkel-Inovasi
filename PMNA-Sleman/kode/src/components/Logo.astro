@@ -1,0 +1,46 @@
+---
+// Logo PMNA Sleman = lambang Pemuda Muhammadiyah + lambang Nasyiatul Aisyiyah dalam satu kapsul putih
+// (kapsul putih menjaga kedua logo tetap terbaca di atas foto gelap maupun latar terang).
+import pm from '../assets/logo/pm-emblem.svg';
+import na from '../assets/logo/na.svg';
+
+interface Props { light?: boolean; lazy?: boolean }
+const { light = false, lazy = false } = Astro.props;
+const loading = lazy ? 'lazy' : undefined; // logo header tetap langsung dimuat; logo footer lazy
+---
+<span class:list={['logo', { light }]}>
+  <span class="mark" aria-hidden="true">
+    <img class="pm" src={pm.src} width="38" height="38" alt="" loading={loading} decoding="async" />
+    <span class="bar"></span>
+    <img class="na" src={na.src} width="33" height="38" alt="" loading={loading} decoding="async" />
+  </span>
+  <span class="word">
+    <span class="name">PMNA Sleman</span>
+    <span class="sub">PCPM &middot; PCNA</span>
+  </span>
+</span>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .mark {
+    display: inline-flex; align-items: center; gap: 7px; flex: none;
+    padding: 5px 11px; border-radius: 999px; background: #fff;
+    box-shadow: 0 0 0 1px rgba(27, 58, 124, 0.1), 0 6px 14px -8px rgba(11, 31, 77, 0.5);
+  }
+  .mark img { display: block; height: 34px; width: auto; }
+  .bar { width: 1px; height: 24px; background: rgba(27, 58, 124, 0.18); }
+  .word { display: flex; flex-direction: column; line-height: 1.05; }
+  .name { font-family: var(--f-display); font-weight: 700; font-size: 19px; color: var(--navy-ink); white-space: nowrap; }
+  .sub { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; color: var(--ink-soft); }
+  .light .name { color: #fff; }
+  .light .sub { color: rgba(255, 255, 255, 0.78); }
+
+  @media (max-width: 480px) {
+    .logo { gap: 8px; }
+    .mark { padding: 4px 9px; gap: 6px; }
+    .mark img { height: 28px; }
+    .bar { height: 20px; }
+    .name { font-size: 16.5px; }
+    .sub { display: none; }
+  }
+</style>

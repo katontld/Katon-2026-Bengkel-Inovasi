@@ -1,0 +1,94 @@
+---
+// Bagian "Jejak Kegiatan" — desain dinding (dipilih client). Desain lain (Accordion/Deck/Desk) masih ada sebagai komponen tapi tidak dipakai.
+import { Image } from 'astro:assets';
+import JejakWall from './JejakWall.astro';
+import { galeri } from '../data/galeri';
+import { langOf, useT } from '../i18n/ui';
+import { withLang } from '../i18n/paths';
+
+const lang = langOf(Astro.currentLocale);
+const t = useT(lang).trail;
+const fotos = galeri(lang);
+---
+<section class="jejak" id="jejak" data-jejak>
+  <div class="container">
+    <div class="head reveal">
+      <div>
+        <h2 class="h-section">{t.h2}</h2>
+      </div>
+      <div class="side">
+        <a class="glink" href={withLang(lang, '/galeri')}>{t.gallery} <span class="icon">arrow_forward</span></a>
+      </div>
+    </div>
+
+    <div class="variants">
+      <JejakWall />
+    </div>
+  </div>
+
+  <dialog class="gallery" data-gallery aria-label={t.dlgLabel}>
+    <div class="g-head">
+      <h3>{t.dlgTitle}</h3>
+      <button type="button" class="round-btn on-light" aria-label={t.close} data-close><span class="icon">close</span></button>
+    </div>
+    <ul class="g-grid">
+      {fotos.map((g) => (
+        <li>
+          <figure>
+            <Image format="webp" src={g.img} alt={t.tileAlt(g.caption)} widths={[360, 640]} sizes="(max-width: 600px) 46vw, 300px" loading="lazy" />
+            <figcaption>{g.caption}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </dialog>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-jejak]')!;
+  // galeri penuh (dipakai semua opsi)
+  const dlg = root.querySelector<HTMLDialogElement>('[data-gallery]')!;
+  root.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('[data-open-gallery]')) dlg.showModal();
+  });
+  dlg.querySelector('[data-close]')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg) dlg.close();
+  });
+</script>
+
+<style>
+  .jejak { padding-block: var(--section-y); background: linear-gradient(180deg, var(--bg), #e9f0fb 70%, #e6f4ec); overflow: hidden; overflow: clip; }
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; margin-bottom: 28px; }
+  .head .h-section { margin-top: 6px; }
+  .head .lead { max-width: 52ch; }
+  .side { display: grid; gap: 10px; justify-items: start; }
+  .glink { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; color: var(--green-deep); text-decoration: none; }
+  .glink:hover { text-decoration: underline; }
+  .glink .icon { font-size: 18px; }
+
+  .variants { margin-top: 24px; }
+
+  /* galeri penuh */
+  .gallery {
+    width: min(1100px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
+    padding: 0; border: 0; border-radius: var(--r-lg);
+    background: var(--bg); color: var(--ink);
+    box-shadow: var(--shadow-3);
+  }
+  .gallery::backdrop { background: rgba(11, 31, 77, 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .g-head {
+    position: sticky; top: 0; z-index: 1;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 16px 20px; background: rgba(246, 248, 252, 0.9);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .g-head h3 { font-size: 22px; }
+  .g-grid { list-style: none; margin: 0; padding: 20px; columns: 3 260px; column-gap: 14px; }
+  .g-grid li { break-inside: avoid; margin-bottom: 14px; }
+  .g-grid figure { margin: 0; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+  .g-grid img { width: 100%; height: auto; }
+  .g-grid figcaption { padding: 8px 12px; font-size: 13px; font-weight: 600; color: var(--navy); }
+  @media (max-width: 600px) { .g-grid { columns: 2 140px; padding: 12px; column-gap: 10px; } }
+</style>

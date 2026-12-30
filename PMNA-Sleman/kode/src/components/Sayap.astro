@@ -1,0 +1,273 @@
+---
+import { Image } from 'astro:assets';
+import { PROGRAM, SAYAP, JALUR, type Sayap } from '../data/program';
+import { langOf, useT } from '../i18n/ui';
+import { withLang } from '../i18n/paths';
+import pmFull from '../assets/logo/pm.svg';
+import pmEmblem from '../assets/logo/pm-emblem.svg';
+import naLogo from '../assets/logo/na.svg';
+
+const lang = langOf(Astro.currentLocale);
+const t = useT(lang).wings;
+// logo di samping pengantar tiap sayap
+const logos: Record<Sayap, string[]> = {
+  pm: [pmFull.src],
+  na: [naLogo.src],
+  bersama: [pmEmblem.src, naLogo.src],
+};
+const groups = (Object.keys(SAYAP) as Sayap[]).map((key) => ({
+  key,
+  label: SAYAP[key].label[lang],
+  singkat: SAYAP[key].singkat[lang],
+  intro: SAYAP[key].intro[lang],
+  items: PROGRAM.filter((p) => p.sayap === key),
+}));
+---
+<section class="sayap" id="sayap" data-sayap>
+  <div class="container">
+    <div class="head reveal">
+      <div>
+        <h2 class="h-section">{t.h2}</h2>
+      </div>
+      <div class="controls">
+        <div class="tabs" role="tablist" aria-label={t.choose}>
+          {groups.map((g, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${g.key}`}
+              aria-controls={`panel-${g.key}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              class:list={['tab', `tab-${g.key}`]}
+              data-tab={g.key}
+            >
+              <span class="long">{g.label}</span>
+              <span class="short" aria-hidden="true">{g.singkat}</span>
+              <span class="count">{g.items.length}</span>
+            </button>
+          ))}
+        </div>
+        <div class="arrows">
+          <button type="button" class="round-btn on-light" aria-label={t.left} data-prev><span class="icon">arrow_back</span></button>
+          <button type="button" class="round-btn on-light" aria-label={t.right} data-next><span class="icon">arrow_forward</span></button>
+        </div>
+      </div>
+    </div>
+
+    {groups.map((g, i) => (
+      <div
+        class="panel"
+        role="tabpanel"
+        id={`panel-${g.key}`}
+        aria-labelledby={`tab-${g.key}`}
+        hidden={i !== 0}
+        data-panel={g.key}
+      >
+        <div class="intro">
+          <span class="wl" aria-hidden="true">{logos[g.key].map((src) => <img src={src} alt="" height="76" loading="lazy" decoding="async" />)}</span>
+          <p>{g.intro}</p>
+        </div>
+        <ul class="rail" data-rail>
+          {g.items.map((p) => (
+            <li class:list={['folder', `j-${p.jalur}`]}>
+              <div class="tab-strip">
+                <span class="icon">{JALUR[p.jalur].ikon}</span>
+                {JALUR[p.jalur].label[lang]}
+              </div>
+              <article class="body">
+                <div class="thumb">
+                  {p.foto ? (
+                    <Image format="webp" src={p.foto} alt={t.photoAlt(p.nama[lang])} widths={[400, 720]} sizes="(max-width: 600px) 80vw, 320px" />
+                  ) : (
+                    <div class="no-photo">
+                      <span class="icon big">{p.ikon}</span>
+                      <span>{t.noPhoto}</span>
+                    </div>
+                  )}
+                </div>
+                <div class="text">
+                  <div class="title-row">
+                    <h3><a href={withLang(lang, `/program/${p.id}`)} class="stretch">{p.nama[lang]}</a></h3>
+                    <span class="badge-icon"><span class="icon">{p.ikon}</span></span>
+                  </div>
+                  {p.kepanjangan && <p class="full">{p.kepanjangan[lang]}</p>}
+                  <p class="desc">{p.ringkas[lang]}</p>
+                </div>
+                <p class="when"><span class="icon">event_repeat</span>{p.waktu[lang]}</p>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <p class="all"><a href={withLang(lang, '/program')}>{t.all} <span class="icon">arrow_forward</span></a></p>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-sayap]')!;
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+  const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+  const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+  const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+
+  const activeRail = () => panels.find((p) => !p.hidden)!.querySelector<HTMLElement>('[data-rail]')!;
+  const updateArrows = () => {
+    const r = activeRail();
+    const max = r.scrollWidth - r.clientWidth - 4;
+    prev.disabled = r.scrollLeft <= 4;
+    next.disabled = r.scrollLeft >= max;
+  };
+  const select = (key: string, focus = false) => {
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === key;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    panels.forEach((p) => (p.hidden = p.dataset.panel !== key));
+    activeRail().scrollLeft = 0;
+    updateArrows();
+  };
+
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t.dataset.tab!));
+    t.addEventListener('keydown', (e) => {
+      const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!dir) return;
+      e.preventDefault();
+      select(tabs[(i + dir + tabs.length) % tabs.length].dataset.tab!, true);
+    });
+  });
+
+  const step = (dir: number) => {
+    const r = activeRail();
+    const card = r.querySelector<HTMLElement>('.folder');
+    const w = card ? card.offsetWidth + 24 : r.clientWidth * 0.8;
+    r.scrollBy({ left: dir * w, behavior: 'smooth' });
+  };
+  prev.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  root.querySelectorAll<HTMLElement>('[data-rail]').forEach((r) => r.addEventListener('scroll', updateArrows, { passive: true }));
+  window.addEventListener('resize', updateArrows);
+  updateArrows();
+</script>
+
+<style>
+  .sayap {
+    padding-block: var(--section-y);
+    background: linear-gradient(180deg, var(--bg) 0%, #eef3fb 60%, var(--bg) 100%);
+  }
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; margin-bottom: 28px; }
+  .head .h-section { margin-top: 6px; }
+  .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .tabs {
+    display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.6); border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  }
+  .tab {
+    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    border: 0; background: transparent; cursor: pointer;
+    padding: 8px 14px; border-radius: 999px;
+    font: 600 14px/1.2 var(--f-body); color: var(--ink-soft);
+    transition: background-color 0.25s, color 0.25s;
+  }
+  .tab:hover { color: var(--navy-ink); }
+  .tab .count { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: rgba(27, 58, 124, 0.08); }
+  .tab[aria-selected='true'] { color: #fff; }
+  .tab-pm[aria-selected='true'] { background: var(--navy); }
+  .tab-na[aria-selected='true'] { background: var(--green); }
+  .tab-bersama[aria-selected='true'] { background: var(--orange); }
+  .tab[aria-selected='true'] .count { background: rgba(255, 255, 255, 0.25); }
+  .arrows { display: flex; gap: 8px; }
+
+  .intro { display: flex; gap: 18px; align-items: center; max-width: 80ch; color: var(--ink-soft); margin-bottom: 8px; }
+  .intro p { margin: 0; }
+  .wl { flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-1); }
+  .wl img { display: block; height: 76px; width: auto; max-width: 220px; }
+
+  .rail {
+    list-style: none; margin: 0 calc(max(16px, env(safe-area-inset-left, 0px)) * -1); padding: 28px max(16px, env(safe-area-inset-left, 0px)) 32px;
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 24px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(16px, env(safe-area-inset-left, 0px));
+    scrollbar-width: none; align-items: stretch;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  @media (min-width: 768px) {
+    .rail { margin-inline: -32px; padding-inline: 32px; scroll-padding-inline: 32px; }
+  }
+
+  /* kartu folder bertab (draf Stitch) */
+  .folder { scroll-snap-align: start; display: flex; flex-direction: column; transition: transform 0.35s var(--ease); }
+  .folder .body { flex: 1; }
+  .folder:hover { transform: translateY(-6px); }
+  .tab-strip {
+    display: inline-flex; align-items: center; gap: 6px;
+    width: 72%; height: 34px; padding-inline: 14px;
+    border-radius: 14px 14px 0 0;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.02em;
+    background: var(--tab); color: var(--ink2);
+  }
+  .tab-strip .icon { font-size: 16px; }
+  .stretch { color: inherit; text-decoration: none; }
+  .stretch::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .stretch:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .all { margin: 4px 0 0; text-align: center; }
+  .all a { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--green-deep); text-decoration: none; padding: 10px 18px; border-radius: 999px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-1); }
+  .all a:hover { background: var(--bg); }
+  .all .icon { font-size: 18px; }
+  .body {
+    position: relative;
+    display: flex; flex-direction: column; gap: 14px;
+    min-height: 380px;
+    padding: 14px 14px 18px;
+    border-radius: 0 20px 20px 20px;
+    background: var(--body);
+    border: 1px solid color-mix(in srgb, var(--tab) 70%, transparent);
+    box-shadow: 0 14px 28px -12px color-mix(in srgb, var(--ink2) 30%, transparent);
+  }
+  .thumb { aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: rgba(255, 255, 255, 0.6); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+  .folder:hover .thumb img { transform: scale(1.04); }
+  .no-photo {
+    height: 100%; display: grid; place-content: center; justify-items: center; gap: 6px;
+    color: var(--ink2); font-size: 12px; font-weight: 600; text-align: center;
+    background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0 10px, rgba(255, 255, 255, 0.4) 10px 20px);
+  }
+  .no-photo .big { font-size: 40px; opacity: 0.7; }
+  .text { display: grid; gap: 4px; padding-inline: 4px; flex: 1; align-content: start; }
+  .title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  h3 { font-size: 21px; font-weight: 700; color: var(--ink2); }
+  .badge-icon { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.75); color: var(--ink2); }
+  .badge-icon .icon { font-size: 17px; }
+  .full { font-size: 12.5px; font-weight: 600; color: var(--ink2); opacity: 0.8; }
+  .desc { font-size: 14px; line-height: 1.55; color: var(--ink); margin-top: 4px; }
+  .when {
+    display: flex; align-items: center; gap: 6px; padding: 10px 4px 0; margin-top: auto;
+    border-top: 1px dashed color-mix(in srgb, var(--ink2) 25%, transparent);
+    font-size: 12.5px; font-weight: 600; color: var(--ink2);
+  }
+  .when .icon { font-size: 16px; }
+
+  .j-kajian { --tab: var(--j-kajian-tab); --body: var(--j-kajian-body); --ink2: var(--j-kajian-ink); }
+  .j-kreatif { --tab: var(--j-kreatif-tab); --body: var(--j-kreatif-body); --ink2: var(--j-kreatif-ink); }
+  .j-sosial { --tab: var(--j-sosial-tab); --body: var(--j-sosial-body); --ink2: var(--j-sosial-ink); }
+  .j-ekonomi { --tab: var(--j-ekonomi-tab); --body: var(--j-ekonomi-body); --ink2: var(--j-ekonomi-ink); }
+  .j-anak { --tab: var(--j-anak-tab); --body: var(--j-anak-body); --ink2: var(--j-anak-ink); }
+  .j-lainnya { --tab: var(--j-lainnya-tab); --body: var(--j-lainnya-body); --ink2: var(--j-lainnya-ink); }
+
+  .short { display: none; }
+  @media (max-width: 600px) {
+    .controls { width: 100%; justify-content: space-between; }
+    .tabs { width: 100%; }
+    .tab { flex: 1; justify-content: center; }
+    .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .short { display: inline; }
+    .arrows { display: none; }
+    .intro { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .wl img { height: 62px; }
+  }
+</style>

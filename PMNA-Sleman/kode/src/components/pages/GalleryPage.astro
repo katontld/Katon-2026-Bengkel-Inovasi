@@ -1,0 +1,102 @@
+---
+// Halaman Galeri: filter per program, masonry, lightbox
+import PageShell from '../../layouts/PageShell.astro';
+import PageHero from '../PageHero.astro';
+import LbThumb from '../LbThumb.astro';
+import Lightbox from '../Lightbox.astro';
+import { PROGRAM } from '../../data/program';
+import { semuaFoto, fotoProgram } from '../../data/foto-program';
+import { langOf } from '../../i18n/ui';
+import { usePages } from '../../i18n/pages';
+
+const lang = langOf(Astro.currentLocale);
+const t = usePages(lang).gallery;
+
+// urut menurut daftar program, lalu nomor foto
+const order = PROGRAM.map((p) => p.id);
+const fotos = [...semuaFoto()].sort((a, b) => order.indexOf(a.prog) - order.indexOf(b.prog) || a.n - b.n);
+const chips = PROGRAM.filter((p) => fotoProgram(p.id).length > 0);
+const nama = (id: string) => PROGRAM.find((p) => p.id === id)!.nama[lang];
+---
+<PageShell title={t.metaTitle} description={t.metaDesc} current="gallery">
+  <PageHero eyebrow={t.eyebrow} title={t.title} lead={t.lead} crumbs={[{ label: t.title }]} />
+
+  <section class="gal" id="foto" data-gal>
+    <div class="container">
+      <div class="bar">
+        <div class="chips" role="group" aria-label={t.filterLabel}>
+          <button type="button" class="chip is-on" data-prog="all" aria-pressed="true">{t.all} <small>{fotos.length}</small></button>
+          {chips.map((p) => (
+            <button type="button" class="chip" data-prog={p.id} aria-pressed="false">{p.nama[lang]} <small>{fotoProgram(p.id).length}</small></button>
+          ))}
+        </div>
+        <p class="count" aria-live="polite" data-count>{t.count(fotos.length)}</p>
+      </div>
+
+      <ul class="masonry">
+        {fotos.map((f, i) => (
+          <li data-prog={f.prog}>
+            <LbThumb img={f.img} alt={t.photoAlt(nama(f.prog))} caption={nama(f.prog)} group="galeri" label={t.photoAlt(nama(f.prog))} />
+            <span class="cap" aria-hidden="true">{nama(f.prog)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Lightbox />
+</PageShell>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-gal]')!;
+  const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-prog].chip')];
+  const items = [...root.querySelectorAll<HTMLElement>('li[data-prog]')];
+  const count = root.querySelector<HTMLElement>('[data-count]')!;
+  const isEn = document.documentElement.lang === 'en';
+  const label = (n: number) => (isEn ? `${n} ${n === 1 ? 'photo' : 'photos'}` : `${n} foto`);
+
+  chips.forEach((c) => {
+    c.addEventListener('click', () => {
+      const sel = c.dataset.prog!;
+      chips.forEach((x) => {
+        const on = x === c;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-pressed', String(on));
+      });
+      let n = 0;
+      items.forEach((li) => {
+        const ok = sel === 'all' || li.dataset.prog === sel;
+        li.hidden = !ok;
+        if (ok) n += 1;
+      });
+      count.textContent = label(n);
+    });
+  });
+</script>
+
+<style>
+
+  .gal { padding-block: clamp(40px, 5vw, 64px) var(--section-y); }
+  .bar { display: grid; gap: 14px; margin-bottom: 22px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: #fff; color: var(--ink-soft); font: 600 13.5px/1.2 var(--f-body);
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .chip small { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: rgba(27, 58, 124, 0.08); }
+  .chip:hover { border-color: rgba(27, 58, 124, 0.4); color: var(--navy-ink); transform: translateY(-1px); }
+  .chip.is-on { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .chip.is-on small { background: rgba(255, 255, 255, 0.22); }
+  .count { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+
+  .masonry { list-style: none; margin: 0; padding: 0; columns: 4 240px; column-gap: 14px; }
+  .masonry li { position: relative; break-inside: avoid; margin-bottom: 14px; border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-1); }
+  .masonry li[hidden] { display: none; }
+  .cap {
+    position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 4px 11px; border-radius: 999px; pointer-events: none;
+    font-size: 12px; font-weight: 700; color: var(--navy-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background: rgba(255, 255, 255, 0.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  @media (max-width: 620px) { .masonry { columns: 2 140px; column-gap: 10px; } .masonry li { margin-bottom: 10px; } }
+</style>

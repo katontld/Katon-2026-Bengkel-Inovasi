@@ -1,0 +1,194 @@
+---
+// Opsi 3 — Tumpukan Kartu: kartu foto bertumpuk yang digeser; info program ikut berganti
+import { Image } from 'astro:assets';
+import { program } from '../data/galeri';
+import { fotoProgram } from '../data/foto-program';
+import { SAYAP } from '../data/program';
+import { langOf, useT } from '../i18n/ui';
+import { withLang } from '../i18n/paths';
+
+const lang = langOf(Astro.currentLocale);
+const t = useT(lang).trail;
+const ids = ['takbir', 'amm-mengajar', 'jatam', 'fasi', 'kaidah', 'journaling', 'bakti-sosial', 'peternakan'];
+const cards = ids.map((id) => ({ p: program(id), img: fotoProgram(id)[0].img }));
+---
+<div class="deck" data-deck data-n={cards.length}>
+  <div class="stage" data-stage role="group" aria-label={t.deckLabel} tabindex="0">
+    {cards.map((c, i) => (
+      <figure class="card" data-card style={`--k:${i}`}>
+        <Image format="webp" src={c.img} alt={t.tileAlt(c.p.nama[lang])} widths={[480, 800, 1100]} sizes="(max-width: 900px) 88vw, 520px" loading="lazy" draggable="false" />
+        <figcaption><span class:list={['pill', `pill-${c.p.sayap}`]}>{SAYAP[c.p.sayap].label[lang]}</span></figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <div class="panel">
+    <div class="infos" aria-live="polite">
+      {cards.map(({ p }, i) => (
+        <div class:list={['info', { 'is-on': i === 0 }]} data-info aria-hidden={i === 0 ? 'false' : 'true'}>
+          <h3>{p.nama[lang]}</h3>
+          {p.kepanjangan && <p class="full">{p.kepanjangan[lang]}</p>}
+          <p class="desc">{p.ringkas[lang]}</p>
+          <p class="when"><span class="icon">event_repeat</span>{p.waktu[lang]}</p>
+          <a class="more" href={withLang(lang, `/program/${p.id}`)} tabindex={i === 0 ? 0 : -1}>{t.viewProgram} <span class="icon">arrow_forward</span></a>
+        </div>
+      ))}
+    </div>
+
+    <div class="ctl">
+      <button type="button" class="round-btn on-light" aria-label={t.deckPrev} data-prev><span class="icon">arrow_back</span></button>
+      <span class="count" data-count>1 / {cards.length}</span>
+      <button type="button" class="round-btn on-light" aria-label={t.deckNext} data-next><span class="icon">arrow_forward</span></button>
+    </div>
+    <p class="hint"><span class="icon">swipe</span>{t.deckHint}</p>
+    <button type="button" class="btn btn-primary" data-open-gallery>
+      {t.open} <span class="btn-dot"><span class="icon">arrow_outward</span></span>
+    </button>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-deck]')!;
+  const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+  const cards = [...root.querySelectorAll<HTMLElement>('[data-card]')];
+  const infos = [...root.querySelectorAll<HTMLElement>('[data-info]')];
+  const count = root.querySelector<HTMLElement>('[data-count]')!;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const n = cards.length;
+  const rots = [0, -3.5, 3, -6, 5, -2, 0, 0];
+
+  let order = cards.map((_, i) => i); // order[0] = kartu paling depan
+  let busy = false;
+
+  const layout = () => {
+    order.forEach((ci, k) => {
+      const el = cards[ci];
+      el.style.setProperty('--k', String(k));
+      el.style.setProperty('--rot', `${rots[k] ?? 0}deg`);
+      el.setAttribute('aria-hidden', k === 0 ? 'false' : 'true');
+    });
+    infos.forEach((el, i) => {
+      const on = i === order[0];
+      el.classList.toggle('is-on', on);
+      el.setAttribute('aria-hidden', String(!on));
+      el.querySelector('a')!.tabIndex = on ? 0 : -1;
+    });
+    count.textContent = `${cards.indexOf(cards[order[0]]) + 1} / ${n}`;
+  };
+
+  const next = (dir = 1) => {
+    if (busy) return;
+    busy = true;
+    const front = cards[order[0]];
+    const done = () => {
+      order.push(order.shift()!);
+      front.classList.add('no-trans');
+      front.classList.remove('fly-l', 'fly-r');
+      front.style.transform = '';
+      layout();
+      requestAnimationFrame(() => requestAnimationFrame(() => { front.classList.remove('no-trans'); busy = false; }));
+    };
+    if (reduce) { done(); return; }
+    front.style.transform = '';
+    front.classList.add(dir > 0 ? 'fly-l' : 'fly-r');
+    window.setTimeout(done, 330);
+  };
+  const prev = () => {
+    if (busy) return;
+    order.unshift(order.pop()!);
+    layout();
+  };
+
+  root.querySelector('[data-next]')!.addEventListener('click', () => next(1));
+  root.querySelector('[data-prev]')!.addEventListener('click', prev);
+  stage.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); next(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+  });
+
+  // tarik kartu paling depan
+  let drag: { x: number; id: number } | null = null;
+  stage.addEventListener('pointerdown', (e) => {
+    const front = cards[order[0]];
+    if (busy || !front.contains(e.target as Node)) return;
+    drag = { x: e.clientX, id: e.pointerId };
+    stage.setPointerCapture(e.pointerId);
+    front.classList.add('no-trans');
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    const front = cards[order[0]];
+    front.style.transform = `translate(${dx}px, ${Math.abs(dx) * 0.06}px) rotate(${dx / 18}deg)`;
+  });
+  const end = (e: PointerEvent) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    const front = cards[order[0]];
+    drag = null;
+    front.classList.remove('no-trans');
+    if (Math.abs(dx) > 70) {
+      front.style.transform = '';
+      next(dx < 0 ? 1 : -1);
+    } else {
+      front.style.transform = '';
+    }
+  };
+  stage.addEventListener('pointerup', end);
+  stage.addEventListener('pointercancel', end);
+
+  layout();
+</script>
+
+<style>
+  .deck { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+
+  .stage {
+    position: relative; aspect-ratio: 4 / 3.3; max-width: 560px; width: 100%; margin-inline: auto;
+    touch-action: pan-y; outline-offset: 8px; cursor: grab; user-select: none;
+  }
+  .stage:active { cursor: grabbing; }
+  .card {
+    --rot: 0deg;
+    position: absolute; inset: 0 40px 28px 0; margin: 0; border-radius: var(--r-lg); overflow: hidden; background: #fff;
+    border: 6px solid #fff; box-shadow: 0 20px 40px -16px rgba(11, 31, 77, 0.5);
+    transform: translate(calc(var(--k) * 16px), calc(var(--k) * 12px)) rotate(var(--rot)) scale(calc(1 - var(--k) * 0.045));
+    transform-origin: 50% 100%;
+    z-index: calc(20 - var(--k)); opacity: 1;
+    transition: transform 0.55s var(--ease), opacity 0.35s;
+  }
+  .card:nth-child(n) { will-change: transform; }
+  .card[style*='--k:5'], .card[style*='--k:6'], .card[style*='--k:7'] { opacity: 0; pointer-events: none; }
+  .card :global(img) { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .card figcaption { position: absolute; left: 12px; top: 12px; }
+  .card.fly-l { transform: translate(-130%, 6%) rotate(-16deg) !important; opacity: 0; transition: transform 0.33s ease-in, opacity 0.33s; }
+  .card.fly-r { transform: translate(130%, 6%) rotate(16deg) !important; opacity: 0; transition: transform 0.33s ease-in, opacity 0.33s; }
+  .card.no-trans { transition: none !important; }
+
+  .panel { display: grid; gap: 18px; justify-items: start; align-content: center; }
+  .infos { display: grid; width: 100%; }
+  .info { grid-area: 1 / 1; display: grid; gap: 8px; align-content: start; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.35s, transform 0.5s var(--ease); }
+  .info.is-on { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.12s; }
+  .info h3 { font-size: clamp(30px, 3.6vw, 44px); font-weight: 700; }
+  .full { font-size: 14px; font-weight: 600; color: var(--green-deep); margin: 0; }
+  .desc { font-size: 16.5px; line-height: 1.7; color: var(--ink-soft); max-width: 48ch; margin: 0; }
+  .when { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--navy); margin: 4px 0 0; }
+  .when .icon { font-size: 18px; color: var(--green-deep); }
+  .more { justify-self: start; display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-weight: 700; font-size: 14.5px; color: var(--green-deep); text-decoration: none; }
+  .more:hover { text-decoration: underline; }
+  .more .icon { font-size: 18px; }
+
+  .ctl { display: flex; align-items: center; gap: 14px; }
+  .count { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--navy); min-width: 56px; text-align: center; }
+  .hint { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+  .hint .icon { font-size: 18px; color: var(--orange-deep); }
+
+  @media (max-width: 900px) {
+    .deck { grid-template-columns: 1fr; }
+    .stage { max-width: 460px; }
+    .info.is-on { transition-delay: 0s; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .info { transition: none; }
+  }
+</style>

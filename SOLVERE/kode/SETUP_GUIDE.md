@@ -1,0 +1,195 @@
+# SOLVERE Setup Guide
+
+## Prerequisites
+
+- Node.js 16+ and npm
+- Supabase account (free tier available at supabase.com)
+- HiveMQ Cloud account (free tier available at hivemq.com)
+- Git (for version control)
+
+## Step 1: Supabase Setup
+
+### 1.1 Create Supabase Project
+1. Go to [supabase.com](https://supabase.com) and create a new project
+2. Copy your **Project URL** and **Anon Key** from project settings
+3. Save these credentials securely
+
+### 1.2 Run Database Schema
+1. Go to Supabase Dashboard → SQL Editor
+2. Create a new query
+3. Copy the entire contents of `supabase_schema.sql` from this project
+4. Paste into the SQL Editor and click "Run"
+5. Wait for all queries to execute successfully
+
+### 1.3 Create Supabase Auth Users
+1. Go to Authentication → Users
+2. Add new user:
+   - Email: `admin@solvere.id`
+   - Password: (set a strong password)
+   - This will automatically be assigned 'developer' role
+3. Add another user:
+   - Email: `client@solvere.id`
+   - Password: (set a strong password)
+   - This will automatically be assigned 'client' role
+
+### 1.4 Get API Keys
+1. Go to Settings → API
+2. Copy:
+   - `Project URL` → `VITE_SUPABASE_URL`
+   - `anon public` key → `VITE_SUPABASE_ANON_KEY`
+
+## Step 2: HiveMQ Cloud Setup
+
+### 2.1 Create HiveMQ Cluster
+1. Go to [hivemq.com/mqtt-cloud-broker](https://hivemq.com/mqtt-cloud-broker)
+2. Create a new cluster (free tier)
+3. Once created, go to Cluster Details
+
+### 2.2 Create Credentials
+1. In HiveMQ, go to Access Management → Credentials
+2. Add new credentials:
+   - Username: `solvere`
+   - Password: (generate a strong password)
+3. Note the credentials
+
+### 2.3 Get Connection Details
+1. Go to Cluster Overview
+2. Find the Cluster URL (e.g., `xxxx.s.hivemq.cloud`)
+3. Fill in your `.env.local` file:
+   - `VITE_HIVEMQ_BROKER` = cluster URL
+   - `VITE_HIVEMQ_USERNAME` = `solvere`
+   - `VITE_HIVEMQ_PASSWORD` = your password
+   - `VITE_HIVEMQ_PORT` = `8884` (WebSocket secure)
+
+## Step 3: Environment Setup
+
+### 3.1 Create .env.local File
+1. Copy from `.env.example`:
+```bash
+cp .env.example .env.local
+```
+
+2. Fill in all variables:
+```env
+VITE_SUPABASE_URL=DIHAPUS
+VITE_SUPABASE_ANON_KEY=DIHAPUS
+VITE_HIVEMQ_BROKER=DIHAPUS
+VITE_HIVEMQ_USERNAME=DIHAPUS
+VITE_HIVEMQ_PASSWORD=DIHAPUS
+VITE_HIVEMQ_PORT=DIHAPUS
+```
+
+### 3.2 Verify Environment Variables
+```bash
+npm run dev
+```
+The app should start without errors at `http://localhost:5173`
+
+## Step 4: Local Development
+
+### 4.1 Install Dependencies (if not done)
+```bash
+npm install
+```
+
+### 4.2 Run Development Server
+```bash
+npm run dev
+```
+
+### 4.3 Login to Application
+- Developer Login:
+  - Email: `admin@solvere.id`
+  - Password: (your password)
+- Client Login:
+  - Email: `client@solvere.id`
+  - Password: (your password)
+
+## Step 5: Deployment (Vercel)
+
+### 5.1 Push to GitHub
+```bash
+git init
+git add .
+git commit -m "Initial SOLVERE commit"
+git remote add origin https://github.com/YOUR_USERNAME/solvere.git
+git push -u origin main
+```
+
+### 5.2 Deploy to Vercel
+1. Go to [vercel.com](https://vercel.com)
+2. Click "New Project"
+3. Import your GitHub repository
+4. Add Environment Variables:
+   - Copy all from `.env.local` to Vercel's Environment Variables
+5. Click Deploy
+
+### 5.3 Verify Deployment
+1. Once deployed, get the Vercel domain
+2. Test all pages and functionality
+3. Update any configuration as needed
+
+## Important Notes
+
+### Security
+- Never commit `.env.local` to git (add to `.gitignore`)
+- Use strong passwords for all accounts
+- Keep API keys and credentials secure
+- Rotate credentials periodically
+
+### MQTT Topics
+- Dashboard subscribes to: `solvere/data`, `solvere/status`
+- Dashboard publishes to: `solvere/calibration/request`
+- ESP32 subscribes to: `solvere/calibration/request`, `solvere/command/#`
+- ESP32 publishes to: `solvere/data`, `solvere/status`, `solvere/calibration/response`
+
+### Troubleshooting
+
+#### MQTT Connection Issues
+- Check HiveMQ cluster is active
+- Verify username/password are correct
+- Confirm port is 8884 for WebSocket
+- Check browser console for connection errors
+
+#### Supabase Issues
+- Verify Project URL format
+- Check anon key is not the service role key
+- Ensure Row Level Security policies are enabled
+- Test queries in Supabase SQL Editor
+
+#### Authentication Issues
+- Confirm users are created in Supabase Auth
+- Check email addresses match exactly
+- Verify passwords are correct
+- Clear browser cache/cookies if needed
+
+## Next Steps
+
+1. **Configure ESP32**: Set up your ESP32 hardware with the correct sensors
+2. **Set Thresholds**: Go to Settings page to adjust alert thresholds
+3. **Calibrate Sensors**: Use Calibration page to calibrate each sensor
+4. **Monitor Dashboard**: Watch real-time data on Dashboard
+5. **Generate Reports**: Use History page for trend analysis
+
+## API Documentation
+
+### REST API (Auto-generated by Supabase)
+- GET `/rest/v1/readings` - Get sensor readings
+- POST `/rest/v1/readings` - Insert new reading
+- GET `/rest/v1/calibration` - Get calibration data
+- PATCH `/rest/v1/calibration` - Update calibration
+- GET `/rest/v1/settings` - Get settings
+- PATCH `/rest/v1/settings` - Update settings
+
+### RPC Functions
+- `get_hourly_report(start_time, end_time)` - Hourly aggregates
+- `get_daily_report(start_time, end_time)` - Daily aggregates
+- `get_monthly_report(start_time, end_time)` - Monthly aggregates
+
+## Support
+
+For issues or questions:
+1. Check the troubleshooting section above
+2. Review the PRD (README.md) for system architecture
+3. Check Supabase and HiveMQ documentation
+4. Review browser console for error messages

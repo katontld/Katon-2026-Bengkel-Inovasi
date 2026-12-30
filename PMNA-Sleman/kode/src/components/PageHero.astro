@@ -1,0 +1,53 @@
+---
+// Pita judul halaman dalam: gradien navy→hijau, breadcrumb, judul, pengantar
+import { langOf, useT } from '../i18n/ui';
+import { withLang } from '../i18n/paths';
+
+interface Crumb { label: string; href?: string }
+interface Props { title: string; lead?: string; eyebrow?: string; crumbs: Crumb[] }
+const { title, lead, eyebrow, crumbs } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const t = useT(lang).nav;
+const all: Crumb[] = [{ label: t.homeLabel, href: withLang(lang, '/') }, ...crumbs];
+---
+<header class="phero" data-hero>
+  <div class="orb o1" aria-hidden="true"></div>
+  <div class="orb o2" aria-hidden="true"></div>
+  <div class="container inner">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        {all.map((c, i) => (
+          <li>
+            {c.href && i < all.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current={i === all.length - 1 ? 'page' : undefined}>{c.label}</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</header>
+
+<style>
+  .phero {
+    position: relative; overflow: hidden; isolation: isolate; color: #fff;
+    padding-top: calc(76px + env(safe-area-inset-top, 0px));
+    background: linear-gradient(110deg, #0b1f4d 0%, #1b3a7c 48%, #00803b 120%);
+  }
+  .orb { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; z-index: -1; }
+  .o1 { width: 380px; height: 380px; right: -80px; top: -120px; background: rgba(0, 156, 72, 0.5); }
+  .o2 { width: 320px; height: 320px; left: -100px; bottom: -160px; background: rgba(255, 107, 0, 0.22); }
+  .inner { display: grid; gap: 14px; padding-block: clamp(36px, 5vw, 56px) clamp(44px, 6vw, 72px); }
+
+  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 13px; font-weight: 600; }
+  .crumbs li { display: inline-flex; align-items: center; gap: 6px; color: rgba(255, 255, 255, 0.72); }
+  .crumbs li + li::before { content: '/'; opacity: 0.5; }
+  .crumbs a { color: rgba(255, 255, 255, 0.85); text-decoration: none; }
+  .crumbs a:hover { color: #fff; text-decoration: underline; }
+  .crumbs [aria-current] { color: #fff; }
+
+  .eyebrow { color: #9df0c2; }
+  h1 { color: #fff; font-size: clamp(34px, 5.2vw, 56px); font-weight: 700; letter-spacing: -0.015em; max-width: 22ch; }
+  .lead { color: rgba(255, 255, 255, 0.86); font-size: clamp(16px, 1.6vw, 19px); max-width: 62ch; }
+</style>

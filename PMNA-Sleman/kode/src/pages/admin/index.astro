@@ -1,0 +1,257 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { readData } from '../../cms/storage';
+import { SAYAP_OPTIONS, JALUR_OPTIONS } from '../../cms/schema';
+
+export const prerender = false;
+const data = await readData();
+const list = [...data.programs].sort((a, b) => a.order - b.order);
+const sayapLabel = Object.fromEntries(SAYAP_OPTIONS.map((o) => [o.value, o.label.replace(/ \(.*\)$/, '')]));
+const jalurLabel = Object.fromEntries(JALUR_OPTIONS.map((o) => [o.value, o.label]));
+---
+<AdminLayout title="Program">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Program</h1>
+        <p class="sub"><span id="count">{list.length}</span> program · ubah isi, foto dokumentasi, dan urutannya di sini.</p>
+      </div>
+      <a href="/admin/program/new" class="btn-adm primary"><span class="icon">add</span>Program baru</a>
+    </div>
+
+    <div id="pub" class="pub card" hidden>
+      <span class="icon">cloud_upload</span>
+      <div class="pub-txt"><b id="pub-title"></b><span id="pub-sub"></span><ul id="pub-list" class="pub-list" hidden></ul><a href="/admin/riwayat" class="pub-hist">Lihat riwayat tayang →</a></div>
+      <button type="button" id="pub-btn" class="btn-adm navy">Tayangkan ke situs</button>
+    </div>
+
+    <div class="tools">
+      <div class="search"><span class="icon">search</span><input id="q" type="search" placeholder="Cari judul program…" aria-label="Cari program" /></div>
+      <select id="fs" aria-label="Filter sayap">
+        <option value="">Semua sayap</option>
+        {SAYAP_OPTIONS.map((o) => <option value={o.value}>{o.label}</option>)}
+      </select>
+    </div>
+
+    <ul class="rows" id="rows">
+      {list.map((p, i) => (
+        <li class="row card" data-id={p.id} data-title={p.judul.id.toLowerCase()} data-sayap={p.sayap}>
+          <div class="thumb">
+            {p.fotos[0] ? <img src={`/admin/media/${p.id}/${p.fotos[0]}`} alt="" loading="lazy" /> : <span class="icon">image</span>}
+          </div>
+          <div class="info">
+            <a class="title" href={`/admin/program/${p.id}`}>{p.judul.id}</a>
+            {p.subjudul.id && <span class="subt">{p.subjudul.id}</span>}
+            <div class="meta">
+              <span class={`pill pill-${p.sayap}`}>{sayapLabel[p.sayap]}</span>
+              <span class="cat">{jalurLabel[p.jalur]}</span>
+              <span class="cnt"><span class="icon">photo_library</span>{p.fotos.length}</span>
+              {!p.published && <span class="draft">Draf</span>}
+            </div>
+          </div>
+          <div class="acts">
+            <button type="button" class="ico" data-up title="Naikkan" aria-label={`Naikkan ${p.judul.id}`} disabled={i === 0}><span class="icon">arrow_upward</span></button>
+            <button type="button" class="ico" data-down title="Turunkan" aria-label={`Turunkan ${p.judul.id}`} disabled={i === list.length - 1}><span class="icon">arrow_downward</span></button>
+            <a class="btn-adm ghost" href={`/admin/program/${p.id}`}><span class="icon">edit</span>Edit</a>
+            <button type="button" class="btn-adm danger" data-del aria-label={`Hapus ${p.judul.id}`}><span class="icon">delete</span></button>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div id="orderbar" class="orderbar" hidden>
+      <span class="icon">swap_vert</span>
+      <span class="ot">Urutan diubah. Belum disimpan.</span>
+      <button type="button" id="order-cancel" class="btn-adm ghost">Batal</button>
+      <button type="button" id="order-save" class="btn-adm primary"><span class="icon">save</span>Simpan urutan</button>
+    </div>
+    <p id="none" class="none" hidden>Tidak ada program yang cocok.</p>
+    <script type="application/json" id="boot" set:html={JSON.stringify(list)}></script>
+  </div>
+</AdminLayout>
+
+<script>
+  const programs: any[] = JSON.parse(document.getElementById('boot')!.textContent!);
+  const rows = [...document.querySelectorAll<HTMLElement>('.row')];
+  const toast = document.getElementById('toast')!;
+  const say = (m: string, err = false) => { toast.textContent = m; toast.className = 'toast' + (err ? ' err' : ''); toast.hidden = false; setTimeout(() => (toast.hidden = true), 3200); };
+
+  // cari & saring
+  const q = document.getElementById('q') as HTMLInputElement;
+  const fs = document.getElementById('fs') as HTMLSelectElement;
+  const filter = () => {
+    let n = 0;
+    rows.forEach((r) => {
+      const ok = r.dataset.title!.includes(q.value.trim().toLowerCase()) && (!fs.value || r.dataset.sayap === fs.value);
+      r.hidden = !ok; if (ok) n++;
+    });
+    document.getElementById('none')!.hidden = n !== 0;
+  };
+  q.addEventListener('input', filter); fs.addEventListener('change', filter);
+
+  // urutan: geser di layar dulu, baru disimpan lewat "Simpan urutan" (tanpa muat ulang halaman)
+  const byId = (id: string) => programs.find((x) => x.id === id);
+  const list = document.getElementById('rows')!;
+  const bar = document.getElementById('orderbar')!;
+  const original = rows.map((r) => r.dataset.id!);
+  const current = () => [...list.querySelectorAll<HTMLElement>('.row')];
+  const refresh = () => {
+    const all = current();
+    all.forEach((r, i) => {
+      (r.querySelector('[data-up]') as HTMLButtonElement).disabled = i === 0;
+      (r.querySelector('[data-down]') as HTMLButtonElement).disabled = i === all.length - 1;
+    });
+    bar.hidden = all.map((r) => r.dataset.id).join() === original.join();
+  };
+  const move = (row: HTMLElement, dir: -1 | 1) => {
+    // saat daftar disaring, geser melewati baris yang terlihat saja
+    let n = (dir < 0 ? row.previousElementSibling : row.nextElementSibling) as HTMLElement | null;
+    while (n && n.hidden) n = (dir < 0 ? n.previousElementSibling : n.nextElementSibling) as HTMLElement | null;
+    if (!n) return;
+    if (dir < 0) n.before(row); else n.after(row);
+    refresh();
+    row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
+  rows.forEach((row) => {
+    const p = byId(row.dataset.id!);
+    row.querySelector('[data-up]')?.addEventListener('click', () => move(row, -1));
+    row.querySelector('[data-down]')?.addEventListener('click', () => move(row, 1));
+    row.querySelector('[data-del]')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      if (btn.dataset.sure !== '1') {
+        btn.dataset.sure = '1'; btn.innerHTML = '<span class="icon">delete</span>Yakin hapus?';
+        setTimeout(() => { btn.dataset.sure = ''; btn.innerHTML = '<span class="icon">delete</span>'; }, 3500);
+        return;
+      }
+      btn.disabled = true;
+      const r = await fetch(`/api/cms/programs/${p.id}`, { method: 'DELETE' });
+      if (r.ok) { say('Program dihapus.'); setTimeout(() => location.reload(), 500); } else { say('Gagal menghapus.', true); btn.disabled = false; }
+    });
+  });
+  document.getElementById('order-save')!.addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement; btn.disabled = true;
+    try {
+      const r = await fetch('/api/cms/programs/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids: current().map((x) => x.dataset.id) }) });
+      if (!r.ok) throw new Error();
+      say('Urutan tersimpan. Klik “Tayangkan ke situs” agar tampil di situs.');
+      setTimeout(() => location.reload(), 900);
+    } catch { say('Gagal menyimpan urutan.', true); btn.disabled = false; }
+  });
+  document.getElementById('order-cancel')!.addEventListener('click', () => {
+    original.forEach((id) => list.appendChild(rows.find((r) => r.dataset.id === id)!));
+    refresh();
+  });
+  refresh();
+  if (new URLSearchParams(location.search).get('saved')) { say('Program tersimpan. Klik “Tayangkan ke situs” agar tampil di situs.'); history.replaceState(null, '', '/admin'); }
+
+  // status tayang + pemantau build
+  const pub = document.getElementById('pub')!;
+  const pubBtn = document.getElementById('pub-btn') as HTMLButtonElement;
+  const pubIcon = pub.querySelector<HTMLElement>(':scope > .icon')!;
+  const setPub = (state: 'dirty' | 'building' | 'done' | 'slow' | 'local', title: string, sub: string) => {
+    pub.hidden = false;
+    pub.dataset.state = state;
+    pubIcon.textContent = state === 'building' ? 'progress_activity' : state === 'done' ? 'check_circle' : state === 'slow' ? 'warning' : 'cloud_upload';
+    document.getElementById('pub-title')!.textContent = title;
+    document.getElementById('pub-sub')!.textContent = sub;
+    pubBtn.hidden = state === 'building' || state === 'done' || state === 'local';
+  };
+  const builtAt = async (): Promise<number> => {
+    try { const r = await fetch(`/build.json?t=${Date.now()}`, { cache: 'no-store' }); if (!r.ok) return 0; return Date.parse((await r.json()).builtAt) || 0; } catch { return 0; }
+  };
+  const WAIT_MAX = 12 * 60 * 1000;
+  // Pantau sampai situs publik memakai build yang dibuat setelah waktu tayang.
+  const watch = (publishedAt: string) => {
+    const t0 = Date.parse(publishedAt);
+    pubList.hidden = true;
+    setPub('building', 'Situs sedang dibangun ulang…', 'Biasanya 1–3 menit. Halaman ini boleh ditinggal; status tetap terpantau saat dibuka lagi.');
+    const tick = async () => {
+      if (await builtAt() > t0) { setPub('done', 'Berhasil! Situs sudah diperbarui ✓', 'Perubahan sudah tayang di situs publik. Memuat ulang halaman…'); setTimeout(() => location.reload(), 2000); return; }
+      if (Date.now() - t0 > WAIT_MAX) { setPub('slow', 'Build lebih lama dari biasanya', 'Mungkin build gagal. Coba “Tayangkan ke situs” lagi, atau cek Deployments di Vercel.'); pubBtn.disabled = false; return; }
+      setTimeout(tick, 8000);
+    };
+    tick();
+  };
+  const pubList = document.getElementById('pub-list')!;
+  const showPending = (items: string[]) => {
+    pubList.innerHTML = '';
+    items.slice(0, 8).forEach((t) => { const li = document.createElement('li'); li.textContent = t; pubList.appendChild(li); });
+    if (items.length > 8) { const li = document.createElement('li'); li.textContent = `…dan ${items.length - 8} perubahan lainnya`; pubList.appendChild(li); }
+    pubList.hidden = items.length === 0;
+  };
+  fetch('/api/cms/publish').then((r) => r.json()).then(async (s) => {
+    if (s.local) { setPub('local', 'Mode lokal', 'Perubahan langsung tampil di situs lokal (http://localhost:4321).'); pub.classList.add('ok'); return; }
+    if (s.dirty) {
+      setPub('dirty', 'Ada perubahan yang belum tayang', 'Klik “Tayangkan ke situs” untuk memperbarui situs publik (butuh 1–3 menit).');
+      showPending(s.pending ?? []);
+      pubBtn.disabled = !s.canPublish;
+    } else if (s.publishedAt) {
+      const t0 = Date.parse(s.publishedAt); const built = await builtAt();
+      if (built > t0) {
+        const t = new Date(s.publishedAt).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+        setPub('done', 'Situs sudah diperbarui ✓', `Semua perubahan sudah tayang di situs publik. Terakhir ditayangkan ${t}.`);
+      } else if (Date.now() - t0 < WAIT_MAX) watch(s.publishedAt);
+      else { setPub('slow', 'Build lebih lama dari biasanya', 'Mungkin build gagal. Coba “Tayangkan ke situs” lagi, atau cek Deployments di Vercel.'); pubBtn.disabled = !s.canPublish; }
+    }
+  }).catch(() => {});
+  pubBtn.addEventListener('click', async () => {
+    pubBtn.disabled = true;
+    const r = await fetch('/api/cms/publish', { method: 'POST' });
+    const d = await r.json();
+    say(d.message ?? d.error ?? 'Selesai.', !r.ok);
+    if (r.ok) watch(d.publishedAt); else pubBtn.disabled = false;
+  });
+</script>
+
+<style>
+  .orderbar { position: sticky; bottom: 14px; z-index: 15; display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 12px 16px; background: rgba(255, 255, 255, 0.95); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 30px rgba(14, 46, 117, 0.16); }
+  .orderbar[hidden] { display: none; }
+  .orderbar > .icon { color: var(--navy); }
+  .orderbar .ot { flex: 1; font-weight: 700; font-size: 14px; }
+  .pub { display: flex; align-items: center; gap: 14px; padding: 14px 18px; margin-bottom: 18px; border-color: #f1deaa; background: #fff8e3; }
+  .pub.ok, .pub[data-state='done'] { background: #e8f6ee; border-color: #bfe5cf; }
+  .pub[data-state='building'] { background: #eaf1fd; border-color: #c5d6f4; }
+  .pub[data-state='building'] > .icon { animation: pubspin 1.2s linear infinite; }
+  .pub[data-state='slow'] { background: #fdeceb; border-color: #f2c5c1; }
+  @keyframes pubspin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .pub[data-state='building'] > .icon { animation: none; } }
+  .pub > .icon { font-size: 26px; color: var(--navy); }
+  .pub-txt { flex: 1; display: grid; gap: 2px; }
+  .pub-txt span { color: var(--ink-soft); font-size: 14px; }
+  .pub-list { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--navy-ink); display: grid; gap: 2px; }
+  .pub-list[hidden] { display: none; }
+  .pub-hist { margin-top: 4px; font-size: 13.5px; font-weight: 700; color: var(--navy); text-decoration: none; }
+  .pub-hist:hover { text-decoration: underline; }
+
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .search { flex: 1 1 260px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  .search .icon { color: var(--ink-soft); }
+  .search input { flex: 1; border: 0; padding: 12px 0; background: transparent; font: inherit; outline: 0; min-width: 0; }
+  .tools select { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: inherit; }
+
+  .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .row { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 16px 12px 12px; }
+  .row[hidden] { display: none; }
+  .thumb { width: 84px; height: 64px; border-radius: 10px; overflow: hidden; background: #e8effc; display: grid; place-items: center; color: var(--navy); opacity: 1; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .thumb .icon { opacity: 0.5; font-size: 28px; }
+  .info { display: grid; gap: 4px; min-width: 0; }
+  .title { font-family: var(--f-display); font-size: 20px; font-weight: 700; color: var(--navy-ink); text-decoration: none; }
+  .title:hover { text-decoration: underline; }
+  .subt { color: var(--ink-soft); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13px; color: var(--ink-soft); }
+  .cnt { display: inline-flex; align-items: center; gap: 4px; }
+  .cnt .icon { font-size: 16px; }
+  .draft { padding: 2px 8px; border-radius: 999px; background: #eee; font-weight: 700; font-size: 11.5px; }
+  .acts { display: flex; align-items: center; gap: 6px; }
+  .ico { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--navy); cursor: pointer; display: grid; place-items: center; }
+  .ico:hover:not(:disabled) { background: var(--bg); }
+  .ico:disabled { opacity: 0.35; cursor: default; }
+  .ico .icon { font-size: 19px; }
+  .none { text-align: center; color: var(--ink-soft); padding: 28px; }
+
+  @media (max-width: 760px) {
+    .row { grid-template-columns: 72px minmax(0, 1fr); }
+    .thumb { width: 72px; height: 56px; }
+    .acts { grid-column: 1 / -1; justify-content: flex-end; }
+  }
+</style>

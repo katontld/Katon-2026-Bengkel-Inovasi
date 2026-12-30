@@ -1,0 +1,202 @@
+{
+  "kontak": {
+    "whatsapp": "6281112216567",
+    "email": "slemannasyiah@gmail.com",
+    "alamat": "Jl. Kenari No. 10, Srimulyo, Triharjo, Sleman, Sleman, D.I. Yogyakarta 55514",
+    "petaUrl": "",
+    "petaKoordinat": "",
+    "instagram": [
+      "pcna.sleman",
+      "pcpmsleman",
+      "amm.tridadi",
+      "ammpandowoharjo",
+      "pmna.caturharjo",
+      "prna.trimulyo",
+      "prna.triharjo",
+      "prnaslemankota"
+    ]
+  },
+  "mesinPencari": {
+    "izinkanIndeks": false
+  },
+  "teks": {
+    "heroLead": {
+      "id": "Pimpinan Cabang Pemuda Muhammadiyah (PCPM) dan Pimpinan Cabang Nasyiatul Aisyiyah (PCNA) merupakan organisasi otonom Muhammadiyah di tingkat cabang yang menjadi wadah pembinaan, pengembangan potensi, dan penggerak dakwah bagi generasi muda laki-laki dan perempuan. Keduanya berperan dalam membentuk kader yang berakhlak Islami, berwawasan luas, serta aktif dalam kegiatan keagamaan, sosial, pendidikan, dan kemasyarakatan.",
+      "en": "The Muhammadiyah Youth Branch Leadership (PCPM) and the Nasyiatul Aisyiyah Branch Leadership (PCNA) are autonomous organizations of Muhammadiyah at the branch level. They serve as a forum for guidance, developing potential, and driving da’wah among young men and women. Together they shape cadres with Islamic character and broad insight who are active in religious, social, educational, and community activities."
+    },
+    "siapaKami": {
+      "id": [
+        "Pimpinan Cabang Pemuda Muhammadiyah (PCPM) dan Pimpinan Cabang Nasyiatul Aisyiyah (PCNA) Sleman merupakan organisasi otonom Muhammadiyah yang menjadi wadah gerakan, kaderisasi, dan pengembangan generasi muda dalam mewujudkan dakwah Islam berkemajuan.",
+        "Berlandaskan nilai-nilai Islam dan semangat pengabdian, PCPM dan PCNA Sleman hadir untuk membangun generasi muda yang beriman, berilmu, berintegritas, serta memiliki kepedulian terhadap lingkungan dan masyarakat. Melalui berbagai kegiatan dakwah, pendidikan, sosial, keagamaan, kepemudaan, dan pemberdayaan masyarakat, keduanya bersinergi menghadirkan gerakan dakwah yang kreatif, inklusif, dan dekat dengan kehidupan generasi muda."
+      ],
+      "en": [
+        "The Sleman Branch Leadership of Pemuda Muhammadiyah (PCPM) and of Nasyiatul Aisyiyah (PCNA) are autonomous organisations of Muhammadiyah that serve as a platform for movement, cadre formation, and the development of young people in realising a progressive Islamic da’wah.",
+        "Grounded in Islamic values and a spirit of service, PCPM and PCNA Sleman exist to build a young generation that is faithful, knowledgeable, and principled, and that cares for its environment and community. Through da’wah, education, social, religious, youth, and community-empowerment activities, the two work together to deliver a da’wah movement that is creative, inclusive, and close to the lives of young people."
+      ]
+    },
+    "orgs": {
+      "pm": {
+        "vision": {
+          "id": "Terwujudnya pemuda Islam berkemajuan di Sleman yang berakhlaq mulia, berdaya, dan bermanfaat bagi masyarakat.",
+          "en": "A progressive young Muslim generation in Sleman with noble character, who are empowered and beneficial to society."
+        },
+        "missions": {
+          "id": [
+            "Mewujudkan pemuda Islam berkemajuan di Sleman melalui penguatan aqidah, pengkaderan dakwah yang kreatif dan adaptif, serta tata kelola organisasi yang solid dan bersinergi."
+          ],
+          "en": [
+            "To realise a progressive young Muslim generation in Sleman by strengthening faith (aqidah), nurturing creative and adaptive da’wah cadres, and building solid, collaborative organisational governance."
+          ]
+        }
+      },
+      "na": {
+        "vision": {
+          "id": "Terwujudnya perempuan muda Islam berkemajuan di Sleman yang berakhlaq mulia, berdaya, dan bermanfaat bagi masyarakat.",
+          "en": "Progressive young Muslim women in Sleman with noble character, who are empowered and beneficial to society."
+        },
+        "missions": {
+          "id": [
+            "Meningkatkan kualitas diri dan spiritualitas anggota secara berkelanjutan.",
+            "Mencetak kader dan muballighah muda yang kompeten dan siap berdakwah di Sleman.",
+            "Menghadirkan dakwah yang ramah dan relevan di tengah masyarakat, termasuk lewat media digital.",
+            "Mempererat kebersamaan dan ukhuwah antaranggota melalui berbagai kegiatan yang positif dan menyenangkan.",
+            "Menguatkan organisasi dengan tata kelola yang rapi dan sinergi bersama ranting, ‘Aisyiyah, dan ortom lainnya."
+          ],
+          "en": [
+            "To continuously improve members’ personal quality and spirituality.",
+            "To train young cadres and female preachers (muballighah) who are competent and ready to do da’wah in Sleman.",
+            "To bring friendly, relevant da’wah to the community, including through digital media.",
+            "To strengthen togetherness and ukhuwah among members through positive and enjoyable activities.",
+            "To strengthen the organisation through tidy governance and synergy with branches, ‘Aisyiyah, and other autonomous organisations."
+          ]
+        }
+      }
+    }
+  },
+  "pelantikan": {
+    "pm": {
+      "utama": "utama-pm.webp",
+      "items": [
+        {
+          "ranting": "Pandowoharjo",
+          "sk": "1.5/006/1446",
+          "foto": "pm-pandowoharjo.webp"
+        },
+        {
+          "ranting": "Trimulyo",
+          "sk": "1.5/011/1446",
+          "foto": "pm-trimulyo.webp"
+        },
+        {
+          "ranting": "Tridadi",
+          "sk": "1.5/012/1446",
+          "foto": "pm-tridadi.webp"
+        },
+        {
+          "ranting": "Triharjo",
+          "sk": "1.5/015/1448",
+          "foto": "pm-triharjo.webp"
+        },
+        {
+          "ranting": "Sleman",
+          "sk": "1.5/017/1448",
+          "foto": "pm-sleman.webp"
+        },
+        {
+          "ranting": "Caturharjo",
+          "sk": "1.5/016/1448",
+          "foto": "pm-caturharjo.webp"
+        }
+      ]
+    },
+    "na": {
+      "utama": "utama-na.webp",
+      "items": [
+        {
+          "ranting": "Caturharjo",
+          "sk": "306/PC/I/SK/VII/2026",
+          "foto": "na-caturharjo.webp"
+        },
+        {
+          "ranting": "Triharjo",
+          "sk": "307/PC/I/SK/VIII/2026",
+          "foto": "na-triharjo.webp"
+        },
+        {
+          "ranting": "Sleman Kota",
+          "sk": "298/PC/I/SK/I/2026",
+          "foto": "na-sleman-kota.webp"
+        },
+        {
+          "ranting": "Sleman",
+          "sk": "308/PC/I/SK/X/2026",
+          "foto": "na-sleman.webp"
+        },
+        {
+          "ranting": "Trimulyo",
+          "sk": "193/PC/I/SK/XI/2024",
+          "foto": "na-trimulyo.webp"
+        },
+        {
+          "ranting": "Tridadi",
+          "sk": "208/PC/I/SK/II/2025",
+          "foto": "na-tridadi.webp"
+        },
+        {
+          "ranting": "Pandowoharjo",
+          "sk": "134/PC/I/SK/VII/2024",
+          "foto": "na-pandowoharjo.webp"
+        }
+      ]
+    }
+  },
+  "mitra": {
+    "tampil": false,
+    "items": [
+      {
+        "nama": {
+          "id": "IRM Jambidan",
+          "en": "IRM Jambidan"
+        },
+        "catatan": {
+          "id": "Kolaborasi kaderisasi pada Upgrading 2025",
+          "en": "Cadre-training collaboration at the 2025 Upgrading"
+        },
+        "ikon": "diversity_3"
+      },
+      {
+        "nama": {
+          "id": "T2Net & MnCO",
+          "en": "T2Net & MnCO"
+        },
+        "catatan": {
+          "id": "Mitra program Dakwah Produktif",
+          "en": "Partners of the Productive Da’wah program"
+        },
+        "ikon": "handshake"
+      },
+      {
+        "nama": {
+          "id": "TPA di Tridadi",
+          "en": "TPAs in Tridadi"
+        },
+        "catatan": {
+          "id": "Mitra AMM Mengajar “Aksi Cahaya Ilmu”",
+          "en": "Partners of AMM Mengajar “Aksi Cahaya Ilmu”"
+        },
+        "ikon": "school"
+      },
+      {
+        "nama": {
+          "id": "Masjid Agung AMM Tridadi",
+          "en": "AMM Tridadi Great Mosque"
+        },
+        "catatan": {
+          "id": "Lokasi Lomba Mewarnai",
+          "en": "Venue of the Coloring Contest"
+        },
+        "ikon": "mosque"
+      }
+    ]
+  }
+}

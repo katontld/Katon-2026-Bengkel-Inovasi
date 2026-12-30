@@ -1,0 +1,78 @@
+---
+// Pemilih desain SEMENTARA untuk pratinjau client. Hapus komponen ini
+// (dan opsi yang tidak dipilih) setelah desain final diputuskan.
+interface Props {
+  group: string;       // nama grup, cocok dengan [data-variants="..."]
+  label: string;
+  note: string;
+  options: string[];
+}
+const { group, label, note, options } = Astro.props;
+---
+<div class="picker" role="group" aria-label={label} data-picker={group}>
+  <span class="note"><span class="icon">tune</span>{note}</span>
+  <div class="seg">
+    {options.map((o, i) => (
+      <button type="button" class:list={['opt', { 'is-on': i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} data-opt={'abcdef'[i]}>
+        <span class="n">{i + 1}</span>{o}
+      </button>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-picker]').forEach((picker) => {
+    const group = picker.dataset.picker!;
+    const opts = [...picker.querySelectorAll<HTMLButtonElement>('[data-opt]')];
+    const variants = [...document.querySelectorAll<HTMLElement>(`[data-variants="${group}"] > [data-variant]`)];
+    const key = `pmna-${group}`;
+
+    const show = (k: string, save = true) => {
+      opts.forEach((o) => {
+        const on = o.dataset.opt === k;
+        o.classList.toggle('is-on', on);
+        o.setAttribute('aria-pressed', String(on));
+      });
+      variants.forEach((v) => (v.hidden = v.dataset.variant !== k));
+      if (save) { try { localStorage.setItem(key, k); } catch {} }
+      requestAnimationFrame(() => document.dispatchEvent(new CustomEvent('variant', { detail: { group, key: k } })));
+    };
+    opts.forEach((o) => o.addEventListener('click', () => show(o.dataset.opt!)));
+
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved && saved !== 'a' && variants.some((v) => v.dataset.variant === saved)) show(saved, false);
+    } catch {}
+  });
+</script>
+
+<style>
+  .picker {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
+    padding: 8px 8px 8px 16px;
+    border-radius: 18px; border: 1px dashed rgba(27, 58, 124, 0.3);
+    background: rgba(255, 255, 255, 0.55);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .note { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+  .note .icon { font-size: 18px; color: var(--orange-deep); }
+  .seg { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(27, 58, 124, 0.07); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .seg::-webkit-scrollbar { display: none; }
+  .opt {
+    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    padding: 8px 16px 8px 8px; border: 0; border-radius: 999px; background: transparent; cursor: pointer;
+    font: 600 14px/1.2 var(--f-body); color: var(--ink-soft);
+    transition: background-color 0.25s, color 0.25s;
+  }
+  .opt .n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: rgba(27, 58, 124, 0.1); color: var(--navy); }
+  .opt:hover { color: var(--navy-ink); }
+  .opt.is-on { background: var(--navy); color: #fff; }
+  .opt.is-on .n { background: var(--orange); color: #fff; }
+  @media (max-width: 560px) {
+    .picker { padding: 12px; }
+    .note { width: 100%; }
+    .seg { width: 100%; }
+    .opt { flex: 1; justify-content: center; padding: 9px 10px; font-size: 13px; }
+    .opt .n { display: none; }
+  }
+</style>

@@ -1,0 +1,223 @@
+---
+// Template halaman detail program (dipakai untuk ke-16 program)
+import PageShell from '../../layouts/PageShell.astro';
+import PageHero from '../PageHero.astro';
+import ProgramCard from '../ProgramCard.astro';
+import LbThumb from '../LbThumb.astro';
+import Lightbox from '../Lightbox.astro';
+import { PROGRAM, SAYAP, JALUR } from '../../data/program';
+import { DETAIL } from '../../data/detail';
+import { fotoProgram } from '../../data/foto-program';
+import { langOf } from '../../i18n/ui';
+import { usePages } from '../../i18n/pages';
+import { withLang } from '../../i18n/paths';
+
+interface Props { id: string }
+const { id } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const t = usePages(lang).detail;
+
+const idx = PROGRAM.findIndex((p) => p.id === id);
+const p = PROGRAM[idx];
+const d = DETAIL[id];
+const fotos = fotoProgram(id);
+const nama = p.nama[lang];
+
+// "program lain": jalur yang sama dulu, lalu sayap yang sama, lalu sisanya
+const others = PROGRAM.filter((x) => x.id !== id);
+const related = [
+  ...others.filter((x) => x.jalur === p.jalur),
+  ...others.filter((x) => x.jalur !== p.jalur && x.sayap === p.sayap),
+  ...others.filter((x) => x.jalur !== p.jalur && x.sayap !== p.sayap),
+].slice(0, 3);
+const sameJalur = others.filter((x) => x.jalur === p.jalur).length > 0;
+const prev = PROGRAM[(idx - 1 + PROGRAM.length) % PROGRAM.length];
+const next = PROGRAM[(idx + 1) % PROGRAM.length];
+
+const info = [
+  p.waktu[lang] && { icon: 'event_repeat', label: t.info.freq, value: p.waktu[lang] },
+  d.tempat && { icon: 'location_on', label: t.info.place, value: d.tempat[lang] },
+  { icon: 'groups', label: t.info.organizer, value: t.organizer[p.sayap] },
+  d.mitra && { icon: 'handshake', label: t.info.partner, value: d.mitra[lang] },
+].filter(Boolean) as { icon: string; label: string; value: string }[];
+---
+<PageShell title={usePages(lang).detail.metaTitle(nama)} description={p.ringkas[lang] || nama} current="programs">
+  <PageHero
+    title={nama}
+    lead={[p.kepanjangan?.[lang], p.ringkas[lang]].filter(Boolean).join(' — ')}
+    crumbs={[{ label: t.crumbList, href: withLang(lang, '/program') }, { label: nama }]}
+  >
+    <div class="tags">
+      <span class:list={['pill', `pill-${p.sayap}`]}>{SAYAP[p.sayap].label[lang]}</span>
+      <span class="path"><span class="icon">{JALUR[p.jalur].ikon}</span>{JALUR[p.jalur].label[lang]}</span>
+    </div>
+  </PageHero>
+
+  <section class="body">
+    <div class="container layout">
+      <article class="main">
+        {fotos[0] && (
+          <div class="cover">
+            <LbThumb img={fotos[0].img} alt={t.photoAlt(nama, 1)} caption={nama} group="detail" widths={[640, 1000, 1400]} sizes="(max-width: 960px) 92vw, 760px" label={t.photoAlt(nama, 1)} />
+          </div>
+        )}
+
+        {d.intro[lang] && (<>
+          <h2 class="h">{t.about}</h2>
+          <p class="intro">{d.intro[lang]}</p>
+        </>)}
+
+        {d.nilai[lang] && (
+          <aside class="value" aria-label={t.value}>
+            <span class="icon quote" aria-hidden="true">format_quote</span>
+            <h3>{t.value}</h3>
+            <p>{d.nilai[lang]}</p>
+          </aside>
+        )}
+
+        {d.tujuan[lang].length > 0 && (<>
+          <h2 class="h">{t.goals}</h2>
+          <ul class="goals">
+            {d.tujuan[lang].map((g) => (
+              <li><span class="tick" aria-hidden="true"><span class="icon">check</span></span><span>{g}</span></li>
+            ))}
+          </ul>
+        </>)}
+      </article>
+
+      <aside class="side">
+        <div class="info">
+          <dl>
+            {info.map((i) => (
+              <div class="row">
+                <span class="ic" aria-hidden="true"><span class="icon">{i.icon}</span></span>
+                <div><dt>{i.label}</dt><dd>{i.value}</dd></div>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="cta">
+          <h3>{t.cta}</h3>
+          <a href={withLang(lang, '/kontak')} class="btn btn-primary">{t.ctaBtn} <span class="btn-dot"><span class="icon">arrow_outward</span></span></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {fotos.length > 0 && (
+    <section class="docs">
+      <div class="container">
+        <h2 class="h">{t.docs}</h2>
+        <ul class="masonry">
+          {fotos.map((f, i) => (
+            <li>
+              <LbThumb img={f.img} alt={t.photoAlt(nama, i + 1)} caption={nama} group="detail" label={t.photoAlt(nama, i + 1)} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="related">
+    <div class="container">
+      <div class="rhead">
+        <h2 class="h">{sameJalur ? t.related : t.others}</h2>
+        <a href={withLang(lang, '/program')} class="all">{t.backAll} <span class="icon">arrow_forward</span></a>
+      </div>
+      <ul class="rgrid">
+        {related.map((r) => <li><ProgramCard p={r} compact /></li>)}
+      </ul>
+
+      <nav class="pn" aria-label="Program">
+        <a href={withLang(lang, `/program/${prev.id}`)} class="prev">
+          <span class="icon">arrow_back</span>
+          <span><small>{t.prev}</small><b>{prev.nama[lang]}</b></span>
+        </a>
+        <a href={withLang(lang, `/program/${next.id}`)} class="next">
+          <span><small>{t.next}</small><b>{next.nama[lang]}</b></span>
+          <span class="icon">arrow_forward</span>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <Lightbox />
+</PageShell>
+
+<style>
+  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
+  .path { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28); }
+  .path .icon { font-size: 16px; }
+
+  .body { padding-block: clamp(36px, 5vw, 64px) clamp(32px, 4vw, 48px); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(28px, 4vw, 56px); align-items: start; }
+  .main { min-width: 0; display: grid; gap: 18px; }
+  .cover { border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--shadow-3); aspect-ratio: 16 / 10; background: #dfe7f5; margin-bottom: 8px; }
+  .cover :global(.lb-thumb) { height: 100%; }
+  .cover :global(img) { height: 100%; object-fit: cover; }
+  .h { font-size: clamp(26px, 3vw, 34px); font-weight: 700; margin-top: 12px; }
+  .intro { font-size: 17px; line-height: 1.8; color: var(--ink); max-width: 68ch; }
+
+  .value {
+    position: relative; margin: 6px 0; padding: clamp(22px, 3vw, 32px) clamp(22px, 3vw, 36px);
+    border-radius: var(--r-lg); background: linear-gradient(135deg, #e7f6ee, #e8effc);
+    border: 1px solid var(--line); border-left: 5px solid var(--green);
+  }
+  .value .quote { position: absolute; right: 18px; top: 10px; font-size: 64px; color: rgba(0, 156, 72, 0.18); font-variation-settings: 'FILL' 1, 'wght' 500; }
+  .value h3 { font-size: 20px; color: var(--green-deep); margin-bottom: 8px; }
+  .value p { font-size: 16.5px; line-height: 1.8; color: var(--navy-ink); max-width: 66ch; }
+
+  .goals { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .goals li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; align-items: start; font-size: 16px; line-height: 1.7; }
+  .tick { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; margin-top: 2px; }
+  .tick .icon { font-size: 18px; font-variation-settings: 'FILL' 0, 'wght' 700; }
+
+  .side { position: sticky; top: 100px; display: grid; gap: 16px; }
+  .info { padding: 8px 20px; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-1); }
+  .info dl { margin: 0; }
+  .row { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: center; padding: 14px 0; }
+  .row + .row { border-top: 1px dashed var(--line); }
+  .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #e8effc; color: var(--navy); }
+  .row dt { font-size: 11.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--green-deep); }
+  .row dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; color: var(--navy-ink); line-height: 1.4; }
+  .cta { padding: 22px; border-radius: var(--r-lg); color: #fff; display: grid; gap: 14px; justify-items: start; background: linear-gradient(135deg, var(--navy-deep), #123a8a 60%, #0b6b44); box-shadow: var(--shadow-3); }
+  .cta h3 { color: #fff; font-size: 20px; }
+
+  .docs { padding-block: clamp(28px, 4vw, 48px); background: linear-gradient(180deg, transparent, rgba(27, 58, 124, 0.04)); }
+  .masonry { list-style: none; margin: 22px 0 0; padding: 0; columns: 3 280px; column-gap: 16px; }
+  .masonry li { break-inside: avoid; margin-bottom: 16px; border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-1); }
+  .no-docs { margin-top: 22px; padding: 40px 20px; border-radius: var(--r-lg); border: 1px dashed rgba(27, 58, 124, 0.3); display: grid; place-items: center; gap: 6px; color: var(--ink-soft); text-align: center; background: rgba(255, 255, 255, 0.6); }
+  .no-docs .icon { font-size: 40px; color: var(--navy); opacity: 0.5; }
+
+  .related { padding-block: clamp(28px, 4vw, 48px) var(--section-y); }
+  .rhead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+  .rhead .h { margin: 0; }
+  .all { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; color: var(--green-deep); text-decoration: none; }
+  .all:hover { text-decoration: underline; }
+  .all .icon { font-size: 18px; }
+  .rgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .rgrid li { min-width: 0; }
+
+  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 36px; }
+  .pn a {
+    display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: var(--r-md); text-decoration: none;
+    background: #fff; border: 1px solid var(--line); color: var(--navy-ink); transition: border-color 0.2s, transform 0.25s var(--ease), box-shadow 0.25s;
+  }
+  .pn a:hover { border-color: var(--green); transform: translateY(-2px); box-shadow: var(--shadow-1); }
+  .pn .next { justify-content: flex-end; text-align: right; }
+  .pn small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); }
+  .pn b { font-family: var(--f-display); font-size: 19px; }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    .side { position: static; }
+    .rgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 620px) {
+    .rgrid { grid-template-columns: 1fr; }
+    .pn { grid-template-columns: 1fr; }
+    .pn .next { justify-content: space-between; text-align: left; }
+    .cover { aspect-ratio: 4 / 3; }
+  }
+</style>

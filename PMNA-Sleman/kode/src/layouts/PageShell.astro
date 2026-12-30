@@ -1,0 +1,20 @@
+---
+// Kerangka halaman dalam: navbar putih + isi + footer
+import Base from './Base.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: 'about' | 'programs' | 'gallery' | 'contact';
+}
+const { title, description, current } = Astro.props;
+---
+<Base title={title} description={description}>
+  <Navbar current={current} />
+  <main id="top">
+    <slot />
+  </main>
+  <Footer />
+</Base>

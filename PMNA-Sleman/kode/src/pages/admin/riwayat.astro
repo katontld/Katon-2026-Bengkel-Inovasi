@@ -1,0 +1,104 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { readMeta } from '../../cms/storage';
+
+export const prerender = false;
+const meta = await readMeta();
+const history = meta.history ?? [];
+const pending = meta.pending ?? [];
+const tgl = (iso: string) => new Date(iso).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
+const jam = (iso: string) => new Date(iso).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jakarta' }).replace('.', ':') + ' WIB';
+---
+<AdminLayout title="Riwayat tayang">
+  <div class="wrap">
+    <a class="back" href="/admin"><span class="icon">arrow_back</span>Semua program</a>
+    <div class="head">
+      <div>
+        <h1>Riwayat tayang</h1>
+        <p class="sub">Catatan setiap penayangan ke situs publik: kapan dan apa saja yang berubah.</p>
+      </div>
+      {history.length > 0 && <button type="button" class="btn-adm danger" id="del-all"><span class="icon">delete_sweep</span>Hapus semua riwayat</button>}
+    </div>
+
+    {pending.length > 0 && (
+      <section class="card wait">
+        <h2><span class="icon">pending_actions</span>Menunggu tayang</h2>
+        <ul>{pending.map((c) => <li>{c}</li>)}</ul>
+        <p class="note">Perubahan ini belum tampil di situs. Klik “Tayangkan ke situs” di halaman Program.</p>
+      </section>
+    )}
+
+    {history.length === 0 ? (
+      <div class="card empty">
+        <span class="icon">history</span>
+        <p>Belum ada riwayat. Penayangan berikutnya akan tercatat di sini lengkap dengan tanggal, jam, dan perubahannya.</p>
+      </div>
+    ) : (
+      <ol class="log">
+        {history.map((e) => (
+          <li class="card entry" data-t={e.t}>
+            <div class="when">
+              <span class="icon">rocket_launch</span>
+              <div><b>{tgl(e.t)}</b><span>pukul {jam(e.t)}</span></div>
+              <button type="button" class="btn-adm danger sm" data-del aria-label="Hapus catatan ini"><span class="icon">delete</span>Hapus</button>
+            </div>
+            <ul>{e.changes.map((c) => <li>{c}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    )}
+  </div>
+</AdminLayout>
+
+<script>
+  const say = (m: string, err = false) => { const t = document.getElementById('toast')!; t.textContent = m; t.className = 'toast' + (err ? ' err' : ''); t.hidden = false; setTimeout(() => (t.hidden = true), 3000); };
+  // hapus dua langkah: klik pertama meminta konfirmasi
+  const twoStep = (btn: HTMLButtonElement, run: () => Promise<void>) => {
+    const html = btn.innerHTML;
+    btn.addEventListener('click', async () => {
+      if (btn.dataset.sure !== '1') {
+        btn.dataset.sure = '1'; btn.innerHTML = '<span class="icon">warning</span>Yakin hapus?';
+        setTimeout(() => { btn.dataset.sure = ''; btn.innerHTML = html; }, 3500);
+        return;
+      }
+      btn.disabled = true; await run(); btn.disabled = false;
+    });
+  };
+  document.querySelectorAll<HTMLElement>('.entry').forEach((li) => {
+    twoStep(li.querySelector('[data-del]') as HTMLButtonElement, async () => {
+      const r = await fetch(`/api/cms/publish?t=${encodeURIComponent(li.dataset.t!)}`, { method: 'DELETE' });
+      if (!r.ok) { say('Gagal menghapus.', true); return; }
+      li.remove(); say('Catatan dihapus.');
+      if (!document.querySelector('.entry')) location.reload();
+    });
+  });
+  const all = document.getElementById('del-all') as HTMLButtonElement | null;
+  if (all) twoStep(all, async () => {
+    const r = await fetch('/api/cms/publish?all=1', { method: 'DELETE' });
+    if (r.ok) location.reload(); else say('Gagal menghapus.', true);
+  });
+</script>
+
+<style is:global>
+  .back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px; font-weight: 700; font-size: 14px; color: var(--navy); text-decoration: none; }
+  .back:hover { text-decoration: underline; }
+  .back .icon { font-size: 18px; }
+  .wait { padding: 18px 22px; margin-bottom: 18px; background: #fff8e3; border-color: #f1deaa; }
+  .wait h2 { display: flex; align-items: center; gap: 8px; font-size: 17px; margin-bottom: 8px; color: #7a5200; }
+  .wait ul { margin: 0; padding-left: 20px; display: grid; gap: 3px; }
+  .wait .note { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-soft); }
+  .empty { display: grid; justify-items: center; gap: 8px; padding: 44px 22px; text-align: center; color: var(--ink-soft); }
+  .empty .icon { font-size: 40px; color: var(--navy); opacity: 0.6; }
+  .empty p { margin: 0; max-width: 46ch; }
+  .log { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .entry { padding: 18px 22px; }
+  .when { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .when > .icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #e8effc; color: var(--navy); font-size: 22px; flex: none; }
+  .when > div { flex: 1; min-width: 0; display: grid; gap: 1px; }
+  .when b { font-size: 15.5px; color: var(--navy-ink); }
+  .when span { font-size: 13.5px; color: var(--ink-soft); }
+  .entry ul { margin: 0; padding-left: 22px; display: grid; gap: 4px; font-size: 14.5px; }
+  .adm .btn-adm.sm { padding: 7px 12px; font-size: 13px; border-radius: 10px; }
+  .adm .btn-adm.sm .icon { font-size: 17px; }
+  @media (max-width: 560px) { .when { flex-wrap: wrap; } .when > div { flex-basis: calc(100% - 60px); } .when .btn-adm { margin-left: 54px; } }
+</style>

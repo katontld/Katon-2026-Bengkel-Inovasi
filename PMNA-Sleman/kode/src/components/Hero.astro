@@ -1,0 +1,182 @@
+---
+import { Image, getImage } from 'astro:assets';
+import takbir from '../assets/foto/takbir-tari.webp';
+import amm from '../assets/foto/amm-hero.webp';
+import jatam from '../assets/foto/jatam-grup.webp';
+
+import { langOf, useT } from '../i18n/ui';
+
+const t = useT(langOf(Astro.currentLocale)).hero;
+const imgs = [
+  { img: takbir, pos: '50% 35%' },
+  { img: amm, pos: '50% 40%' },
+  { img: jatam, pos: '50% 45%' },
+];
+const slides = imgs.map((s, i) => ({ ...s, ...t.slides[i] }));
+const DURATION = 7000;
+const WIDTHS = [960, 1440, 1920, 2560, 3200];
+// Preload foto hero pertama (LCP) agar mulai diunduh sedini mungkin, dengan srcset yang sama dengan <Image> di bawah.
+const first = await Promise.all(WIDTHS.map(async (w) => ({ w, img: await getImage({ src: slides[0].img, format: 'webp', width: w }) })));
+const preloadSrcset = first.map((f) => `${f.img.src} ${f.w}w`).join(', ');
+---
+<link rel="preload" as="image" type="image/webp" imagesrcset={preloadSrcset} imagesizes="max(100vw, 165svh)" fetchpriority="high" />
+<section class="hero" id="top" data-hero data-duration={DURATION}>
+  <div class="slides">
+    {slides.map((s, i) => (
+      <figure class:list={['slide', { 'is-active': i === 0 }]} data-slide aria-hidden={i === 0 ? 'false' : 'true'}>
+        <Image
+          format="webp"
+          src={s.img}
+          alt={s.alt}
+          widths={WIDTHS}
+          sizes="max(100vw, 165svh)"
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : 'auto'}
+          style={`object-position:${s.pos}`}
+        />
+        <figcaption>{s.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <div class="tint" aria-hidden="true"></div>
+  <div class="prog-blur" aria-hidden="true"></div>
+
+  <div class="container content">
+    <div class="copy">
+      <span class="kicker"><span class="dot"></span>{t.kicker}</span>
+      <h1>{t.h1}</h1>
+      <p>{t.lead}</p>
+      <div class="ctas">
+        <a href="#tentang" class="btn btn-primary">{t.cta1} <span class="btn-dot"><span class="icon">arrow_outward</span></span></a>
+        <a href="#unggulan" class="btn btn-glass">{t.cta2} <span class="btn-dot"><span class="icon">arrow_downward</span></span></a>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="dots" role="tablist" aria-label={t.pick}>
+        {slides.map((s, i) => (
+          <button type="button" role="tab" class:list={['dot-btn', { 'is-active': i === 0 }]} aria-label={t.photoN(i + 1, s.caption)} aria-selected={i === 0 ? 'true' : 'false'} data-dot={i}>
+            <span class="fill"></span>
+          </button>
+        ))}
+      </div>
+      <button type="button" class="round-btn" aria-label={t.next} data-next>
+        <span class="icon">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero]')!;
+  const slides = [...hero.querySelectorAll<HTMLElement>('[data-slide]')];
+  const dots = [...hero.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+  const duration = Number(hero.dataset.duration) || 7000;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  hero.style.setProperty('--dur', `${duration}ms`);
+
+  let i = 0;
+  let timer: number | undefined;
+
+  const go = (n: number) => {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => {
+      s.classList.toggle('is-active', k === i);
+      s.setAttribute('aria-hidden', String(k !== i));
+    });
+    dots.forEach((d, k) => {
+      d.classList.remove('is-active');
+      d.setAttribute('aria-selected', String(k === i));
+    });
+    // restart animasi progres
+    void dots[i].offsetWidth;
+    dots[i].classList.add('is-active');
+    schedule();
+  };
+  const schedule = () => {
+    window.clearTimeout(timer);
+    if (!reduce && !document.hidden) timer = window.setTimeout(() => go(i + 1), duration);
+  };
+
+  dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+  hero.querySelector('[data-next]')!.addEventListener('click', () => go(i + 1));
+  document.addEventListener('visibilitychange', schedule);
+  if (reduce) hero.classList.add('no-auto');
+  schedule();
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    /* hero memenuhi satu layar penuh; +48px karena panel Tentang naik menumpuk di tepi bawah */
+    min-height: calc(100vh + 48px);
+    min-height: calc(100svh + 48px);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--navy-ink);
+    color: #fff;
+    isolation: isolate;
+  }
+  .slides { position: absolute; inset: 0; z-index: -3; }
+  .slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.2s var(--ease); }
+  .slide.is-active { opacity: 1; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 8s linear; }
+  .slide.is-active img { transform: scale(1); }
+  .slide figcaption {
+    position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: calc(92px + env(safe-area-inset-top, 0px));
+    font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .tint {
+    position: absolute; inset: 0; z-index: -2;
+    background:
+      linear-gradient(180deg, rgba(11, 31, 77, 0.55) 0%, rgba(11, 31, 77, 0) 22%),
+      linear-gradient(0deg, rgba(11, 31, 77, 0.88) 0%, rgba(11, 31, 77, 0.45) 45%, rgba(11, 31, 77, 0) 70%),
+      linear-gradient(90deg, rgba(14, 46, 117, 0.35), rgba(0, 156, 72, 0.12));
+  }
+  /* progressive blur di 60% bawah (kmteti.org) */
+  .prog-blur {
+    position: absolute; inset: auto 0 0; height: 60%; z-index: -1;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    -webkit-mask-image: linear-gradient(to top, #000 35%, transparent);
+    mask-image: linear-gradient(to top, #000 35%, transparent);
+  }
+
+  .content {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 32px;
+    padding-block: 140px clamp(88px, 10vw, 120px);
+  }
+  .copy { max-width: 720px; display: grid; gap: 20px; }
+  .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; opacity: 0.92; }
+  .kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.25); }
+  h1 { color: #fff; font-size: clamp(36px, 5.6vw, 64px); line-height: 1.12; letter-spacing: -0.015em; font-weight: 700; }
+  .copy p { font-size: clamp(16px, 1.5vw, 18px); line-height: 1.7; color: rgba(255, 255, 255, 0.88); max-width: 60ch; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 4px; }
+
+  .controls { display: flex; align-items: center; gap: 12px; flex: none; }
+  .dots {
+    display: flex; align-items: center; gap: 6px; padding: 6px;
+    border-radius: 999px; background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .dot-btn {
+    position: relative; width: 12px; height: 12px; padding: 0; border: 0; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.45); cursor: pointer; overflow: hidden;
+    transition: width 0.45s var(--ease), background-color 0.3s;
+  }
+  .dot-btn.is-active { width: 44px; background: rgba(255, 255, 255, 0.35); }
+  .dot-btn .fill { position: absolute; inset: 0; width: 0; background: #fff; border-radius: inherit; }
+  .dot-btn.is-active .fill { animation: progress var(--dur, 7s) linear forwards; }
+  .no-auto .dot-btn.is-active .fill { animation: none; width: 100%; }
+  @keyframes progress { to { width: 100%; } }
+
+  @media (max-width: 760px) {
+    .content { flex-direction: column; align-items: flex-start; gap: 28px; padding-bottom: 96px; }
+    .slide figcaption { display: none; }
+  }
+</style>

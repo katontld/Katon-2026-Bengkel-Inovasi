@@ -1,0 +1,95 @@
+---
+import Flag from './Flag.astro';
+import { LANGS, LANG_NAME, langOf, useT } from '../i18n/ui';
+import { altPath } from '../i18n/paths';
+
+const lang = langOf(Astro.currentLocale);
+const t = useT(lang);
+---
+<div class="lang" role="group" aria-label={t.nav.lang} data-lang>
+  {LANGS.map((l) => (
+    <a
+      href={altPath(Astro.url.pathname, l)}
+      hreflang={l}
+      lang={l}
+      aria-label={LANG_NAME[l]}
+      aria-current={l === lang ? 'true' : undefined}
+      title={LANG_NAME[l]}
+      data-lang-link={l}
+    >
+      <Flag code={l} />
+      <span class="code">{l.toUpperCase()}</span>
+    </a>
+  ))}
+</div>
+
+<script>
+  // Ganti bahasa: tirai warna melebar dari tombol, lalu halaman baru dibuka dari atas (hero).
+  const root = document.documentElement;
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      if (a.getAttribute('aria-current') === 'true') { e.preventDefault(); return; }
+
+      try { localStorage.setItem('pmna-lang', a.dataset.langLink!); } catch {}
+      try { sessionStorage.setItem('pmna-top', '1'); } catch {}
+
+      const veil = document.querySelector<HTMLElement>('[data-veil]');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!veil || reduce) return; // pindah halaman biasa
+
+      e.preventDefault();
+      const r = a.getBoundingClientRect();
+      const x = Math.round(r.left + r.width / 2);
+      const y = Math.round(r.top + r.height / 2);
+      try { sessionStorage.setItem('pmna-veil', JSON.stringify({ x, y })); } catch {}
+      root.style.setProperty('--vx', `${x}px`);
+      root.style.setProperty('--vy', `${y}px`);
+
+      // isi bendera + nama bahasa tujuan
+      const svg = a.querySelector('svg');
+      const flag = veil.querySelector('[data-veil-flag]');
+      if (svg && flag) flag.replaceChildren(svg.cloneNode(true));
+      const nm = veil.querySelector('[data-veil-name]');
+      if (nm) nm.textContent = a.getAttribute('aria-label');
+
+      let done = false;
+      const go = () => { if (!done) { done = true; window.location.href = a.href; } };
+      veil.addEventListener('transitionend', (ev) => {
+        if (ev.target === veil && ev.propertyName === 'clip-path') window.setTimeout(go, 40);
+      });
+      window.setTimeout(go, 700); // cadangan
+      requestAnimationFrame(() => veil.classList.add('is-cover'));
+    });
+  });
+</script>
+
+<style>
+  .lang {
+    display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  a {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 10px; border-radius: 999px;
+    color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  a:hover { background: rgba(255, 255, 255, 0.2); }
+  a[aria-current='true'] { background: #fff; color: var(--navy-ink); box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.3); }
+
+  /* setelah navbar berubah jadi kaca putih */
+  :global(.nav.is-solid) .lang, :global(.nav.is-open) .lang { background: rgba(27, 58, 124, 0.06); border-color: var(--line); }
+  :global(.nav.is-solid) a, :global(.nav.is-open) a { color: var(--navy-ink); }
+  :global(.nav.is-solid) a:hover, :global(.nav.is-open) a:hover { background: rgba(27, 58, 124, 0.08); }
+  :global(.nav.is-solid) a[aria-current='true'], :global(.nav.is-open) a[aria-current='true'] { background: var(--navy); color: #fff; }
+
+  /* HP: bendera saja supaya header muat */
+  @media (max-width: 480px) {
+    a { padding: 7px 9px; }
+    .code { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  }
+</style>

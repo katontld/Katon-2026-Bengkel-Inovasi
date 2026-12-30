@@ -1,0 +1,24 @@
+{
+  "name": "website-pmna-sleman",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/pull-cms.mjs && node scripts/stamp-build.mjs && node scripts/prepare-media.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/netlify": "^6.6.5",
+    "@astrojs/vercel": "^8.2.11",
+    "@netlify/blobs": "^11.1.7",
+    "astro": "5.18.2",
+    "sharp": "0.34.5"
+  },
+  "allowScripts": {
+    "sharp@0.34.5": true,
+    "esbuild@0.27.7": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.1": true
+  }
+}

@@ -1,0 +1,108 @@
+---
+// Penampil foto layar penuh. Letakkan SATU kali per halaman; buka lewat tombol [data-lb-src] (LbThumb).
+import { langOf } from '../i18n/ui';
+import { usePages } from '../i18n/pages';
+const t = usePages(langOf(Astro.currentLocale)).lightbox;
+---
+<dialog class="lb" data-lb aria-label={t.label}>
+  <figure>
+    <div class="stage"><img alt="" data-lb-img /></div>
+    <figcaption>
+      <span data-lb-cap></span>
+      <span class="count" data-lb-count></span>
+    </figcaption>
+  </figure>
+  <button type="button" class="ctl close" aria-label={t.close} data-lb-close><span class="icon">close</span></button>
+  <button type="button" class="ctl prev" aria-label={t.prev} data-lb-prev><span class="icon">arrow_back</span></button>
+  <button type="button" class="ctl next" aria-label={t.next} data-lb-next><span class="icon">arrow_forward</span></button>
+</dialog>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-lb]')!;
+  const img = dlg.querySelector<HTMLImageElement>('[data-lb-img]')!;
+  const cap = dlg.querySelector<HTMLElement>('[data-lb-cap]')!;
+  const count = dlg.querySelector<HTMLElement>('[data-lb-count]')!;
+  const prev = dlg.querySelector<HTMLButtonElement>('[data-lb-prev]')!;
+  const next = dlg.querySelector<HTMLButtonElement>('[data-lb-next]')!;
+  // "1 dari 4" / "1 of 4": pola diambil dari bahasa halaman
+  const isEn = document.documentElement.lang === 'en';
+  const fmt = (i: number, n: number) => (isEn ? `${i} of ${n}` : `${i} dari ${n}`);
+
+  let items: HTMLElement[] = [];
+  let index = 0;
+
+  const visible = (el: HTMLElement) => !el.closest('[hidden]') && el.getClientRects().length > 0;
+  const show = (i: number) => {
+    index = (i + items.length) % items.length;
+    const el = items[index];
+    img.src = el.dataset.lbSrc!;
+    img.alt = el.dataset.lbAlt ?? '';
+    cap.textContent = el.dataset.lbCaption ?? '';
+    count.textContent = fmt(index + 1, items.length);
+    const many = items.length > 1;
+    prev.hidden = next.hidden = !many;
+  };
+
+  document.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-lb-src]');
+    if (!t) return;
+    const group = t.dataset.lbGroup;
+    // foto yang sama (mis. sampul dan galeri) hanya dihitung sekali
+    const seen = new Set<string>();
+    items = [...document.querySelectorAll<HTMLElement>(`[data-lb-group="${group}"]`)]
+      .filter(visible)
+      .filter((el) => (seen.has(el.dataset.lbSrc!) ? false : (seen.add(el.dataset.lbSrc!), true)));
+    show(Math.max(0, items.findIndex((el) => el.dataset.lbSrc === t.dataset.lbSrc)));
+    dlg.showModal();
+  });
+
+  prev.addEventListener('click', () => show(index - 1));
+  next.addEventListener('click', () => show(index + 1));
+  dlg.querySelector('[data-lb-close]')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg || (e.target as HTMLElement).classList.contains('stage')) dlg.close();
+  });
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') show(index + 1);
+    if (e.key === 'ArrowLeft') show(index - 1);
+  });
+
+  // geser jari di HP
+  let sx = 0;
+  dlg.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  dlg.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50 && items.length > 1) show(index + (dx < 0 ? 1 : -1));
+  });
+</script>
+
+<style>
+  .lb {
+    width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0;
+    background: rgba(8, 18, 45, 0.94); color: #fff;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .lb::backdrop { background: rgba(8, 18, 45, 0.6); }
+  .lb[open] { display: grid; }
+  figure { margin: 0; display: grid; grid-template-rows: 1fr auto; height: 100%; padding: max(56px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); min-height: 0; }
+  .stage { display: grid; place-items: center; min-height: 0; }
+  .stage img { max-width: min(1400px, 100%); max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 10px; box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.7); }
+  figcaption { display: flex; justify-content: space-between; gap: 16px; padding: 14px 4px 0; max-width: 1400px; width: 100%; margin-inline: auto; font-size: 14px; font-weight: 600; }
+  .count { color: rgba(255, 255, 255, 0.65); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .ctl {
+    position: absolute; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.12); color: #fff; display: grid; place-items: center; cursor: pointer;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color 0.2s;
+  }
+  .ctl:hover { background: rgba(255, 255, 255, 0.24); }
+  .ctl[hidden] { display: none; }
+  .close { top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); }
+  .prev { left: max(14px, env(safe-area-inset-left)); top: 50%; transform: translateY(-50%); }
+  .next { right: max(14px, env(safe-area-inset-right)); top: 50%; transform: translateY(-50%); }
+  @media (max-width: 640px) {
+    .prev, .next { top: auto; bottom: max(14px, env(safe-area-inset-bottom)); transform: none; }
+    .prev { left: 14px; } .next { right: 14px; }
+    figcaption { padding-inline: 60px; text-align: center; justify-content: center; flex-wrap: wrap; }
+  }
+</style>

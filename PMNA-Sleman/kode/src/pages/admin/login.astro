@@ -1,0 +1,77 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { bypassActive, authConfigured } from '../../cms/auth';
+
+export const prerender = false;
+const bypass = bypassActive();
+const configured = authConfigured();
+---
+<AdminLayout title="Masuk" bare>
+  <div class="box">
+    <div class="card panel">
+      <div class="mark"><span class="icon">edit_square</span></div>
+      <h1>Masuk ke CMS</h1>
+      <p class="sub">PMNA Sleman · pengelola konten</p>
+
+      {bypass ? (
+        <div class="note ok">
+          <span class="icon">lock_open</span>
+          <div>Mode lokal: login sedang dilewati.<br />Di server produksi login tetap wajib.</div>
+        </div>
+        <a href="/admin" class="btn-adm primary full">Lanjut ke panel <span class="icon">arrow_forward</span></a>
+      ) : !configured ? (
+        <div class="note warn">
+          <span class="icon">warning</span>
+          <div>Login belum dikonfigurasi di server ini. Isi <code>CMS_ADMIN_EMAIL</code>, <code>CMS_ADMIN_PASSWORD</code>, dan <code>CMS_SESSION_SECRET</code> di pengaturan lingkungan, lalu deploy ulang.</div>
+        </div>
+      ) : (
+        <form id="login" novalidate>
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="username" required />
+          <label for="pw">Password</label>
+          <input id="pw" type="password" autocomplete="current-password" required />
+          <p id="err" class="err" role="alert" hidden></p>
+          <button type="submit" class="btn-adm primary full">Masuk</button>
+        </form>
+      )}
+    </div>
+  </div>
+</AdminLayout>
+
+<script>
+  const form = document.getElementById('login') as HTMLFormElement | null;
+  const err = document.getElementById('err')!;
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button')!;
+    btn.disabled = true; err.hidden = true;
+    try {
+      const r = await fetch('/api/cms/login', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: (document.getElementById('email') as HTMLInputElement).value, password: (document.getElementById('pw') as HTMLInputElement).value }),
+      });
+      if (r.ok) { location.href = '/admin'; return; }
+      err.textContent = (await r.json()).error ?? 'Gagal masuk.'; err.hidden = false;
+    } catch { err.textContent = 'Tidak bisa menghubungi server.'; err.hidden = false; }
+    btn.disabled = false;
+  });
+</script>
+
+<style>
+  .box { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(60% 50% at 80% 0%, rgba(0, 156, 72, 0.18), transparent), radial-gradient(50% 50% at 0% 100%, rgba(27, 58, 124, 0.2), transparent), #f3f6fb; }
+  .panel { width: min(420px, 100%); padding: 32px 28px; display: grid; gap: 10px; text-align: center; }
+  .mark { width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 4px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--navy), var(--green)); }
+  .mark .icon { font-size: 28px; }
+  h1 { font-size: 28px; }
+  form { display: grid; gap: 8px; text-align: left; margin-top: 8px; }
+  label { font-size: 13px; font-weight: 700; color: var(--navy-ink); margin-top: 6px; }
+  input { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; font: inherit; background: #fff; }
+  input:focus { outline: 3px solid rgba(27, 58, 124, 0.2); border-color: var(--navy); }
+  .full { justify-content: center; width: 100%; margin-top: 10px; }
+  .err { margin: 0; color: #b42323; font-weight: 600; font-size: 14px; }
+  .note { display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 14px; border-radius: 12px; font-size: 14px; line-height: 1.5; margin: 6px 0; }
+  .note .icon { font-size: 22px; }
+  .note.ok { background: #fff4d6; color: #7a5200; }
+  .note.warn { background: #fdeeee; color: #8a1f1f; }
+  code { background: rgba(0, 0, 0, 0.07); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+</style>

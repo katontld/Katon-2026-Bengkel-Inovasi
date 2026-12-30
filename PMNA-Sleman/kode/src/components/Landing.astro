@@ -1,0 +1,25 @@
+---
+// Satu susunan halaman untuk semua bahasa. Teks diambil lewat Astro.currentLocale.
+import Base from '../layouts/Base.astro';
+import Navbar from './Navbar.astro';
+import Hero from './Hero.astro';
+import Tentang from './Tentang.astro';
+// import Sayap from './Sayap.astro'; // dihapus dari beranda (revisi): komponen tetap ada
+import Unggulan from './Unggulan.astro';
+// Jalur & Jejak disembunyikan sementara (komponen tetap ada: aktifkan lagi dengan import + tag di bawah)
+// import Jalur from './Jalur.astro'; // dihilangkan dari beranda (revisi)
+import Jejak from './Jejak.astro';
+import Ajakan from './Ajakan.astro';
+import Footer from './Footer.astro';
+---
+<Base>
+  <Navbar current="home" />
+  <main>
+    <Hero />
+    <Tentang />
+    <Unggulan />
+    <Jejak />
+    <Ajakan />
+  </main>
+  <Footer />
+</Base>

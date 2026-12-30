@@ -1,0 +1,159 @@
+---
+// Opsi 4 — Meja Foto: polaroid berserakan di atas meja; di desktop bisa ditarik dengan mouse, klik untuk membuka programnya
+import { Image } from 'astro:assets';
+import { program, galeri } from '../data/galeri';
+import { fotoProgram } from '../data/foto-program';
+import { langOf, useT } from '../i18n/ui';
+import { withLang } from '../i18n/paths';
+
+const lang = langOf(Astro.currentLocale);
+const t = useT(lang).trail;
+const total = galeri(lang).length;
+
+// posisi (persen dari lebar/tinggi meja), kemiringan, foto ke-n tiap program; 'note' = kertas tempel
+const slots = [
+  { id: 'takbir', n: 1, x: 2, y: 4, r: -5 },
+  { id: 'amm-mengajar', n: 1, x: 19, y: 0, r: 3 },
+  { id: 'jatam', n: 1, x: 36, y: 5, r: -2 },
+  { id: 'fasi', n: 1, x: 53, y: 1, r: 4 },
+  { id: 'kaidah', n: 1, x: 70, y: 5, r: -4 },
+  { id: 'journaling', n: 1, x: 3, y: 51, r: 3 },
+  { id: 'pashmina', n: 1, x: 20, y: 54, r: -3 },
+  { id: 'note', n: 0, x: 38, y: 50, r: 2 },
+  { id: 'upgrading', n: 1, x: 56, y: 53, r: 4 },
+  { id: 'mewarnai', n: 1, x: 73, y: 49, r: -3 },
+];
+---
+<div class="desk" data-desk>
+  <p class="hint"><span class="icon">pan_tool</span>{t.deskHint}</p>
+  <div class="table" data-table role="group" aria-label={t.deskLabel}>
+    {slots.map((s, i) => {
+      const style = `--x:${s.x}%;--y:${s.y}%;--r:${s.r}deg;--i:${i}`;
+      if (s.id === 'note') {
+        return (
+          <div class="note" style={style} data-item>
+            <span class="tape" aria-hidden="true"></span>
+            <h3>{t.cardTitle}</h3>
+            <p>{t.cardText(total, 14)}</p>
+            <button type="button" class="btn btn-primary" data-open-gallery>
+              {t.open} <span class="btn-dot"><span class="icon">arrow_outward</span></span>
+            </button>
+          </div>
+        );
+      }
+      const p = program(s.id);
+      const img = fotoProgram(s.id)[s.n].img;
+      return (
+        <a class="pol" href={withLang(lang, `/program/${p.id}`)} style={style} data-item draggable="false">
+          <span class="tape" aria-hidden="true"></span>
+          <span class="pic"><Image format="webp" src={img} alt={t.tileAlt(p.nama[lang])} widths={[360, 560, 760]} sizes="(max-width: 760px) 44vw, 240px" loading="lazy" draggable="false" /></span>
+          <span class="cap">{p.nama[lang]}</span>
+        </a>
+      );
+    })}
+  </div>
+</div>
+
+<script>
+  const table = document.querySelector<HTMLElement>('[data-table]')!;
+  const items = [...table.querySelectorAll<HTMLElement>('[data-item]')];
+  let top = 10;
+
+  // tarik dengan mouse (HP memakai susunan grid biasa)
+  const dragEnabled = () => window.matchMedia('(min-width: 761px) and (pointer: fine)').matches;
+  items.forEach((el) => {
+    let sx = 0, sy = 0, ox = 0, oy = 0, moved = false, active = false;
+    el.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || !dragEnabled()) return;
+      if ((e.target as HTMLElement).closest('button')) return;
+      active = true; moved = false;
+      sx = e.clientX; sy = e.clientY;
+      ox = parseFloat(el.style.getPropertyValue('--x')); oy = parseFloat(el.style.getPropertyValue('--y'));
+      el.setPointerCapture(e.pointerId);
+      el.style.zIndex = String(++top);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!active) return;
+      const r = table.getBoundingClientRect();
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+      if (!moved) return;
+      el.classList.add('drag');
+      const nx = Math.min(80, Math.max(-2, ox + (dx / r.width) * 100));
+      const ny = Math.min(66, Math.max(-2, oy + (dy / r.height) * 100));
+      el.style.setProperty('--x', `${nx}%`);
+      el.style.setProperty('--y', `${ny}%`);
+    });
+    const end = () => { active = false; el.classList.remove('drag'); };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+    // setelah ditarik, jangan buka tautan
+    el.addEventListener('click', (e) => {
+      if (moved) { e.preventDefault(); moved = false; }
+    });
+  });
+</script>
+
+<style>
+  .desk { display: grid; gap: 14px; }
+  .hint { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+  .hint .icon { font-size: 18px; color: var(--orange-deep); }
+
+  .table {
+    container-type: inline-size;
+    position: relative; aspect-ratio: 1100 / 650; width: 100%;
+    border-radius: var(--r-xl); overflow: hidden;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(27, 58, 124, 0.12) 1.2px, transparent 1.5px) 0 0 / 22px 22px,
+      linear-gradient(135deg, #f4ecdc 0%, #efe3cc 55%, #e8dcc2 100%);
+    box-shadow: inset 0 0 0 1px rgba(122, 94, 50, 0.18), inset 0 12px 40px -18px rgba(90, 62, 20, 0.35), var(--shadow-1);
+  }
+
+  .pol, .note {
+    position: absolute; left: var(--x); top: var(--y); width: 21cqw;
+    transform: rotate(var(--r)); z-index: calc(var(--i) + 1);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s, left 0.05s, top 0.05s;
+  }
+  .pol {
+    display: block; padding: 1.1cqw 1.1cqw 0.6cqw; background: #fff; border-radius: 4px; text-decoration: none; color: inherit;
+    box-shadow: 0 1.4cqw 2.6cqw -1.2cqw rgba(60, 40, 10, 0.5), 0 2px 0 rgba(255, 255, 255, 0.9) inset;
+    cursor: grab;
+  }
+  .pol:hover, .pol:focus-visible { transform: rotate(0deg) scale(1.07) translateY(-4px); z-index: 80; box-shadow: 0 2.4cqw 3.6cqw -1.2cqw rgba(60, 40, 10, 0.55); }
+  .pol.drag { cursor: grabbing; transform: rotate(0deg) scale(1.06); transition: transform 0.2s, box-shadow 0.2s; z-index: 90; }
+  .pic { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 2px; background: #d9e3f6; }
+  .pic :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .cap { display: block; padding: 0.9cqw 0.2cqw 0.3cqw; text-align: center; font-family: var(--f-display); font-weight: 700; font-size: clamp(13px, 1.7cqw, 18px); color: var(--navy-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* selotip */
+  .tape {
+    position: absolute; left: 50%; top: -1.2cqw; width: 6cqw; height: 2.2cqw; transform: translateX(-50%) rotate(-3deg);
+    background: rgba(255, 226, 122, 0.78); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 92% 0, 96% 10%, 100% 0, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 8% 100%, 4% 92%, 0 100%);
+  }
+
+  .note {
+    display: grid; align-content: start; gap: 0.8cqw; padding: 2cqw 1.8cqw 1.8cqw; background: linear-gradient(160deg, #ffe58a, #ffd75e); border-radius: 3px;
+    box-shadow: 0 1.4cqw 2.6cqw -1.2cqw rgba(60, 40, 10, 0.5); color: #4a3200;
+  }
+  .note h3 { font-size: clamp(16px, 2.2cqw, 24px); font-weight: 700; color: #4a3200; line-height: 1.15; }
+  .note p { margin: 0; font-size: clamp(11px, 1.35cqw, 14px); line-height: 1.5; color: #6a4a00; }
+  .note .btn { margin-top: 0.6cqw; padding: 0.7cqw 0.7cqw 0.7cqw 1.5cqw; font-size: clamp(11px, 1.35cqw, 14px); gap: 0.8cqw; justify-self: start; }
+  .note .btn .btn-dot { width: 2cqw; height: 2cqw; min-width: 20px; min-height: 20px; }
+
+  /* HP / tablet kecil: susunan grid, kemiringan tetap */
+  @media (max-width: 760px) {
+    .table { container-type: normal; aspect-ratio: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; padding: 26px 14px 22px; }
+    .pol, .note { position: relative; left: auto; top: auto; width: auto; z-index: auto; }
+    .note { grid-column: 1 / -1; order: -1; padding: 20px; gap: 8px; transform: rotate(-1deg); }
+    .note h3 { font-size: 22px; } .note p { font-size: 14px; }
+    .note .btn { font-size: 14px; padding: 10px 12px 10px 20px; gap: 10px; }
+    .note .btn .btn-dot { width: 24px; height: 24px; }
+    .pol { padding: 8px 8px 4px; }
+    .cap { font-size: 14px; padding: 8px 2px 4px; }
+    .tape { width: 56px; height: 18px; top: -10px; }
+    .pol:nth-of-type(odd) { transform: rotate(-2.5deg); }
+    .pol:nth-of-type(even) { transform: rotate(2deg); }
+    .pol:hover { transform: none; }
+  }
+</style>

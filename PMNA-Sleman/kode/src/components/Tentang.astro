@@ -1,0 +1,55 @@
+---
+import TentangStack from './TentangStack.astro';
+import { PROGRAM, JALUR } from '../data/program';
+import { langOf, useT } from '../i18n/ui';
+import { withLang } from '../i18n/paths';
+
+const lang = langOf(Astro.currentLocale);
+const t = useT(lang).about;
+const jalurCount = Object.keys(JALUR).length;
+const nums = ['2', String(jalurCount), String(PROGRAM.length), '2'];
+const stats = t.stats.map((s, i) => ({ n: nums[i], ...s }));
+---
+<section class="tentang" id="tentang">
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+
+  <div class="container inner">
+    <h2 class="sr">{t.h2}</h2>
+
+    <div class="variants">
+      <TentangStack stats={stats} alt={t.photoAlt} />
+    </div>
+
+  </div>
+</section>
+
+
+<style>
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* panel melengkung yang naik menumpuk ke hero (kmteti.org) */
+  .tentang {
+    position: relative;
+    margin-top: calc(var(--r-xl) * -1.6);
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+    background: linear-gradient(180deg, #e3ebfa 0%, #e6f5ee 55%, var(--bg) 100%);
+    padding-block: clamp(56px, 7vw, 80px) var(--section-y);
+    overflow: hidden;
+    z-index: 2;
+    box-shadow: 0 -12px 40px -20px rgba(11, 31, 77, 0.5);
+  }
+  .orb { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; }
+  .orb-a { width: 420px; height: 420px; left: -140px; top: 120px; background: rgba(27, 58, 124, 0.22); }
+  .orb-b { width: 380px; height: 380px; right: -120px; top: 40px; background: rgba(0, 156, 72, 0.2); }
+
+  .inner { position: relative; display: grid; gap: clamp(40px, 5vw, 56px); }
+  .inner > * { min-width: 0; }
+  .head { display: grid; justify-items: center; text-align: center; gap: 16px; max-width: 760px; margin-inline: auto; }
+  .head .lead { max-width: 64ch; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; }
+  .link { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; color: var(--navy); text-decoration: none; }
+  .link:hover { text-decoration: underline; }
+  .link .icon { font-size: 18px; }
+
+  .pick-wrap { width: 100%; }
+</style>

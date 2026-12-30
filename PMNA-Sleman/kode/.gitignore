@@ -1,0 +1,11 @@
+node_modules
+dist
+.astro
+.DS_Store
+.netlify
+public/cms-media
+src/data/cms/.meta.json
+.env
+.env.*
+.vercel
+public/build.json

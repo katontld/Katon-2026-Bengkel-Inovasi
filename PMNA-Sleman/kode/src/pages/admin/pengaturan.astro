@@ -1,0 +1,349 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { readSettings, readSite } from '../../cms/storage';
+import { MITRA_IKON } from '../../cms/site';
+
+export const prerender = false;
+const settings = await readSettings();
+const site = await readSite();
+const boot = { site, struktur: { pm: settings.strukturPm, na: settings.strukturNa }, ikon: MITRA_IKON };
+// Tab yang disembunyikan sementara (isi & kodenya tetap ada). Hapus nama dari daftar ini untuk memunculkannya lagi.
+const HIDDEN_TABS = ['mesin', 'teks', 'mitra'];
+const allTabs = [
+  { k: 'kontak', label: 'Kontak & Media Sosial', icon: 'call' },
+  { k: 'mesin', label: 'Mesin Pencari', icon: 'travel_explore' },
+  { k: 'teks', label: 'Teks Halaman', icon: 'article' },
+  { k: 'pelantikan', label: 'Pelantikan', icon: 'badge' },
+  { k: 'mitra', label: 'Mitra', icon: 'handshake' },
+  { k: 'struktur', label: 'Struktur Kepengurusan', icon: 'account_tree' },
+];
+const tabs = allTabs.filter((t) => !HIDDEN_TABS.includes(t.k));
+---
+<AdminLayout title="Pengaturan">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Pengaturan</h1>
+        <p class="sub">Isi umum situs di luar daftar program. Setiap bagian disimpan sendiri-sendiri.</p>
+      </div>
+      <button type="button" class="btn-adm primary" id="publish"><span class="icon">rocket_launch</span>Tayangkan ke situs</button>
+    </div>
+
+    <div class="stabs" role="tablist" aria-label="Bagian pengaturan">
+      {tabs.map((t, i) => <button type="button" role="tab" class:list={['stab', { on: i === 0 }]} data-tab={t.k} aria-selected={i === 0 ? 'true' : 'false'}><span class="icon">{t.icon}</span>{t.label}</button>)}
+    </div>
+
+    <section class="card box pane" data-pane="kontak">
+      <div><h2>Kontak & Media Sosial</h2><p class="hint">Tampil di halaman Kontak, tombol WhatsApp, footer, dan tautan Instagram. Kolom yang dikosongkan tampil "Menyusul".</p></div>
+      <div class="two">
+        <div class="fld"><label for="k-wa">WhatsApp</label><input id="k-wa" data-k="whatsapp" inputmode="tel" placeholder="6281234567890" /><small>Pakai kode negara tanpa tanda +. Awalan 0 otomatis jadi 62.</small></div>
+        <div class="fld"><label for="k-email">Email</label><input id="k-email" data-k="email" type="email" placeholder="nama@email.com" /></div>
+      </div>
+      <div class="fld"><label for="k-alamat">Alamat sekretariat</label><textarea id="k-alamat" data-k="alamat" rows="3"></textarea></div>
+      <div class="two">
+        <div class="fld"><label for="k-peta">Tautan Google Maps (opsional)</label><input id="k-peta" data-k="petaUrl" placeholder="https://maps.app.goo.gl/..." /><small>Kosong = peta dicari otomatis dari alamat.</small></div>
+        <div class="fld"><label for="k-koord">Koordinat peta (opsional)</label><input id="k-koord" data-k="petaKoordinat" placeholder="-7.716,110.355" /></div>
+      </div>
+      <div class="fld"><label for="k-ig">Akun Instagram</label><textarea id="k-ig" data-k="instagram" rows="8" placeholder="pcna.sleman&#10;pcpmsleman"></textarea><small>Satu akun per baris, boleh dengan atau tanpa @. Dua akun pertama jadi akun pimpinan cabang (tampil besar).</small></div>
+      <div class="row"><button type="button" class="btn-adm primary" data-save="kontak"><span class="icon">save</span>Simpan kontak</button></div>
+    </section>
+
+    <section class="card box pane" data-pane="mesin" hidden>
+      <div><h2>Mesin Pencari</h2><p class="hint">Mengatur apakah Google dan mesin pencari lain boleh menampilkan situs ini di hasil pencarian.</p></div>
+      <label class="sw"><input type="checkbox" id="m-idx" /> <span><b>Izinkan Google mengindeks situs</b><small>Matikan selama situs masih draft. Nyalakan saat situs sudah siap diluncurkan dan semua isinya final.</small></span></label>
+      <p class="warn" id="m-warn" hidden><span class="icon">warning</span>Setelah disimpan dan situs ditayangkan ulang, situs akan bisa ditemukan di Google.</p>
+      <div class="row"><button type="button" class="btn-adm primary" data-save="mesinPencari"><span class="icon">save</span>Simpan</button></div>
+    </section>
+
+    <section class="card box pane" data-pane="teks" hidden>
+      <div><h2>Teks Halaman</h2><p class="hint">Teks utama di Beranda dan Tentang Kami.</p></div>
+      <label class="enopt"><input type="checkbox" class="en-on" /> <span>Isi versi English juga</span><small>Kalau tidak dicentang, situs English menampilkan teks Indonesia.</small></label>
+      <div id="teks-form"></div>
+      <div class="row"><button type="button" class="btn-adm primary" data-save="teks"><span class="icon">save</span>Simpan teks</button></div>
+    </section>
+
+    <section class="card box pane" data-pane="pelantikan" hidden>
+      <div><h2>Pelantikan</h2><p class="hint">Ranting yang sudah dilantik, nomor SK, dan fotonya (tab Pelantikan di pop-up logo). Foto otomatis diubah ke WebP.</p></div>
+      <div class="otabs"><button type="button" class="otab on" data-org="pm">PRPM (Pemuda Muhammadiyah)</button><button type="button" class="otab" data-org="na">PRNA (Nasyiatul Aisyiyah)</button></div>
+      <div id="lantik-form"></div>
+      <div class="row"><button type="button" class="btn-adm primary" data-save="pelantikan"><span class="icon">save</span>Simpan pelantikan</button></div>
+    </section>
+
+    <section class="card box pane" data-pane="mitra" hidden>
+      <div><h2>Mitra & Kolaborator</h2><p class="hint">Daftar mitra di halaman Tentang Kami. Bagian ini baru tampil di situs kalau saklarnya dinyalakan dan ada minimal satu mitra.</p></div>
+      <label class="sw"><input type="checkbox" id="mi-on" /> <span><b>Tampilkan bagian Mitra & Kolaborator</b></span></label>
+      <label class="enopt"><input type="checkbox" class="en-on" /> <span>Isi versi English juga</span></label>
+      <div id="mitra-form"></div>
+      <div class="row"><button type="button" class="btn-adm ghost" id="mi-add"><span class="icon">add</span>Tambah mitra</button><button type="button" class="btn-adm primary" data-save="mitra"><span class="icon">save</span>Simpan mitra</button></div>
+    </section>
+
+    <div class="pane" data-pane="struktur" hidden>
+      {[{ key: 'pm', label: 'PCPM', file: settings.strukturPm }, { key: 'na', label: 'PCNA', file: settings.strukturNa }].map((o) => (
+        <section class="card box" data-org={o.key}>
+          <div class="top">
+            <div>
+              <h2>Struktur Kepengurusan {o.label}</h2>
+              <p class="hint">Bagan {o.label} yang tampil di Tentang Kami (pop-up logo, tab Struktur Organisasi). Format JPG, PNG, atau WebP otomatis diubah ke WebP. Disarankan lebar minimal 1600 px.</p>
+            </div>
+            <a class="btn-adm ghost" href="/tentang#wings" target="_blank" rel="noopener"><span class="icon">arrow_outward</span>Lihat di situs</a>
+          </div>
+          <div class="preview"><img data-img src={`/admin/media/struktur/${o.file}`} alt={`Bagan struktur ${o.label} saat ini`} /></div>
+          <label class="drop" data-drop>
+            <input type="file" accept="image/*" hidden data-file />
+            <span class="icon">cloud_upload</span>
+            <b>Tarik gambar baru ke sini atau klik untuk memilih</b>
+            <small>Gambar lama diganti setelah unggahan berhasil</small>
+          </label>
+        </section>
+      ))}
+    </div>
+  </div>
+  <script type="application/json" id="boot" set:html={JSON.stringify(boot)}></script>
+</AdminLayout>
+
+<script>
+  const boot = JSON.parse(document.getElementById('boot')!.textContent!);
+  const site = boot.site;
+  const $ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
+  const $$ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll(s)] as T[];
+  const toast = document.getElementById('toast')!;
+  const say = (m: string, err = false) => { toast.textContent = m; toast.className = 'toast' + (err ? ' err' : ''); toast.hidden = false; setTimeout(() => (toast.hidden = true), 3800); };
+  const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+  const hasEn = (...v: unknown[]) => v.some((x) => (Array.isArray(x) ? x.length : !!x));
+
+  // ---------- tab
+  $$('.stab').forEach((t) => t.addEventListener('click', () => {
+    $$('.stab').forEach((x) => { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', String(x === t)); });
+    $$('.pane').forEach((p) => (p.hidden = p.dataset.pane !== t.dataset.tab));
+  }));
+
+  // ---------- simpan umum
+  async function save(section: string, body: unknown) {
+    const r = await fetch(`/api/cms/site/${section}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { say(d.error ?? 'Gagal menyimpan.', true); return false; }
+    say('Tersimpan. Klik “Tayangkan ke situs” agar tampil di situs publik.');
+    return true;
+  }
+  $$('[data-save]').forEach((b) => b.addEventListener('click', async () => {
+    const s = b.dataset.save!;
+    b.setAttribute('disabled', '');
+    try {
+      if (s === 'kontak') await save(s, collectKontak());
+      else if (s === 'mesinPencari') await save(s, { izinkanIndeks: $<HTMLInputElement>('#m-idx').checked });
+      else if (s === 'teks') await save(s, collectTeks());
+      else if (s === 'pelantikan') { pullLantikInputs(); await save(s, lantik); }
+      else if (s === 'mitra') await save(s, collectMitra());
+    } finally { b.removeAttribute('disabled'); }
+  }));
+
+  // ---------- kontak
+  const kon = site.kontak;
+  $$<HTMLInputElement>('[data-k]').forEach((el) => { const v = kon[el.dataset.k!]; el.value = Array.isArray(v) ? v.join('\n') : (v ?? ''); });
+  const collectKontak = () => {
+    const o: Record<string, unknown> = {};
+    $$<HTMLInputElement>('[data-k]').forEach((el) => { o[el.dataset.k!] = el.dataset.k === 'instagram' ? el.value.split('\n') : el.value; });
+    return o;
+  };
+
+  // ---------- mesin pencari
+  const idx = $<HTMLInputElement>('#m-idx'); idx.checked = site.mesinPencari.izinkanIndeks;
+  const warn = () => (($('#m-warn') as HTMLElement).hidden = !idx.checked);
+  idx.addEventListener('change', warn); warn();
+
+  // ---------- teks halaman
+  const enBox = $<HTMLInputElement>('[data-pane="teks"] .en-on');
+  const T = site.teks;
+  enBox.checked = hasEn(T.heroLead.en, T.siapaKami.en, T.orgs.pm.vision.en, T.orgs.pm.missions.en, T.orgs.na.vision.en, T.orgs.na.missions.en);
+  const biField = (key: string, label: string, kind: 'input' | 'area', idV: string, enV: string, rows = 3, hint = '') => `
+    <div class="fld"><label>${label}</label>
+      <div class="bi"><div><span class="lg">Indonesia</span>${kind === 'area' ? `<textarea data-bi="${key}" data-l="id" rows="${rows}">${esc(idV)}</textarea>` : `<input data-bi="${key}" data-l="id" value="${esc(idV)}" />`}</div>
+      <div class="en"><span class="lg">English</span>${kind === 'area' ? `<textarea data-bi="${key}" data-l="en" rows="${rows}">${esc(enV)}</textarea>` : `<input data-bi="${key}" data-l="en" value="${esc(enV)}" />`}</div></div>${hint ? `<small>${hint}</small>` : ''}</div>`;
+  const teksHtml = () => `
+    ${biField('hero', 'Teks pengantar di Beranda (bagian atas)', 'area', T.heroLead.id, T.heroLead.en, 6)}
+    ${biField('who', 'Siapa Kami (di Tentang Kami)', 'area', T.siapaKami.id.join('\n\n'), T.siapaKami.en.join('\n\n'), 10, 'Pisahkan paragraf dengan satu baris kosong.')}
+    ${(['pm', 'na'] as const).map((o) => `<h3 class="sub-h">Visi & Misi ${o === 'pm' ? 'PM (Pemuda Muhammadiyah)' : 'NA (Nasyiatul Aisyiyah)'}</h3>
+      ${biField(o + '-vision', 'Visi', 'area', T.orgs[o].vision.id, T.orgs[o].vision.en, 3)}
+      ${biField(o + '-missions', 'Misi', 'area', T.orgs[o].missions.id.join('\n'), T.orgs[o].missions.en.join('\n'), 6, 'Satu misi per baris. Kalau hanya ada satu baris, tampil sebagai paragraf.')}`).join('')}`;
+  $('#teks-form').innerHTML = teksHtml();
+  const syncEn = (scope: HTMLElement, on: boolean) => $$('.en', scope).forEach((e) => (e.hidden = !on));
+  enBox.addEventListener('change', () => { syncEn($('[data-pane="teks"]'), enBox.checked); });
+  syncEn($('[data-pane="teks"]'), enBox.checked);
+  const bv = (k: string, l: string) => (($(`[data-bi="${k}"][data-l="${l}"]`) as HTMLInputElement).value ?? '');
+  const lines = (v: string) => v.split('\n').map((x) => x.trim()).filter(Boolean);
+  const paras = (v: string) => v.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+  const collectTeks = () => {
+    const en = enBox.checked;
+    const e = (k: string) => (en ? bv(k, 'en') : '');
+    return {
+      heroLead: { id: bv('hero', 'id'), en: e('hero') },
+      siapaKami: { id: paras(bv('who', 'id')), en: en ? paras(bv('who', 'en')) : [] },
+      orgs: Object.fromEntries((['pm', 'na'] as const).map((o) => [o, {
+        vision: { id: bv(o + '-vision', 'id'), en: e(o + '-vision') },
+        missions: { id: lines(bv(o + '-missions', 'id')), en: en ? lines(bv(o + '-missions', 'en')) : [] },
+      }])),
+    };
+  };
+
+  // ---------- pelantikan
+  const lantik = JSON.parse(JSON.stringify(site.pelantikan));
+  let curOrg: 'pm' | 'na' = 'pm';
+  const thumb = (name: string) => (name ? `/admin/media/pelantikan/${esc(name)}` : '');
+  const renderLantik = () => {
+    const o = lantik[curOrg];
+    $('#lantik-form').innerHTML = `
+      <div class="lrow main"><div class="lph">${o.utama ? `<img src="${thumb(o.utama)}" alt="" />` : '<span class="icon">image</span>'}</div>
+        <div class="lbody"><b>Foto pengukuhan bersama (besar di atas daftar)</b><div class="lact"><button type="button" class="btn-adm ghost sm" data-up="utama">${o.utama ? 'Ganti foto' : 'Unggah foto'}</button>${o.utama ? '<button type="button" class="btn-adm ghost sm" data-clear="utama">Hapus</button>' : ''}</div></div></div>
+      ${o.items.map((it: any, i: number) => `
+        <div class="lrow" data-i="${i}"><div class="lph">${it.foto ? `<img src="${thumb(it.foto)}" alt="" />` : '<span class="icon">image</span>'}</div>
+          <div class="lbody"><div class="two"><div class="fld"><label>Ranting</label><input data-f="ranting" value="${esc(it.ranting)}" /></div><div class="fld"><label>Nomor SK</label><input data-f="sk" value="${esc(it.sk)}" /></div></div>
+          <div class="lact"><button type="button" class="btn-adm ghost sm" data-up="${i}">${it.foto ? 'Ganti foto' : 'Unggah foto'}</button>${it.foto ? `<button type="button" class="btn-adm ghost sm" data-clear="${i}">Hapus foto</button>` : ''}
+            <span class="grow"></span><button type="button" class="btn-adm ghost sm" data-mv="${i}:-1" aria-label="Naik"><span class="icon">arrow_upward</span></button><button type="button" class="btn-adm ghost sm" data-mv="${i}:1" aria-label="Turun"><span class="icon">arrow_downward</span></button><button type="button" class="btn-adm ghost sm danger" data-del="${i}" aria-label="Hapus ranting"><span class="icon">delete</span></button></div></div></div>`).join('')}
+      <button type="button" class="btn-adm ghost" id="l-add"><span class="icon">add</span>Tambah ranting</button>`;
+  };
+  const pullLantikInputs = () => $$('#lantik-form .lrow[data-i]').forEach((r) => { const it = lantik[curOrg].items[+r.dataset.i!]; it.ranting = $<HTMLInputElement>('[data-f="ranting"]', r).value; it.sk = $<HTMLInputElement>('[data-f="sk"]', r).value; });
+  const pickFile = () => new Promise<File | null>((res) => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => res(i.files?.[0] ?? null); i.click(); });
+  async function shrink(file: File, max = 2000): Promise<Blob> {
+    const bmp = await createImageBitmap(file);
+    const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+    const ctx = c.getContext('2d')!; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('gagal'))), 'image/jpeg', 0.85));
+  }
+  async function uploadPhoto(): Promise<string | null> {
+    const f = await pickFile(); if (!f) return null;
+    say('Mengunggah…');
+    try {
+      const fd = new FormData(); fd.append('file', await shrink(f), 'foto.jpg');
+      const r = await fetch('/api/cms/site/photo', { method: 'POST', body: fd }); const d = await r.json();
+      if (!r.ok) { say(d.error ?? 'Gagal mengunggah.', true); return null; }
+      say('Foto terunggah. Jangan lupa klik “Simpan pelantikan”.'); return d.name;
+    } catch { say('Gambar tidak bisa dibaca.', true); return null; }
+  }
+  $('#lantik-form').addEventListener('click', async (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('button'); if (!t) return;
+    pullLantikInputs();
+    const o = lantik[curOrg];
+    if (t.id === 'l-add') o.items.push({ ranting: '', sk: '', foto: '' });
+    else if (t.dataset.up !== undefined) { const n = await uploadPhoto(); if (!n) return; if (t.dataset.up === 'utama') o.utama = n; else o.items[+t.dataset.up].foto = n; }
+    else if (t.dataset.clear !== undefined) { if (t.dataset.clear === 'utama') o.utama = ''; else o.items[+t.dataset.clear].foto = ''; }
+    else if (t.dataset.del !== undefined) { if (!confirm('Hapus ranting ini dari daftar?')) return; o.items.splice(+t.dataset.del, 1); }
+    else if (t.dataset.mv) { const [i, d] = t.dataset.mv.split(':').map(Number); const j = i + d; if (j < 0 || j >= o.items.length) return; [o.items[i], o.items[j]] = [o.items[j], o.items[i]]; }
+    else return;
+    renderLantik();
+  });
+  $$('[data-pane="pelantikan"] .otab').forEach((b) => b.addEventListener('click', () => {
+    pullLantikInputs(); curOrg = b.dataset.org as 'pm' | 'na';
+    $$('[data-pane="pelantikan"] .otab').forEach((x) => x.classList.toggle('on', x === b)); renderLantik();
+  }));
+  renderLantik();
+
+  // ---------- mitra
+  const M = JSON.parse(JSON.stringify(site.mitra));
+  const miOn = $<HTMLInputElement>('#mi-on'); miOn.checked = M.tampil;
+  const miEn = $<HTMLInputElement>('[data-pane="mitra"] .en-on');
+  miEn.checked = M.items.some((m: any) => m.nama.en || m.catatan.en);
+  const renderMitra = () => {
+    $('#mitra-form').innerHTML = M.items.map((m: any, i: number) => `
+      <div class="lrow" data-i="${i}"><div class="lph"><span class="icon">${esc(m.ikon)}</span></div>
+        <div class="lbody"><div class="bi"><div class="fld"><label>Nama (Indonesia)</label><input data-f="nama-id" value="${esc(m.nama.id)}" /></div><div class="fld en"><label>Name (English)</label><input data-f="nama-en" value="${esc(m.nama.en)}" /></div></div>
+          <div class="bi"><div class="fld"><label>Keterangan (Indonesia)</label><input data-f="cat-id" value="${esc(m.catatan.id)}" /></div><div class="fld en"><label>Note (English)</label><input data-f="cat-en" value="${esc(m.catatan.en)}" /></div></div>
+          <div class="lact"><label class="ikonsel">Ikon <select data-f="ikon">${boot.ikon.map((k: string) => `<option value="${k}" ${k === m.ikon ? 'selected' : ''}>${k}</option>`).join('')}</select></label><span class="grow"></span>
+            <button type="button" class="btn-adm ghost sm" data-mv="${i}:-1" aria-label="Naik"><span class="icon">arrow_upward</span></button><button type="button" class="btn-adm ghost sm" data-mv="${i}:1" aria-label="Turun"><span class="icon">arrow_downward</span></button><button type="button" class="btn-adm ghost sm danger" data-del="${i}" aria-label="Hapus"><span class="icon">delete</span></button></div></div></div>`).join('') || '<p class="hint">Belum ada mitra. Klik “Tambah mitra”.</p>';
+    syncEn($('[data-pane="mitra"]'), miEn.checked);
+  };
+  const pullMitra = () => $$('#mitra-form .lrow[data-i]').forEach((r) => {
+    const m = M.items[+r.dataset.i!]; const v = (f: string) => ($<HTMLInputElement>(`[data-f="${f}"]`, r)).value;
+    m.nama = { id: v('nama-id'), en: v('nama-en') }; m.catatan = { id: v('cat-id'), en: v('cat-en') }; m.ikon = v('ikon');
+  });
+  const collectMitra = () => { pullMitra(); return { tampil: miOn.checked, items: M.items.map((m: any) => ({ ...m, nama: { id: m.nama.id, en: miEn.checked ? m.nama.en : '' }, catatan: { id: m.catatan.id, en: miEn.checked ? m.catatan.en : '' } })) }; };
+  $('#mi-add').addEventListener('click', () => { pullMitra(); M.items.push({ nama: { id: '', en: '' }, catatan: { id: '', en: '' }, ikon: 'handshake' }); renderMitra(); });
+  $('#mitra-form').addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('button'); if (!t) return; pullMitra();
+    if (t.dataset.del !== undefined) { if (!confirm('Hapus mitra ini?')) return; M.items.splice(+t.dataset.del, 1); }
+    else if (t.dataset.mv) { const [i, d] = t.dataset.mv.split(':').map(Number); const j = i + d; if (j < 0 || j >= M.items.length) return; [M.items[i], M.items[j]] = [M.items[j], M.items[i]]; }
+    else return;
+    renderMitra();
+  });
+  miEn.addEventListener('change', () => syncEn($('[data-pane="mitra"]'), miEn.checked));
+  renderMitra();
+
+  // ---------- tayangkan
+  $('#publish').addEventListener('click', async () => {
+    const r = await fetch('/api/cms/publish', { method: 'POST' }); const d = await r.json().catch(() => ({}));
+    say(d.message ?? d.error ?? 'Selesai.', !r.ok);
+  });
+
+  // ---------- struktur kepengurusan (unggah bagan)
+  async function shrinkBagan(file: File): Promise<Blob> { return shrink(file, 2400); }
+  async function uploadBagan(org: string, file: File, img: HTMLImageElement) {
+    if (!file.type.startsWith('image/')) { say('Pilih berkas gambar.', true); return; }
+    say('Mengunggah…');
+    try {
+      const fd = new FormData(); fd.append('org', org); fd.append('file', await shrinkBagan(file), 'struktur.jpg');
+      const r = await fetch('/api/cms/settings/struktur', { method: 'POST', body: fd }); const d = await r.json();
+      if (!r.ok) { say(d.error ?? 'Gagal mengunggah.', true); return; }
+      img.src = `/admin/media/struktur/${d.name}?t=${Date.now()}`;
+      say(`Bagan ${org === 'pm' ? 'PCPM' : 'PCNA'} diganti.`);
+    } catch { say('Gambar tidak bisa dibaca. Coba JPG atau PNG.', true); }
+  }
+  $$('section[data-org]').forEach((sec) => {
+    const org = sec.dataset.org!; const drop = $('[data-drop]', sec); const input = $<HTMLInputElement>('[data-file]', sec); const img = $<HTMLImageElement>('[data-img]', sec);
+    input.addEventListener('change', () => { if (input.files?.[0]) uploadBagan(org, input.files[0], img); input.value = ''; });
+    ['dragover', 'dragenter'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove('over')));
+    drop.addEventListener('drop', (e) => { e.preventDefault(); const f = (e as DragEvent).dataTransfer?.files?.[0]; if (f) uploadBagan(org, f, img); });
+  });
+</script>
+
+<style is:global>
+  .adm .box { padding: 24px; display: grid; gap: 18px; margin-bottom: 18px; }
+  .adm .box h2 { font-size: 22px; }
+  .adm .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .adm .hint { margin: 4px 0 0; color: var(--ink-soft); font-size: 14px; max-width: 64ch; }
+  .adm .head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .adm .stabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px; margin: 18px 0; background: #eef2f9; border-radius: 14px; scrollbar-width: none; }
+  .adm .stab { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding: 10px 16px; border: 0; border-radius: 10px; background: transparent; font: 600 14px/1.2 var(--f-body); color: var(--ink-soft); cursor: pointer; }
+  .adm .stab .icon { font-size: 19px; }
+  .adm .stab.on { background: var(--navy); color: #fff; }
+  .adm .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .adm .fld { display: grid; gap: 6px; }
+  .adm .fld label { font-weight: 700; font-size: 14px; }
+  .adm .fld small { color: var(--ink-soft); font-size: 12.5px; }
+  .adm .fld input, .adm .fld textarea, .adm .fld select { width: 100%; padding: 10px 12px; border: 1px solid #c9d4ea; border-radius: 10px; font: inherit; background: #fff; }
+  .adm .fld textarea { resize: vertical; line-height: 1.55; }
+  .adm .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .adm .sw { display: flex; gap: 12px; align-items: flex-start; }
+  .adm .sw input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--navy); }
+  .adm .sw small { display: block; color: var(--ink-soft); font-weight: 400; margin-top: 2px; }
+  .adm .warn { display: flex; gap: 8px; align-items: center; margin: 0; padding: 10px 14px; border-radius: 10px; background: #fff4e5; color: #8a4b00; font-size: 14px; }
+  .adm .enopt { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font-weight: 600; }
+  .adm .enopt input { width: 18px; height: 18px; accent-color: var(--navy); }
+  .adm .enopt small { flex-basis: 100%; margin-left: 28px; font-weight: 400; color: var(--ink-soft); }
+  .adm .bi { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .adm .bi .lg { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
+  .adm .bi textarea, .adm .bi input { width: 100%; padding: 10px 12px; border: 1px solid #c9d4ea; border-radius: 10px; font: inherit; }
+  .adm [hidden] { display: none !important; }
+  .adm .sub-h { margin: 10px 0 0; font-size: 17px; color: var(--navy-ink); padding-top: 14px; border-top: 1px dashed #c9d4ea; }
+  .adm .otabs { display: inline-flex; gap: 4px; padding: 4px; background: #eef2f9; border-radius: 12px; width: fit-content; flex-wrap: wrap; }
+  .adm .otab { padding: 8px 14px; border: 0; border-radius: 9px; background: transparent; font: 700 13.5px/1.2 var(--f-body); color: var(--ink-soft); cursor: pointer; }
+  .adm .otab.on { background: var(--navy); color: #fff; }
+  .adm .lrow { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fbfcff; margin-bottom: 10px; }
+  .adm .lrow.main { background: #f2f7ff; }
+  .adm .lph { width: 112px; height: 84px; border-radius: 10px; overflow: hidden; background: #e8eefa; display: grid; place-items: center; color: #8ea0c4; }
+  .adm .lph img { width: 100%; height: 100%; object-fit: cover; }
+  .adm .lph .icon { font-size: 30px; }
+  .adm .lbody { display: grid; gap: 10px; min-width: 0; }
+  .adm .lact { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .adm .lact .grow { flex: 1; }
+  .adm .btn-adm.sm { padding: 6px 10px; font-size: 13px; }
+  .adm .btn-adm.danger { color: #b3261e; }
+  .adm .ikonsel { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13.5px; }
+  .adm .preview { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #f7f9fd; }
+  .adm .preview img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; }
+  .adm .drop { display: grid; justify-items: center; gap: 4px; padding: 30px 16px; border: 2px dashed #b9c6de; border-radius: 16px; background: #f8fafe; text-align: center; cursor: pointer; transition: background-color 0.2s, border-color 0.2s; }
+  .adm .drop.over, .adm .drop:hover { background: #eaf1fd; border-color: var(--navy); }
+  .adm .drop .icon { font-size: 38px; color: var(--navy); }
+  .adm .drop small { color: var(--ink-soft); }
+  @media (max-width: 700px) { .adm .two, .adm .bi { grid-template-columns: 1fr; } .adm .lrow { grid-template-columns: 1fr; } .adm .lph { width: 100%; height: 150px; } }
+</style>
